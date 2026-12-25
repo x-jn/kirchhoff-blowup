@@ -1,0 +1,105 @@
+version: v0.4
+project:
+  name: Finite-time blow-up for the unforced classical Kirchhoff string
+  authors: [Jianuo Xu]
+  responsible_maintainers: [Jianuo Xu]
+  license: CC-BY-4.0
+  description: >-
+    For the Dirichlet string on (0, π), the Kirchhoff equation
+    u_tt = (1 + ∫₀^π |u_x|² dx) u_xx admits smooth initial data and a
+    smooth solution on [0, T) for a finite T > 0. Energy is conserved,
+    yet the displacement and velocity have no strong limit in the energy
+    space as t approaches T from below. For this same solution and every
+    real σ > 0, the sum of the squared L² norms of A^(1/2+σ)u and A^σ u_t
+    tends to infinity, where A is the positive Dirichlet Laplacian.
+    The proof uses certified return maps for two oscillators, transverse
+    transfers between nearby frequencies and a limit of finite systems
+    on the integer sine spectrum.
+
+classification:
+  arxiv: [math.AP, math.DS]
+  msc2020: [35B44, 35L72]
+
+sources:
+  - title: Finite-time blow-up for the unforced classical Kirchhoff string
+    authors: [Jianuo Xu]
+    type: paper
+    id: "hexagon:2612.07938"
+    location: Theorem 1 (thm:classical)
+    relationship: formalizes
+    note: >-
+      The source is included as paper/main.tex and paper/main.pdf.
+      The Lean proof follows the block matching argument of Appendix A
+      and the real Taylor estimates of Appendix B, including Section B.4.
+  - title: A road map to the blow-up for a Kirchhoff equation with external force
+    authors: [M. Ghisi, M. Gobbino]
+    type: paper
+    id: "arXiv:2211.06711"
+    relationship: background
+    note: >-
+      Background on transfer of energy in a Kirchhoff equation with forcing.
+  - title: Billiards, Refraction, and Blow-Up for Kirchhoff Equations
+    authors: [M. Ghisi, M. Gobbino]
+    type: paper
+    id: "arXiv:2609.14502"
+    relationship: background
+    note: >-
+      The manuscript cites this work for the transfer mechanism.
+      Its infinite-dimensional application uses a chosen law and forcing.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex (GPT-6)
+      tool_setup: Parallel agents for formalization, certificate generation and review
+  notes: >-
+    AI systems produced most of the manuscript text.
+    OpenAI Codex coordinated parallel agents that developed the Lean
+    statements and proofs, adapted mathematical arguments, generated
+    certificate data and ran local checks. Python and C++ programs
+    proposed integer enclosures. Lean checks the enclosures and their
+    use in the proof. The development uses Lean 4.37.1 with Mathlib
+    pinned in lake-manifest.json.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Separate review tasks compared the mathematical statement with the
+    manuscript and inspected Lean declarations and axiom dependencies.
+    At submission, no part of the manuscript was reported as both
+    checked and understood by a human.
+
+status:
+  main_results:
+    - declaration: Kirchhoff.classical_blowup
+      file: Kirchhoff/Blowup.lean
+      comparator_config: comparator.json
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  scope: >-
+    The comparison selects only Theorem 1 for the unforced law m(s) = 1+s.
+    It does not cover quantitative refinements, the prescribed-law implication
+    in Appendix C or continuation in weaker classes.
+
+alignment:
+  source: Theorem 1 (thm:classical)
+  lean: Kirchhoff.classical_blowup
+  statement: Kirchhoff.ClassicalBlowup
+  note: >-
+    The initial data belong to every integer power domain of A. The solution
+    is smooth up to the spatial endpoints and from the right at time zero.
+    Powers of A use the normalized sine basis with eigenvalues (n+1)^2.
+    Absence of a strong terminal trace excludes every square-summable
+    candidate pair for (A^(1/2)u, u_t). Divergence is a full left limit.
+
+fidelity:
+  divergences: >-
+    The proof specializes the cascade to the four-edge itinerary used
+    for this construction. It assumes no numerical results from external
+    programs.
+  known_gaps: >-
+    No mismatch with the selected statement is known. No previous external
+    Lean proof was used as a source for this result. Priority and novelty
+    have not been established.

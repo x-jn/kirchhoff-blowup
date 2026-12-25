@@ -1,0 +1,3001 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[hmargin=26mm,top=26mm,bottom=23mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{link}{HTML}{135B60}
+\definecolor{muted}{HTML}{475663}
+\usepackage[unicode,bookmarksnumbered,colorlinks,
+  linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Finite-time blow-up for the unforced classical Kirchhoff string},
+  pdfauthor={Jianuo Xu},
+  pdfsubject={Nonlinear waves, transverse connections and energy transfer},
+  pdfcreator={},pdfproducer={}]{hyperref}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+  \pdfgentounicode=1
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \newcommand{\mapdelimiters}[1]{%
+    \pdfglyphtounicode{parenleft#1}{0028}%
+    \pdfglyphtounicode{parenright#1}{0029}%
+    \pdfglyphtounicode{bracketleft#1}{005B}%
+    \pdfglyphtounicode{bracketright#1}{005D}%
+    \pdfglyphtounicode{braceleft#1}{007B}%
+    \pdfglyphtounicode{braceright#1}{007D}%
+    \pdfglyphtounicode{radical#1}{221A}%
+  }
+  \mapdelimiters{big}\mapdelimiters{Big}
+  \mapdelimiters{bigg}\mapdelimiters{Bigg}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{muted}Finite-time blow-up for the unforced classical Kirchhoff string}
+\fancyhead[R]{\small\color{muted}Jianuo Xu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}
+  {-3ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}
+  {-2.6ex plus -.5ex minus -.2ex}{.8ex plus .2ex}{\large\bfseries\color{ink}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}
+  {-1.7ex plus -.3ex minus -.2ex}{-.6em}{\normalfont\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Finite-time blow-up for the\\[1pt]unforced classical Kirchhoff string}
+\author{Jianuo Xu}
+\date{}
+
+\begin{document}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\footnotesize\textcopyright~2026 Jianuo Xu\quad
+    \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}}
+  \fancyfoot[R]{\small\thepage}}
+\thispagestyle{firstpage}
+\pdfbookmark[1]{The classical string}{introduction}
+\makeatletter
+\begin{center}
+  {\fontsize{20}{24}\selectfont\bfseries\color{ink}\@title\par}
+  \vspace{10pt}
+  {\large\@author\par}
+\end{center}
+\makeatother
+
+\begin{abstract}
+We construct a smooth solution of the unforced Kirchhoff equation on a
+bounded string. It conserves energy. For every $\sigma>0$, the norm
+of the displacement and velocity in
+$D(A^{1/2+\sigma})\times D(A^\sigma)$ tends to infinity in finite time.
+Two periodic motions of a two-mode subsystem have distinct responses to
+a small frequency change. We enclose these responses by integer interval
+arithmetic. Alternating the motions creates a transverse transfer to a
+nearby frequency. We then match finite sequences of such transfers on
+the integer sine spectrum, keeping every passive mode in the evolution.
+The limit has a weak terminal trace with a strictly positive energy deficit.
+\end{abstract}
+
+Let $A=-\partial_{xx}$ be the Dirichlet Laplacian on the real space
+$L^2(0,\pi)$ with Lebesgue measure. Its domain is
+$H^2(0,\pi)\cap H^1_0(0,\pi)$. Write
+$D_\infty=\bigcap_{k\ge0}D(A^k)$, with $k$ an integer.
+
+\begin{theorem}[Classical string]\label{thm:classical}
+There exist $(u_0,u_1)\in D_\infty\times D_\infty$, a time
+$0<T<\infty$ and a real smooth solution $u$ on $[0,T)\times[0,\pi]$
+with $u(0)=u_0$, $u_t(0)=u_1$, satisfying
+\begin{equation}\label{eq:string}
+ \begin{gathered}
+ u_{tt}+(1+S(t))Au=0,\qquad S(t)=\int_0^\pi u_x(t,x)^2\,dx,\\
+ u(t,0)=u(t,\pi)=0.
+ \end{gathered}
+\end{equation}
+The doubled energy $\|u_t(t)\|^2+S(t)+S(t)^2/2$ is constant.
+The pair $(u,u_t)$ has no strong limit in $D(A^{1/2})\times L^2$ at $T$.
+For this same solution and every real $\sigma>0$,
+\[
+ \lim_{t\uparrow T}\bigl(\|A^{1/2+\sigma}u(t)\|^2+
+                            \|A^\sigma u_t(t)\|^2\bigr)=+\infty .
+\]
+\end{theorem}
+
+For fixed $\sigma>0$, the squared norm in this limit is comparable to
+\[
+ \left(\frac{\log^2(1/(T-t))}{T-t}\right)^{4\sigma}\qquad(t\uparrow T).
+\]
+The energy deficit of the weak trace rules out even a strongly
+convergent subsequence. The question of continuation in weaker
+classes remains separate.
+
+\paragraph{Construction.}
+The transfer mechanism builds on the study of Kirchhoff equations by
+Ghisi and Gobbino~\cite{map,bill}. Their infinite-dimensional application
+in~\cite{bill} uses a specially chosen coefficient and a forcing term.
+Here the law is $1+s$ and the evolution is unforced. The finite calculation
+in Section~\ref{sec:words} supplies two periodic motions and a
+uniform inverse for the linearized dynamics along any sequence of
+their returns. Section~\ref{sec:connections}
+uses a slow pendulum equation to move one frequency at a time. For
+$f=1$, $g=18/5$ and $a=1+\varepsilon^2$ the two changes of support are
+\[
+ (f,g)\ \longrightarrow\ (af,g)\ \longrightarrow\ (af,ag).
+\]
+A planar connection after each change prepares the next transfer.
+Section~\ref{sec:generationproof} repeats the resulting cycle on integer
+frequencies. A terminal energy adjustment and a constant rescaling recover
+\eqref{eq:string}. Section~\ref{sec:conclusion} assembles the argument.
+
+Appendix~\ref{app:blocks} gives a second slow passage proof by block
+matching, and Appendix~\ref{app:real} gives real Taylor bounds for
+a second integration. Appendix~\ref{app:laws} discusses bounded and
+prescribed laws. Appendix~\ref{app:fixed} proves the fixed point
+principle used in the matching.
+\clearpage
+\section{Two periodic words and an interval certificate}\label{sec:words}
+
+For a finite set of positive frequencies $h_i$ consider the system
+\begin{equation}\label{eq:modal}
+ x_i'=h_i v_i,\qquad v_i'=-h_i c x_i,\qquad c=\beta+\sum_i x_i^2 .
+\end{equation}
+Its doubled energy
+\[
+ E=\sum_i v_i^2+\beta\sum_i x_i^2+\tfrac12\Big(\sum_i x_i^2\Big)^2
+\]
+is constant, since its derivative is $2\sum_i v_i(-h_i c x_i)
++2c\sum_i x_i h_i v_i=0$. For $\beta>0$ the energy bounds all
+coordinates. The polynomial flow thus exists for all real times
+and depends smoothly on initial data and frequencies on every bounded
+time interval.
+Fix $\beta>0$, $E>0$ and two frequencies $0<f<g$.
+Here a planar map is a return map on a two-dimensional section of the
+two-mode energy surface. Hyperbolicity and transversality are always
+on the corresponding fixed-energy sections. We can take sections modulo
+independent changes of sign of the modal pairs. Both pairs are nonzero
+on the orbits under consideration, so this is locally a covering.
+When a pair is duplicated we apply its sign change to both copies together.
+Lifting a connection can change signs of the end orbits. Subsequent
+connections can be lifted with the matching signs, using the symmetry
+of the equations. Passing to a full period takes a power of a reduced
+return and preserves hyperbolicity.
+
+For a periodic motion $P$ of the two modes and $h\in\{f,g\}$ write
+$q=(x,v)=(x_h,v_h)$, with subscripts denoting frequencies in this section.
+For one marked return define
+\begin{align*}
+ C_h(P)&=\int_P h(1-c)\frac{x^2-v^2}{(x^2+v^2)^2}\,dt,\\
+ D_h(P)&=\int_P h(v^2+cx^2)\,dt>0,\qquad
+ K_h(P)=\sqrt{D_h(P)/(-C_h(P))}\quad\text{when }C_h(P)<0.
+\end{align*}
+The quotient defining $K_h$ is independent of the number of periods.
+These integrals can also be evaluated by a passive variational equation.
+A passive pair satisfies the same linear equations as the active pair
+with $c(t)$ prescribed by the latter's orbit. Write $J(x,v)=(-v,x)$.
+Let $M$ advance the passive oscillator of frequency $h$ over the marked
+return of $P$, including the return sign of $q$. Then
+\[
+ Mq(0)=q(0),\qquad Mw=w+C_h(P)q(0)
+ \quad\text{if }\det(q(0),w)=1 .
+\]
+Indeed $Jq/|q|^2+a(t)q$ solves the passive equation when $a'$ is the
+integrand of $C_h$. For instance, at $v(0)=0$ one has
+$C_h=M_{12}/x(0)^2$. Also $D_h=2h\int_P v^2\,dt$ by integrating $(xv)'$.
+
+\subsection{Concrete parameters and two words}\label{sec:parameters}
+In the finite-dimensional construction take
+\[
+ \beta=1/2000,\qquad E=1001/2000,\qquad f=1,\qquad g=18/5 .
+\]
+Write the two pairs as $(x,p),(y,v)$ and use the section $p=0,x>0$.
+Its coordinates are $(y,v)$, with
+\[
+ c=\sqrt{\beta^2+2(E-v^2)},\qquad x=\sqrt{c-\beta-y^2}.
+\]
+Go to the next zero of $p$ and negate both pairs, obtaining the planar
+map $F$. The two words are $\mathsf A=(0)$ and
+$\mathsf B=(1,2,\ldots,90)$. Each step uses $F$ except
+step 90, which uses $-F$ in section coordinates and hence flips the
+higher pair once more. Denote these maps by $F_i$ for node
+$i$. The possible successors of $0,90$ are $0$ and $1$, and all
+other successors are $i+1$. Thus there are $93$ directed edges.
+
+\begin{proposition}[Planar coding]\label{prop:words}
+Every two-sided sequence of the two words has a unique orbit in the
+corresponding sequence of rectangles defined below. The linear difference
+operator along this orbit has a bounded inverse on bounded sequences,
+uniformly over the choice of words. Constant repetitions yield periodic
+saddles. For each of them $C_f,C_g<0$ and $D_f,D_g>0$, with the following
+open intervals for the two ratios.
+\[
+\begin{array}{ccc}
+\toprule
+ \text{Word} & K_f & K_g\\
+\midrule
+ \mathsf A &(1.1711,1.1712)&(0.2115,0.2116)\\
+ \mathsf B &(1.1733,1.1734)&(0.2090,0.2091)\\
+\bottomrule
+\end{array}
+\]
+The two periodic saddles admit transverse planar connections in both
+directions.
+\end{proposition}
+
+The order of the words reverses between the two columns. Repeating
+a word to restore the physical signs leaves each quotient unchanged.
+The 93 graph edges record individual returns of the planar system.
+Section~\ref{sec:connections} constructs transfers between different
+supports.
+
+\paragraph{Rectangles and mixed equations.}
+The text files \texttt{nodes} and \texttt{frames} are part of the certificate.
+Row $i$ counting from zero supplies a center $b_i\in\mathbb R^2$,
+a trial time $\tau_i$ and a matrix $B_i$ in row-major order. Divide
+the first file by $2^{170}$ and the second by $10^{14}$. Put
+\[
+ R_* = 1496577676626844588240573268701473810\,2^{-170}.
+\]
+Use $b_i+B_i(\xi,\eta)^t$ with $|\xi|,|\eta|\le R_*$. Direct integer
+comparisons on the frame rows give $\det B_i>0$ and
+$\|B_i\|_{\infty\to\infty}\le 19/20$. Thus each frame is invertible
+and the rectangle lies in the closed maximum-norm box of radius $R_*$
+about $b_i$. The center
+has Euclidean norm greater than $1/10>\sqrt{2}R_*$. Consequently the
+high pair is nonzero on the entire box. The section chart gives $x>0$
+there, as checked by the positive lower bounds under the square roots.
+Each pair stays nonzero between nodes by uniqueness for its linear
+equation.
+Some rectangles overlap. Nevertheless $|y|<1/10$ holds precisely
+at node 46, as checked on the boxes. It identifies each occurrence
+of $\mathsf B$ starting 45 hits earlier, even modulo signs.
+
+On edge $i\to j$ write
+\[
+ G(z)=B_j^{-1}\big[F_i(b_i+B_i z)-b_j\big],
+ \qquad G(0)=(e_1,e_2)^t,\qquad
+ DG\in\begin{pmatrix}a& b\\ c_*&d\end{pmatrix}.
+\]
+The four derivative intervals hold on the whole frame rectangle.
+Use $|I|=\sup_{x\in I}|x|$. In the finite tests, bound $|e_j|$ by
+$|E_j|$ for a rational interval $E_j$ enclosing the center error $e_j$.
+Write $l=\inf_{x\in a}|x|$, $m=|a|$. The interval tests give $l>0$,
+so $a$ has a common sign $\sigma_a$. They also give
+\begin{align*}
+ (|e_1|/R_*+1+|b|)/l &<0.924,&
+ |e_2|/R_*+|c_*|+|d|&<0.924,\\
+ 1-(l-1-|b|)/m &<0.924,&
+ |c_*|+|d|&<0.924 .
+\end{align*}
+On a specified path use $n$ for a time index and the corresponding
+$G=G_{i_n i_{n+1}}$. Update each scalar exactly once according to
+\[
+ \xi_n^{\rm new}=\xi_n+\frac{\sigma_a}{m}
+              \big(\xi_{n+1}-G_1(\xi_n,\eta_n)\big),\qquad
+ \eta_{n+1}^{\rm new}=G_2(\xi_n,\eta_n).
+\]
+The first updated magnitude is at most
+$(1-l/m)R_*+(R_*+|e_1|+|b|R_*)/m<R_*$.
+The second row lies strictly inside its interval by the second test.
+By the last two tests and finiteness of the edge list, the update on
+the closed product of these boxes in $\ell^\infty$ has Lipschitz
+constant strictly less than $\gamma=231/250=0.924$. This product is
+complete. Its unique fixed point solves the exact recurrences, and
+every such orbit in the rectangles is a fixed point.
+If paths coincide from $n-d$ through $n+d$, starting their iterations
+at zero gives identical $n$-th entries for $d$ iterations. Hence their
+solutions differ there by at most $2R_*\gamma^d$ in frame coordinates.
+
+Let $a_n$ denote the physical planar solution so obtained and
+$A_n=DF_{i_n}(a_n)$. The map
+\[
+ (\mathcal L z)_{n+1}=z_{n+1}-A_n z_n
+\]
+has a uniformly bounded inverse. Indeed, given a right side $r_{n+1}$,
+write $(s_1,s_2)^t=B_{i_{n+1}}^{-1}r_{n+1}$. In frame coordinates the
+equation $\mathcal Lz=r$ is the linearized mixed update with
+$-\sigma_a s_1/m$ added to the first row at $n$ and $s_2$ added to
+the second row at $n+1$. The row scalings and changes of frame are
+bounded since the list is finite. The Neumann series also applies in
+the norms
+\[
+ \|z\|_{r,k}=\sup_n e^{-r|n-k|}|z_n|,\qquad
+ 0\le r\le4\nu ,
+\]
+where $\nu>0$ is small enough that $\gamma e^{4\nu}<1$. Each row
+uses only nearest neighbors. The inverses agree on the common domain.
+
+The strict tests persist with a slightly larger common contraction
+constant at nearby frequencies. A periodic itinerary gives a periodic
+point by uniqueness. An eigenvalue of modulus one would give a nonzero
+bounded variation, taking real or imaginary parts if necessary.
+
+The Hamiltonian is $E/2$ for the form $\sum_i h_i^{-1} dx_i\wedge dv_i$.
+The correction from varying the return time is parallel to the flow
+and pairs to zero with every energy tangent under this form. Thus
+the return preserves the restricted form $g^{-1}dy\wedge dv$, as do
+the sign changes. Its derivative has determinant one, so the periodic
+points are saddles. Locality gives exponential convergence to the
+corresponding periodic orbit on each periodic tail of a path. A tangent
+common to the transported stable and unstable lines would give a bounded
+full variation and must vanish. This proves transversality, including
+both directions between the two constant repetitions, once we establish
+the stated interval tests.
+
+\subsection{Enclosing the flow and its first return}\label{sec:flow}
+
+\paragraph{Equations integrated.}
+The first four entries are $x,y,p,v$ in this order. For the box
+integration initialize two fixed-time variations with $(\delta y,\delta v)$ equal to
+the coordinate vectors. The section chart gives
+\[
+ \delta p=0,\qquad \delta x=-(y\delta y+v\delta v/c)/x .
+\]
+Writing $\delta c=2(x\delta x+y\delta y)$, integrate
+\begin{align*}
+ \delta\dot x&=\delta p,  &\delta\dot p&=-c\delta x-x\delta c,\\
+ \delta\dot y&=g\delta v,&\delta\dot v&=-g(c\delta y+y\delta c).
+\end{align*}
+For each $h=f,g$ write
+$U_h=h\left(\begin{smallmatrix}0&1\\-c&0\end{smallmatrix}\right)$.
+Along the active solution $q=(x_h,v_h)$ also evolve
+\[
+ Y'=U_hY,\quad Y(0)=Jq(0)/|q(0)|^2,\qquad
+ W'=U_h W+q',\quad W(0)=0 .
+\]
+On any arc the integrals defining $C_h,D_h$ are exactly
+\[
+ C_h=\frac{q\cdot Y}{|q|^2},\qquad D_h=-\det(q,W)
+\]
+at its end, before sign changes. The first identity follows by the
+decomposition of the passive solution above. The second follows by
+differentiating the determinant and using $\operatorname{tr} U_h=0$.
+This avoids Taylor series division along the orbit.
+
+\paragraph{Outward enclosures.}
+The interval operations in \texttt{verify.cpp} use GMP integers,
+with fixed denominator $2^{170}$. The program runs a center integration
+and a separate box integration. In each it takes $160$ equal nominal
+steps to $\tau_i$, with $3<\tau_i<4$. Taylor coefficients are computed
+for time scaled by the step $h_0$. For a polynomial vector field $P$ the
+recursion is $(k+1)U_{k+1}=h_0[P(U)]_k$ by interval convolution.
+The center uses degree 69, the box degree 55.
+
+At each start the checked bounds for $(x,y,p,v)$
+are $(1.01,.40,.72,.33)$ in absolute value. On the complex time disk
+of radius $.1$ one can use $(1.11,.70,.95,.80)$.
+Indeed $|c|<1.724$ and the four integrated increments are bounded by
+\[
+ .095,\qquad .36\cdot .80,\qquad
+ .1\cdot1.724\cdot1.11,\qquad .36\cdot1.724\cdot .70 .
+\]
+These fit strictly. Picard iteration on the disk stays inside and
+converges by the factorial bound for iterated integrals of a Lipschitz
+field. The active Jacobian has maximum absolute row sum below 16,
+and the passive matrices below 7. With $M$ the maximum of one and
+the initial auxiliary entry bounds, variation entries are bounded
+by $e^{1.6}M$ along each radius. The forced columns are bounded by
+$e^{.7}(M+.44)$ since $|q'|_\infty<4.4$. Thus every entry is bounded
+by $5M$. For $|h_0|\le1/40$ the omitted tail after degree $n$ is bounded by
+$10M(10|h_0|)^{n+1}$ by Cauchy's estimate and a geometric sum.
+The code rounds this bound upward at each multiplication.
+
+\paragraph{Locating the event.}
+At the trial time $\tau_i$ let $w$ be three times the upper bound
+on $|p|$ plus one fixed-point unit. The program checks $w<0.01$.
+A degree-six Taylor step over $[-w,w]$ encloses the entire window.
+It gives $\dot p=-cx>1/2$. The change in $p$ from the midpoint to
+either end has magnitude greater than $w/2>|p(\tau_i)|$, and the two
+changes have opposite signs. There is exactly one zero in the window.
+The mean value theorem encloses its time correction in
+$-p(\tau_i)/[\dot p]$. A degree-eight step with that interval and the
+same tail rule gives terminal data with $x<0$.
+
+\paragraph{Excluding earlier returns.}
+Energy gives $x^2+y^2\le1$, hence $0<c\le2001/2000$. The clockwise
+angular speed of $(x,p)$ is $(p^2+cx^2)/(x^2+p^2)\in(0,2001/2000]$.
+In time at most $4.01$ the phase advances by less than $2\pi$.
+Starting at $p=0$, $x>0$, the zero with $x<0$ is therefore the first
+positive zero of $p$.
+
+One can also verify the exclusion directly on short intervals.
+On a closed interval of length at most $21/20$ containing a zero $r$
+of $p$ and a zero of $x$, write $m=\min x\le0\le\max x=M$. Taylor's theorem gives,
+for every $u$ in the interval,
+\[
+ x(u)=x(r)-\lambda x(s),\qquad
+ \lambda=c(s)(u-r)^2/2\in[0,3/5]
+\]
+for some $s$ between $r$ and $u$. Hence the range of $x$ lies in
+$[x(r)-3M/5,x(r)-3m/5]$, forcing $M=m=0$. If two distinct zeros of
+$p$ were at distance at most $21/10$, Rolle's theorem applied to $p$
+would yield a zero of $x$ between them. Apply the short-interval
+argument on the half containing that zero, then on the other half using
+the common midpoint. Both endpoint positions must vanish. Any extra
+stop before the enclosed event would create such a pair of stops with
+one nonzero endpoint, since $4.01/2<21/10$.
+
+\paragraph{Return derivative.}
+At the event, differentiation of $p(t)=0$ gives
+$\delta t=-\delta p/\dot p=\delta p/(cx)$ for a fixed-time variation.
+Add $(gv,-gcy)\delta t$ to the $(y,v)$ variation and apply the
+prescribed signs.
+
+The integer interval endpoints returned to \texttt{check.py} enclose
+the center images, the two columns of the derivative throughout the
+boxes, and the four arc integrals. That program applies exact
+rational frame computations, sums the integrals over each word and
+compares $D_h/(-C_h)$ with the squares of the rational endpoints
+in Proposition~\ref{prop:words}. Only integer and rational inequalities
+enter these tests. This completes the proof of Proposition~\ref{prop:words}.
+Appendix~\ref{app:real} gives a second integration using real Taylor
+remainders.\qed
+\section{Transverse connections for a single frequency change}\label{sec:connections}
+In this section $A,B$ denote the two words of Proposition~\ref{prop:words}.
+We use both the coding assertion and the strict inequalities, for
+each $h=f,g$,
+\begin{equation}
+ C_h(A)<0,\qquad C_h(B)<0,\qquad K_h(A)\ne K_h(B).
+ \label{eq:slowhyp}
+\end{equation}
+The order of the two $K_h$ values may depend on $h$.
+
+\newpage
+\begin{proposition}[Frequency transfer]\label{prop:chain}
+For every sufficiently small $\varepsilon>0$ put
+$a=1+\varepsilon^2<g/f$. At the energy of Section~\ref{sec:words}
+there is a finite chain of transverse connections
+\[
+ (f,g)\ \longrightarrow\ (af,g)\ \longrightarrow\ (af,ag).
+\]
+Each displayed arrow uses three frequencies, replacing just one.
+The source and target of each arrow are periodic saddles in the
+two-mode subsystem and are hyperbolic on the four-dimensional
+section of the triple. Between the arrows and after the second arrow
+we use a planar connection on the indicated pair.
+The last periodic orbit is the first orbit with all frequencies multiplied by
+$a$, up to signs. For fixed $\varepsilon$ the chain persists under small
+independent perturbations of its frequencies, respecting the repeated
+frequencies on shared supports. Under these perturbations the
+connections and hyperbolicity persist. The exact dilation of the two
+endpoints is a property of the nominal pattern.
+\end{proposition}
+
+For the perturbed chain of Section~\ref{sec:generationproof}, the end
+of one generation and the start of the next use the same pair of
+frequencies. This is the matching condition needed below.
+
+\subsection{Coordinates for nearly equal frequencies}\label{sec:coordinates}
+
+Fix the frequency $h$ to be replaced. To cover the second replacement
+as well, allow the other frequency to vary from its reference value
+by $\varepsilon^2 b$ with $b$ in a fixed compact interval. Write
+$w_1,w_2$ for the phase vectors of frequencies $h,ah$.
+On compact sets near the planar orbits introduce
+\[
+ w_1=q\cos\theta-p\sin\theta,\qquad
+ w_2=q\sin\theta+p\cos\theta,\qquad
+ p=\varepsilon\ell\frac{Jq}{|q|^2}.
+\]
+These are local coordinates for $\varepsilon>0$, $q\ne0$ and
+$|p|<|q|$. Indeed the real symmetric Gram matrix of the two vectors
+has distinct eigenvalues $|q|^2,|p|^2$, and
+$\det(w_1,w_2)=\varepsilon\ell$. Choose the local sign of $q$
+by continuation from the planar orbit. A simultaneous sign change
+of $w_1,w_2$ changes the sign of $q$ with $\theta,\ell$ unchanged.
+On the real lift one has the identification
+$(q,\theta)\sim(-q,\theta+\pi)$. The bound away from zero
+for $|q|$ is uniform over all itineraries. At a hit use the finite
+closed rectangles. On the next arc use
+$|q(t)|\ge |q(0)|\exp(-4.01\sup\|U_h\|)$ from the planar equation.
+
+Let $c_0$ be the planar coefficient computed using $q$ and the other
+mode. The lifted coefficient is $c_0+p_x^2$ where $p_x$ denotes the
+first component of $p$. The energy differs from the planar energy by
+$O(\varepsilon^2)$ for bounded $\ell$. Denote the other modal pair by
+$y$. The equations for $(q,y)$ are the planar equations up to
+$O(\varepsilon^2)$, and
+\begin{align*}
+ \theta'&=\varepsilon\ell h(1-c_0)
+        \frac{x^2-v^2}{(x^2+v^2)^2}+O(\varepsilon^2),\\
+ \ell'&=-\varepsilon h(v_1v_2+c x_1x_2)
+       =-\varepsilon h(v^2+c_0 x^2)\sin\theta\cos\theta
+         +O(\varepsilon^2).
+\end{align*}
+Here $q=(x,v)$, $w_j=(x_j,v_j)$ and
+$U=h\left(\begin{smallmatrix}0&1\\-c&0\end{smallmatrix}\right)$.
+Indeed the exact rotating equations are
+\[
+ q'=Uq+\theta'p+\varepsilon^2\sin\theta\,Uw_2,\qquad
+ p'=Up-\theta'q+\varepsilon^2\cos\theta\,Uw_2 .
+\]
+Differentiating $q\cdot p=0$ gives
+\[
+ (|q|^2-|p|^2)\theta'
+ =q^t(U+U^t)p+\varepsilon^2
+   (\sin\theta\,p+\cos\theta\,q)^t Uw_2 .
+\]
+The denominator stays positive. Differentiating the determinant
+gives the exact expression for $\ell'$ before expanding its right
+side. Thus substitution of $p=\varepsilon\ell Jq/|q|^2$ gives a
+smooth field even at zero detuning. Taylor's formula on compact
+sets gives the displayed remainders with any fixed number of
+spatial derivatives.
+
+Lift the section of Section~\ref{sec:words}. When duplicating the lower frequency
+set the velocity component of $q$ to zero and its position positive.
+When duplicating the higher frequency impose the original condition
+on the unchanged low mode. In either case solve energy for the
+positive lower position. In the two distinguished planes these are
+exactly the planar coordinates and sign conventions already used.
+Along an arc follow the sign of $q$ continuously and at the return
+apply the prescribed sign to both copies, absorbing it in $q$ and keeping
+the lifted angle continuous. This gives smooth branches near all
+reference hits.
+
+\paragraph{Return times.}
+The initial lower position is a smooth function of the section
+variables by the energy constraint, whose derivative in that position
+at $\varepsilon=0$ is $2cx_{\rm low}>0$. Its change is
+$O(\varepsilon^2)$ since the energy has no linear term in
+$\varepsilon$. To see the same order for the moving section, write
+the field as
+$\mathcal F_0+\varepsilon\mathcal F_1+\varepsilon^2\mathcal R$,
+where $\mathcal F_1$ has only slow components. Replace the factor
+$\varepsilon^2$ in front of the smooth remainder by an independent
+real parameter $\lambda$, also in the initial lower position.
+Keep the $\varepsilon$ dependence of the remainders. At $\lambda=0$
+the fast equations and initial data are exactly planar for every
+small $\varepsilon$.
+
+The section velocity has simple zeros at both ends of the planar
+arc. The implicit function theorem gives unique nearby roots,
+the first still at time zero. Compactness excludes new roots in the
+closed interval left between the two root neighborhoods. Smooth
+dependence of the flow holds on a neighborhood of the compact arc.
+Extending the field by a smooth cutoff off this neighborhood gives
+the same local flow by uniqueness. For the return time and each
+signed fast output $H$ we obtain
+\[
+ H(\varepsilon^2,\varepsilon)-H(0,0)=
+ \varepsilon^2\int_0^1
+ \partial_\lambda H(t\varepsilon^2,\varepsilon)\,dt .
+\]
+This identity persists under any fixed finite number of derivatives
+in the section variables. The local quotients agree at zero by
+continuity, and the estimates are uniform on compact sets.
+
+For clarity, if $m=0$ is the terminal section, $R$ the prescribed
+reflection and $\phi_t$ the flow of the physical field $X$, put
+$u=\phi_\tau(z)$. For a tangent $v$ at fixed energy one has
+\[
+ D\tau[v]=-\frac{Dm(u)D_z\phi_\tau(z)v}{Dm(u)X(u)},\qquad
+ D(Ru)[v]=R\big(D_z\phi_\tau(z)v+X(u)D\tau[v]\big).
+\]
+For a duplicated lower pair one may use, locally at the hit,
+\[
+ m=x_1v_1+x_2v_2
+   =q_x q_v\big(1-(\varepsilon\ell/|q|^2)^2\big).
+\]
+The coefficient of $q_v$ is nonzero there. The first return is
+selected by $q_v=0$, since a zero of $q_x$ would also annul $m$.
+For a duplicated higher pair use the unchanged lower velocity.
+The term in the flow direction pairs to zero against every energy
+tangent under the Hamiltonian form.
+
+
+Integrating the first-order terms over one full word in the constant
+repetition of $P$ now gives the increment
+$\varepsilon V_P(\eta)+O(\varepsilon^2)$ in
+$\eta=(\theta,\ell)$, where
+\begin{equation}
+ V_P(\eta)=\big(C_h(P)\ell,-D_h(P)\sin\theta\cos\theta\big).
+ \label{eq:slowsystem}
+\end{equation}
+Both points $(0,0)$ and $(\pi/2,0)$ have exactly zero slow increment
+on every arc, even off the planar reference mark. They represent
+the two invariant coordinate planes.
+
+\subsection{A transverse orbit in the limiting equations}\label{sec:pendulum}
+
+Label the two saddles $L,H$ so that $K_L<K_H$ for the frequency
+under consideration, suppressing $h$ in the notation.
+By \eqref{eq:slowhyp} and Proposition~\ref{prop:words}, the letter
+with smaller $K_h$ is $A$ for $f$ and $B$ for $g$.
+Set $u=\theta-\pi/2$, $s=-\ell$, $\alpha_P=-C_h(P)>0$,
+$D_P=D_h(P)$. During a stay at $P$ the slow equation \eqref{eq:slowsystem}
+is
+\[
+ \dot u=\alpha_P s,\qquad
+ \dot s=-D_P\sin u\cos u,\qquad
+ s^2+K_P^2\sin^2u=\text{constant}.
+\]
+Dots refer to slow time. A complete word costs $\varepsilon$,
+whether it has one elementary hit or ninety. The coefficients $C,D$
+are sums over that word. A fixed list of durations gives a composition
+of the flows. All durations below are fixed before taking derivatives
+with respect to initial data.
+
+The left infinite tail stays at $L$. Its saddle $(-\pi/2,0)$ has the
+unstable arc $s=K_L\cos u$, reaching $(0,K_L)$.
+On the right infinite tail alternate first $H$, then $L$, each for
+its linear quarter period $t_P=\pi/(2\sqrt{\alpha_P D_P})$.
+The origin is a fixed point of the period map. Its linearization is
+\[
+ \begin{pmatrix}0&1/K_L\\-K_L&0\end{pmatrix}
+ \begin{pmatrix}0&1/K_H\\-K_H&0\end{pmatrix}
+ =\operatorname{diag}(-K_H/K_L,-K_L/K_H).
+\]
+The stable curve through the origin is a smooth graph $u=G(s)$
+with $G(0)=G'(0)=0$.
+
+A finite sequence of switches connects the two curves transversely.
+Starting at $(0,s_0)$, where $0<|s_0|\le K_L$, put $r=s_0/K_H$.
+For $P=H,L$ use the parametrization
+\[
+  u=\arcsin(r\sin\varphi),\qquad s=K_P r\cos\varphi,\qquad
+  \frac{dt}{d\varphi}=
+  \frac{1}{\alpha_P K_P\sqrt{1-r^2\sin^2\varphi}} .
+\]
+The time change is strictly increasing since $|r|<1$.
+Substitution gives the equations of motion, including at the turn.
+Use $H$ from $0$ to $\pi/2$ in phase, then $L$ from $\pi/2$ to
+$\pi$. The first arc ends at the first zero of $s$, the second
+at the next zero of $u$, where $s_1=-(K_L/K_H)s_0$.
+At each turn and crossing the fields are nonzero and collinear. Each fixed-time
+flow carries its field to the field at the endpoint, so the transported
+unstable tangent remains parallel to the current field. Repetition
+produces arbitrarily small nonzero crossing velocities.
+
+\paragraph{Adjusting the last arc.}
+On the last $L$ arc choose the terminal phase in $(\pi/2,3\pi/2)$.
+For small $|r|$ the stable graph is defined throughout this bracket,
+and $u-G(s)$ has endpoint values $\arcsin r$ and $-\arcsin r$.
+Hence there is an interior zero, where $s\ne0$. At every such zero
+\[
+ \sin\varphi=K_L\cos\varphi\,\frac{\sin G(s)}{s}\longrightarrow0
+ \qquad (r\longrightarrow0).
+\]
+Thus $\varphi\to\pi$. Since the time density above converges uniformly to
+$1/(\alpha_P K_P)$, both durations tend to $t_P$ for the corresponding
+letter, and the correction to the last crossing tends to zero.
+The determinant of the $L$ field and the stable tangent $(G'(s),1)$,
+divided by $s$, is
+\[
+ \alpha_L+D_L G'(s)\frac{\sin G(s)}{s}\cos G(s)\longrightarrow\alpha_L>0 .
+\]
+For each replacement, after $m$ complete $H,L$ pairs the next
+pair starts at $(0,K_L(-K_L/K_H)^m)$. Thus every sufficiently
+large $m$ admits a final adjusted pair with the required
+transverse intersection. The two replacements may use a common
+$m$ by taking the larger threshold, although the two lists of
+durations can also be fixed independently. In either case fix
+both lists, including the adjusted durations, before choosing the
+single detuning $\varepsilon$. All flow derivatives for these
+lists are taken at fixed durations.
+
+\subsection{Reduction along a prescribed itinerary}\label{sec:graphs}
+
+Replace each stay of duration $t>0$ at $P$ by
+$\lfloor t/\varepsilon\rfloor$ copies of its word. Apply the floor
+separately to every stay, using the adjusted duration on the final
+$L$ arc of the finite schedule. The left tail repeats $L$
+indefinitely. On the right repeat the pair of discretized quarter
+periods. For small $\varepsilon$ all these counts are positive.
+Index the elementary hits of the concatenation by $i\in\mathbb Z$.
+Section~\ref{sec:words}
+supplies an exact planar orbit $a_i$ for this sequence at the original
+frequencies, together with $A_i$ and the uniformly invertible
+$\mathcal L$. The distance of a planar hit to its position on the
+constant repetition of its own letter is $O(\gamma^d)$ when $d$ is
+the number of complete copies to the nearer end of the stay, by the
+locality estimate. Here $\gamma=0.924$. A stay is a consecutive run
+of one letter. Only for a bi-infinite constant repetition is the error set to
+zero. On a half-infinite stay count the distance to its finite end.
+Write $z_i$ for the two planar section coordinates relative to $a_i$.
+The exact lifted map has the form
+\begin{equation}
+ z_{i+1}=A_i z_i+Q_i(z_i,\eta_i),\qquad
+ \eta_{i+1}=\eta_i+\varepsilon B_i(z_i,\eta_i).
+ \label{eq:slowrec}
+\end{equation}
+Here all derivative estimates are spatial, with the edge and
+the planar reference held fixed. We have
+$Q_i=O(|z_i|^2+\varepsilon^2)$,
+$\partial_zQ_i=O(|z_i|+\varepsilon^2)$, and every derivative of
+$Q_i$ involving $\eta$ is $O(\varepsilon^2)$ through order three.
+All remaining derivatives through order three are bounded, including
+those of $B_i$. These follow from Section~\ref{sec:coordinates} by
+Taylor expansion about the exact planar orbit. The function $B_i$
+extends smoothly to zero detuning on each fixed edge by dividing the
+slow displacement by $\varepsilon$. It is distinct from the frame
+matrices of Section~\ref{sec:words}.
+
+\paragraph{A common domain.}
+Work on the real lift of the angle. Choose a smooth compactly
+supported function $\chi(\eta)$ equal to one on a rectangle containing
+the entire limiting slow motion and its local tail arcs with a margin.
+Use absolute planar coordinates $w=a_i+z$ on the section. For a
+directed edge $e$ let $H_e(w)$ be its planar return and
+$T_e(\varepsilon,w,\eta)$ the fast part of the lifted return.
+Use as the extended fast map
+\[
+ H_e(w)+\chi(\eta)\big(T_e(\varepsilon,w,\eta)-H_e(w)\big).
+\]
+Multiply the slow increment by $\chi(\eta)\psi_e(w)$, where
+$\psi_e$ is smooth, equals one near the closed source rectangle and
+is supported inside a slightly larger admissible rectangle. Such an
+enlargement exists by the strict chart and crossing margins. The
+terms with cutoff are extended by zero beyond their support. We use
+the fast component only in this enlarged chart. By the factorization
+in Section~\ref{sec:coordinates}, $T_e-H_e$ and its first detuning
+derivative vanish at $\varepsilon=0$, also after spatial
+differentiation. Thus the stated estimates are uniform over the
+finite edge list for all $\eta$ and sufficiently small $|z|$.
+The maps in absolute coordinates agree on coincident edges,
+regardless of which reference orbit is used to recenter them.
+
+On the region where the cutoffs equal one, for a full copy of the word
+$P$ starting at $i$, with $k_P=1$ or $90$ elementary hits, one has
+\[
+ \sum_{j=0}^{k_P-1} B_{i+j}(0,\eta)
+   =V_P(\eta)+O_{C^2}(\varepsilon+\gamma^d).
+\]
+Indeed, at $\varepsilon=0$ these terms are the first-order increments
+along the corresponding exact planar arcs at fixed $\eta$. Replacing
+the planar inputs by the periodic ones costs $O(\gamma^d)$ by
+smoothness and the bounded word lengths. The integral formula then
+sums to \eqref{eq:slowsystem}. With the cutoff the same estimate
+holds on the entire lifted plane with $\chi V_P$ in place of $V_P$,
+since the planar reference is in the source rectangle. All estimates
+are uniform for the codes in use. We hold the code fixed in taking
+derivatives. Appendix~\ref{app:blocks} gives a second proof working
+in the ordinary supremum norm.
+
+We give details of the invariant graphs because the number of fast
+returns is unbounded and the itinerary changes with $\varepsilon$.
+For each node $n$ and each value $\eta_n=\xi$, solve
+\[
+ z=\mathcal L^{-1}\big(Q_{i-1}(z_{i-1},\eta_{i-1})\big)_{i\in\mathbb Z},
+ \qquad
+ \eta_j=\xi+\varepsilon\sum_{i=n}^{j-1} B_i(z_i,\eta_i),
+\]
+where the sum for $j<n$ is oriented backwards. Work in the product
+norm with weight $r=\nu$ defined above and impose also
+$\sup_i|z_i|\le C_0\varepsilon^2$. This is a complete space with
+the indicated metric. The first component preserves the bound for
+$C_0$ large and then $\varepsilon$ small, by the unweighted inverse
+bound. The inverse agrees with the weighted one by uniqueness.
+The Lipschitz cost of the first component is $O(\varepsilon^2)$.
+The summation has weighted norm at most $2/(1-e^{-r})$, so the
+second component costs $O(\varepsilon/(1-e^{-r}))$. This is a
+contraction, uniformly also for $\nu\le r\le 4\nu$.
+
+Set $H_n(\xi)=z_n$ for this solution. By re-centering at the next
+index and using uniqueness, the graphs $z_n=H_n(\eta_n)$ are
+invariant for the sequence of maps. They satisfy
+$\|H_n\|_{C^2}\le C\varepsilon^2$. Here are details for the
+differentiation with a change of weight. Differences of solutions
+are $O(|\Delta\xi|)$ in weight $\nu$, with first component
+$O(\varepsilon^2|\Delta\xi|)$. Solve the differentiated fixed point
+equation by the same contraction with the constant increment in the
+second component. Taylor's inequality bounds the error after
+subtracting this linear solution by $O(|\Delta\xi|^2)$ in weight
+$2\nu$, since two factors in weight $\nu$ have product in weight
+$2\nu$. For the second derivative use the same linear inverse with
+the second differentials on two first variations as forcing.
+These products lie in weight $2\nu$. Differences of first variations
+are $O(|\Delta\xi|)$ in weight $2\nu$ by subtracting their equations.
+Subtracting the linear change predicted by the second variation leaves
+$O(|\Delta\xi|^2)$ in weight $3\nu$ by the third derivative bound.
+The second variations vary continuously there by the same product
+estimate. In each of these estimates the first component of the
+differentiated solution gains $\varepsilon^2$ because a term with
+only $z$ derivatives of $Q_i$ contains a first-component variation,
+and all derivatives involving $\eta$ already have this factor.
+Evaluation at $n$ removes the weights.
+More explicitly, if $\mathcal T$ is the displayed update and $U$
+its fixed point, let $P=D_U\mathcal T$ denote the pointwise
+linearization including the two bounded linear solution operators.
+For every weight $\nu\le r\le4\nu$, the inverse of $I-P$
+has norm at most two after decreasing $\varepsilon$. The equations for
+the first and second variations are
+\[
+ (I-P)U'[h]=(0,\mathbf h),\qquad
+ (I-P)U''[h,k]=D_U^2\mathcal T[U'[h],U'[k]],
+\]
+where $\mathbf h$ denotes a constant sequence. Here the right side
+of the second equation is interpreted with output weight $2\nu$.
+The product estimates just used are
+$\|xy\|_{r+s,n}\le\|x\|_{r,n}\|y\|_{s,n}$ for pointwise products,
+and a shift by one has cost $\le e^{r+s}$ in the output norm.
+This argument only claims the indicated derivatives with loss
+of weight before evaluation. It does not require the nonlinear
+substitution to be twice differentiable in a single weighted norm.
+
+The same uniqueness shows that any bounded full variation along a
+solution on the graphs belongs to their tangents. For a prescribed
+$\delta\eta_n$ its equations are exactly the linearized fixed point
+equations in weight $\nu$. In particular it is determined by
+$\delta\eta_n$. The reduced maps on the graphs are
+\[
+ \eta\longmapsto
+ \eta+\varepsilon B_i(0,\eta)+O_{C^2}(\varepsilon^3).
+\]
+They are diffeomorphisms on the lifted plane for small $\varepsilon$,
+since the perturbation of the identity has Lipschitz constant less
+than one. Each fixes both distinguished points exactly. For periodic
+reference data the graphs are periodic by uniqueness.
+
+\subsection{Persistence, transversality and repetition}\label{sec:persistence}
+
+On a stay of fixed slow duration, compose the reduced maps over
+each word $P$. Replacing the intermediate slow inputs by the
+initial one in the first-order increments costs $O_{C^2}(\varepsilon^2)$
+by the fixed bound on word length and the smooth bounds on $B_i$.
+Thus each word gives one Euler step of size $\varepsilon$ for
+\eqref{eq:slowsystem} with error
+$O_{C^2}(\varepsilon^2+\varepsilon\gamma^d)$ on the chosen region.
+The sum of the $\gamma^d$ terms is bounded independently of the stay
+length, even on a subinterval of a longer stay. The product converges
+in $C^1$ to the corresponding slow flow with uniformly bounded second
+derivatives. Indeed the step derivative is $I+O(\varepsilon)$, its
+second derivative is $O(\varepsilon)$, and the flow step has the same
+first-order expansion. Summing value errors and then derivative errors,
+using the geometric series and the bound $(1+C\varepsilon)^{t/\varepsilon}
+\le e^{Ct}$, gives $O(\varepsilon)$ on bounded slow intervals,
+including the rounding of the number of words.
+
+Group the left tail in blocks of $\lfloor1/\varepsilon\rfloor$
+copies of $L$ ending at the first switch. On the right group by complete
+periods. Uniformly over all the blocks on a given tail the reduced
+maps converge in $C^1$ near the corresponding fixed point to the
+time-one $L$ map on the left, or the specified two-quarter-period
+map on the right. The maps on a tail need not be identical because
+the fast graphs depend on the entire itinerary. We use the following
+elementary half-line argument to cover this case.
+
+Let $T$ be the derivative of the limiting block at its hyperbolic
+fixed point, translated to zero. Write the maps as
+$Tw+R_i(w)$ with $R_i(0)=0$ and uniformly small first derivative
+of $R_i$ on a sufficiently small ball. Given a small stable
+projection $d$ at the start of a right tail, solve
+\[
+ w_j=T_s^j d+
+ \sum_{0\le i<j} T_s^{j-1-i}\Pi_s R_i(w_i)
+ -\sum_{i\ge j} T_u^{j-1-i}\Pi_u R_i(w_i),\qquad j\ge0.
+\]
+Take $\lambda>0$ smaller than both absolute logarithms of the
+eigenvalue moduli of $T$. In an eigenbasis the two kernel bounds
+are geometric with ratios $e^\lambda|\lambda_s(T)|$ and
+$e^{-\lambda}/|\lambda_u(T)|$. First shrink the local radius,
+then decrease $\varepsilon$ so the sum of the two bounds times
+$\sup_i\|DR_i\|$ is below one half, also with zero weight.
+Take $|d|$ small for invariance of the ball. Both kernels are summable in the
+norm $\sup_{j\ge0}e^{\lambda j}|w_j|$, so the right side contracts.
+Differentiating in $d$ gives the same contraction for the linear
+part of the derivative equation. The curves of initial points
+therefore converge in $C^1$ to the corresponding limiting stable
+curve, since the block maps converge uniformly in $C^1$ and their
+second derivatives are bounded. The tangent variations decay on
+the tail and every bounded forward variation there lies in the same
+tangent by uniqueness of the linear sums with weight zero. Reverse
+the maps on the left for the unstable curve.
+
+Continue the left local arc by finitely many left blocks to a
+neighborhood of $(0,K_L)$, then by the fixed finite schedule.
+The resulting arc converges in $C^1$ to the transported unstable
+arc. If necessary use a fixed finite number of inverse right
+blocks to extend the right local arc. The transverse intersection
+proved in the limiting problem persists. Intermediate iterates
+remain in the region where the cutoff was the identity, by the
+same bounded-time convergence within each block and the small size
+of the local arcs on the tails. The reduced connecting orbit and the
+fast graphs give an exact lifted orbit.
+
+At each end repeat the corresponding reference itinerary on the
+entire line. Its constant slow solution, $(0,0)$ on the left and
+$(\pi/2,0)$ on the right in the original $(\theta,\ell)$ coordinates,
+gives a periodic solution on the desired coordinate plane. The
+planar part is the hyperbolic periodic orbit for the same code
+in the corresponding planar subsystem. Indeed the strict rectangle
+bounds have a uniform interior margin over the finite edge list.
+The graph correction is $O(\varepsilon^2)$ and hence lies inside
+that margin for sufficiently small $\varepsilon$. Uniqueness in
+the rectangles identifies the orbit.
+The full section return is hyperbolic as well. A unit-modulus
+multiplier would produce a bounded full variation. This variation
+lies in the tangent graph, where the block return at the fixed point
+is hyperbolic by $C^1$ convergence. Thus the variation must vanish.
+For the left tail hyperbolicity of the grouped return also implies
+hyperbolicity of the individual periodic return.
+
+Let $i_1$ count the elementary hits of the finite middle, with the
+first switch at hit zero. Set
+\[
+ P_-=k_L,\qquad
+ P_+=k_H\lfloor t_H/\varepsilon\rfloor
+     +k_L\lfloor t_L/\varepsilon\rfloor .
+\]
+The left endpoint is indexed by $i$ and the right endpoint by
+$i-i_1$, with the first $H$ word starting at index zero of its
+period. The lifted connecting orbit tends to these precise end
+orbits. For fixed $\varepsilon$, a sequence of translations by full tail
+periods has subsequential limits on each finite window. Its slow
+coordinates converge to the distinguished point and its fast
+coordinates lie within the uniform $C_0\varepsilon^2$ bound.
+Uniqueness for the repeated reference gives the claimed limit.
+Hyperbolicity then gives exponential convergence. A bounded full
+variation on the connection lies in the tangent graph. Its slow
+part must belong to both of the transported tail tangents, hence is
+zero by their transverse crossing. The fast part consequently
+vanishes as well.
+
+At a distinguished plane the differential from $(\theta,\ell)$ into
+the absent pair has columns $\pm q,\pm\varepsilon Jq/|q|^2$
+with the same sign and determinant $\varepsilon$. Its inverse has
+rows $q^t/|q|^2$ and $(Jq)^t/\varepsilon$ up to that sign, and so
+has operator norm in the coordinate maximum norm
+\[
+ (|q_1|+|q_2|)\max\{|q|^{-2},|\varepsilon|^{-1}\}.
+\]
+For fixed $\varepsilon>0$ the full differential and its inverse are
+uniformly bounded on the orbit by compactness and the chart
+separation in Section~\ref{sec:coordinates}. The lower bound for
+the differential on unit tangents can depend on $\varepsilon$.
+Each prescribed sign lift commutes with the flow. A signed periodic
+return becomes a physical periodic return after at most squaring,
+so this bounded-variation test also applies to its physical lift.
+The original system is Hamiltonian with form
+$\sum_i h_i^{-1}\,dx_i\wedge dv_i$ and Hamiltonian $E/2$.
+The sign changes are symplectic as well. Each hyperbolic end therefore has two stable and two unstable
+directions on the four-dimensional section. Their transported
+planes have trivial intersection, proving transversality there.
+
+\paragraph{Joining the two replacements.}
+For each $h$ write $L_h$ for its smaller-$K_h$ letter. The first
+replacement starts at $L_f(f,g)$ and ends at a two-mode periodic
+shadow $Q_f(af,g)$ of the alternating itinerary. The second starts
+at the continued saddle $L_g(af,g)$ and ends at $Q_g(af,ag)$.
+In this second application the other frequency has changed by
+$O(\varepsilon^2)$, as allowed in the estimates. The reference
+letters and all slow constants are still computed at $(f,g)$.
+
+There is a transverse planar connection on $(af,g)$ from $Q_f$ to
+$L_g$. Indeed use the alternating planar reference on the whole
+left tail. At the start of an $H_f$ run continue that letter
+forever to the right. In fact $H_f=L_g=\mathsf B$, and on the
+other planar link $H_g=L_f=\mathsf A$. The planar estimates apply with
+$O(\varepsilon^2)$ map changes. The periodic solution on the left
+is exactly $Q_f$ by uniqueness, since at the distinguished slow
+point the lifted section maps are the planar maps on this support.
+The right endpoint is the hyperbolic continuation of $L_g$.
+The same construction on $(af,ag)$ joins $Q_g$ to $L_f(af,ag)$.
+This last orbit is the time rescaling of $L_f(f,g)$.
+
+\paragraph{Physical periods and signs.}
+The signs applied at a hit are $(-1,-1)$ except at node 90, where they
+are $(-1,1)$, in lower and higher order. Thus a whole $\mathsf A$
+word contributes $(-1,-1)$ and a $\mathsf B$ word contributes
+$(1,-1)$. Use twice the indicated number of hits, $2P_-$ or
+$2P_+$, for a full physical return. Its duration is the sum of the
+actual flight times. The starting hit indices sampled on a switch are $2kP_-$
+for $k\le0$ on the left and $i_1+2kP_+$ for $k\ge0$ on the right. In particular the
+left grouping used in the slow comparison need not be the
+period used at a join.
+
+Write $\sigma_h$ for the componentwise product of the sign vectors over the finite middle $0\le i<i_1$ of the switch
+replacing $h$. Give both copies the sign of the replaced mode.
+The planar splice at a word boundary uses the same signs at its
+two origins. Thus the four successive source orientations are
+\[
+ (1,1),\qquad \sigma_f,\qquad \sigma_f,\qquad
+ d=\sigma_f\sigma_g .
+\]
+At the last arrival the first word $\mathsf A$ has the exact
+antiperiod $Z(t+\tau_{\mathsf A})=-Z(t)$, where $Z$ denotes its
+initial two-mode trajectory and $\tau_{\mathsf A}$ its single
+flight time. Put $\Delta=0$ if $d_f=1$ and
+$\Delta=\tau_{\mathsf A}$ otherwise. The final trajectory in
+the last orientation is $d Z(at)$, with signs acting on modal
+pairs. At time $(t+\Delta)/a$ it equals
+$(1,d_f d_g)Z(t)$. This preserves the positive lower velocity
+at the common mark of Section~\ref{sec:generations}. The remaining
+higher reflection is a symmetry. The return time in the last
+clock is the initial return time divided by $a$. This phase
+calculation concerns the nominal frequencies.
+
+
+All four connections are transverse on the sections of their
+respective active systems. For fixed small $\varepsilon$, each
+involves finitely many marked returns in its end periods.
+Hyperbolic continuation and the implicit function theorem on a
+common section give nearby connections for nearby frequencies at
+the same energy. A shared periodic orbit has the same continuation
+on both adjacent edges by local uniqueness in its supporting pair.
+After a common frequency scaling one can therefore concatenate
+copies of this pattern, choosing the sign lifts to agree at each
+common endpoint. The construction imposes no ordering between
+intervening frequencies that belong to different steps. This proves
+Proposition~\ref{prop:chain}.\qed
+\section{From a finite itinerary to an unforced string}
+\label{sec:generationproof}
+
+\begin{proposition}[Cascade]\label{prop:cascade}
+Fix $\beta,E>0$, $0<f<g$ and $1<a<g/f$.
+Use the modal variables $(x_i,v_i)$ and the energy with primitive
+$M_\beta(s)=\beta s+s^2/2$. Suppose a finite itinerary of periodic
+orbits on this energy surface has supports
+\[
+ (f,g)\longrightarrow(af,g)\longrightarrow(af,ag),
+\]
+allowing finitely many intervening transitions on unchanged supports.
+The last orbit agrees with the first after multiplying both frequencies
+by $a$, up to modal signs and phase. On each edge, in the subsystem of
+the union of its two supports, require both end orbits hyperbolic
+and the connecting orbit transverse on a fixed-energy section.
+Thus a switch of frequencies uses a four-dimensional section, and a
+planar transition uses a two-dimensional one. Assume both active modes
+of every periodic orbit are nontrivial.
+
+Then there exist real smooth data and a smooth solution of
+\eqref{eq:string} with the energy conservation and terminal behavior
+of Theorem~\ref{thm:classical}.
+\end{proposition}
+
+The proof retains the passive modes throughout, since a planar
+transition changes which modes must be propagated on each edge.
+The order of parameter choices matters. We first fix the itinerary,
+the compact frequency ranges, the signs, the common marks and the
+cuts. The estimates in Section~\ref{sec:far} determine a band width
+$K$ from these choices. Only then do we choose periodic frequency
+factors and a waiting rule on the infinite itinerary. We take the
+initial waiting parameter $J$ sufficiently large, choose an integer
+frequency scale $R$, and keep all these choices fixed as the number
+$N$ of generations tends to infinity.
+
+\subsection{Generations, marks and section maps}\label{sec:generations}
+
+Use labels $i=(l,d)$ with generation $l\ge0$ and $d\in\{F,G\}$.
+Write $F_l,G_l$ also for the labels themselves.
+Generation $j$ consists of one copy of the itinerary. Its switches
+are
+\[
+ (F_j,G_j)\longrightarrow(F_{j+1},G_j)
+ \longrightarrow(F_{j+1},G_{j+1}).
+\]
+Let $L$ be the number of edges per generation, including the planar
+ones. Number all marks $m=0,1,\ldots$ in chronological order with
+$j(m)=\lfloor m/L\rfloor$. Edge $m$ starts at mark $m$.
+Each label is introduced once, stays in the support until removed
+once, and then never returns. For the finite problem use $N$ complete
+generations, ending at mark $NL$, with just the labels $0\le l\le N$.
+
+The ideal frequencies will be
+\[
+ \Omega_{l,F}=a^l f b_{l,F},\qquad
+ \Omega_{l,G}=a^l g b_{l,G},
+\]
+where the $b$'s are close to one. In generation $j$ the ideal time unit
+is $a^{-j}$. The common multiplier of all active frequencies changes
+only time. For each periodic orbit mark a crossing $x_F=0$, $v_F>0$
+of its active $F$ oscillator. Such crossings follow from positivity
+of the coefficient and uniqueness for the oscillator equation.
+Use a return near a full physical period, allowing intermediate
+crossings. Lift the edges of one generation successively so their
+common end orbits agree. If the last orbit differs from the rescaled
+first by a negative $F$ sign, reflect the newly introduced $F$ pair
+on its introduction edge and all subsequent edges of this generation.
+It vanishes at the source of that switch. In the four-edge application
+one can also absorb this sign by a phase shift on $L_f=\mathsf A$,
+whose single hit negates both pairs. Thus only a $G$ sign can remain.
+Use the same positive crossing at each shared end, allowing this
+reflection at the last end. Start with the unreflected lift at mark
+zero. In each new generation reflect the incoming $G$ pair wherever
+it occurs if required to match the preceding end. Impose no closing
+sign at $NL$. There are only two lifts per edge, and reflections
+preserve the coefficient $c$.
+
+At mark $m$ write $h_m$ for the supporting frequencies in units
+of generation $j(m)$ and choose one full period $T_m$ in these
+units, taking a common multiple if needed. On either incident
+edge of generation $j$ use
+\[
+ \lambda h_m,\qquad T_m/\lambda,\qquad
+ \lambda=a^{j(m)-j}.
+\]
+In particular $\lambda=a$ on the incoming side of a new generation.
+Both sides use physical time $a^{-j(m)}T_m$. After time rescaling
+the supported return germs agree by local uniqueness of the
+transverse crossing near this period. Reflection in the free $G$
+pair conjugates the derivative by $\pm I_2$, leaving the matrix
+unchanged. Each off-support frequency also scales by $\lambda$, so
+the passive period transfer in the original $(x,v)$ coordinates
+is identical on the two sides. On a switch it is the external
+diagonal block for that label. The full sections on adjacent
+edges can have different dimensions.
+
+Choose the sign branches, marked phases and cuts by continuation
+from the nominal pattern using only the active frequencies, before
+making any spectator exclusions. The section chart omits the active $F$ pair,
+recovering its velocity from energy. The active $G$ pair is the
+internal coordinate. On a switch there is also an external coordinate,
+the new label on the initial side and the removed label on the final
+side. All these coordinates are the original $(x,v)$ pairs, unchanged
+when the time unit changes.
+
+Hyperbolicity gives a smooth continuation of each marked periodic
+point in its own two frequencies. The external zero remains zero
+in a larger subsystem. A transverse intersection on an intermediate
+section persists smoothly by the implicit function theorem applied
+to the local invariant manifolds continued for finite time.
+We thus fix a compact neighborhood of the nominal frequency factors,
+with nonempty interior, on which every edge and the shared marked
+orbits persist. We can make the factors independent in a small product
+of intervals. The continuation at a support depends only on its two
+frequencies, and that of an edge only on its active union.
+
+Cut each connection on the marked sections sufficiently far into
+the two tails. Use a single section map for the finite flight between
+cuts and period returns on the tails. The corresponding durations in
+generation units lie in a fixed compact subinterval of $(0,\infty)$.
+At distance $d$ returns from its cut a tail point is within
+$C e^{-\mu d}$ of the mark, where $\mu>0$ can also be chosen below
+all absolute logarithms of the moduli of the hyperbolic multipliers
+on the appropriate sections. These bounds are uniform after shrinking
+the product of intervals. At the mark the derivative on a switch
+section is block diagonal in internal and external coordinates.
+The off-support oscillator has zero first-order effect on the
+coefficient, and the time correction in its own derivative vanishes.
+Its $2\times2$ block is the passive period transfer. It has determinant
+one, as does the internal return derivative at a periodic point by
+Hamiltonian section invariance. In particular each block has one stable
+and one unstable line.
+By compactness, decreasing $\mu$ if needed, the unstable and
+stable multipliers of each such block have moduli at least $e^\mu$
+and at most $e^{-\mu}$ respectively, and the absolute determinant of
+unit vectors on the two lines is at least $\mu$. Indeed the lines
+vary continuously as unoriented lines. Choose an ordered unstable
+and stable unit basis once per matrix, using the identical basis
+for equal matrices. Its norm and inverse norm are uniformly bounded.
+These margins concern the active sections, including the external
+blocks of switches. No spectral margin on other passive labels
+has been used.
+
+Choose constants
+\[
+ 0<\alpha<\mu/4,\qquad 0<\kappa<(\log a)/5,\qquad
+ H_l=(J+l)^2,\qquad \delta_l=e^{-\kappa(J+l)},\qquad
+ R_l=e^{-\alpha H_l/4}
+\]
+with $J$ a large integer. Each mark has its own number of returns
+$n_m$ satisfying
+\[
+ H_{j(m)}\le n_m\le H_{j(m)}+C_K ,
+\]
+to be selected below for a fixed band width $K$.
+The middle node $C_m$ is $n_m$ returns after the preceding cut
+and $n_m$ returns before the following one, omitting the missing
+half at either global end. An edge is the segment $C_m$ to $C_{m+1}$.
+Its reference is the truncated connecting orbit.
+The two references at a middle can have different internal values,
+both within $C e^{-\mu n_m}$ of the same marked value.
+External coordinates on opposite incident switches, if both occur,
+are distinct labels. At a shared middle the external endpoint of
+one incident switch is the very same slot as its passive value on
+the other incident edge. There is just one entry for this label.
+
+\subsection{Passive bands and the boundary lines}\label{sec:bands}
+
+In any one time unit a passive pair satisfies
+\[
+ x'=\rho v,\qquad v'=-\rho c x,\qquad -x''=\rho^2 c x .
+\]
+Its transfer has determinant one. A label $i=(l,d)$ with $l>0$
+is passive before the middle starting its introduction switch.
+Its past band is the part of this passive prefix on generations
+$|j-l|\le K$, read forward. A label with $l<N$ is passive after the
+middle ending its removal switch. Its future band is the part of
+this suffix on generations $|j-l|\le K$, read backward.
+Take an integer $K\ge1$. Each band runs from its outer end to its
+inner end at the switch.
+Every nonempty band ends in a hyperbolic half-stay by the switch
+hypothesis. Its limiting line is the unstable line there in the
+direction of travel, thus the forward stable line for a future band.
+
+For the four edges in Section~\ref{sec:conclusion}, write $[u,v)$ for the edges
+$m=u,\ldots,v-1$, listed in chronological order. Put
+$m_-(l)=4\max(0,l-K)$ and $m_+(l)=4\min(N,l+K+1)$.
+The two switches in generation $j$ are edges $4j$ and $4j+2$.
+Excluding the switch itself on each side gives
+\[
+\begin{array}{ccc}
+\toprule
+ \text{Label} &\text{Past band }(0<l\le N)&\text{Future band }(0\le l<N)\\
+\midrule
+ F_l &[m_-(l),4l-4)&[4l+1,m_+(l))\\
+ G_l &[m_-(l),4l-2)&[4l+3,m_+(l))\\
+\bottomrule
+\end{array}
+\]
+In particular the past band of $F_1$ is empty, whereas the future
+band of $G_{N-1}$ consists of the last planar edge. For $N=1$ the
+four bands, in the order past $F_1$, past $G_1$, future $F_0$,
+future $G_0$, are $\varnothing,[0,2),[1,4),[3,4)$.
+
+On a reference return write $U$ for the passive limiting period
+matrix at its marked orbit and divide each return transfer by
+$g_U=\max|\operatorname{spec}U|$. Use the same divisor for the inverse
+and divisor one on a central flight. Let $P$ be the full band product
+and $D$ the product of its divisors. We arrange that all normalized
+subproducts are uniformly bounded by $C_K$, and, for each nonempty band,
+\begin{equation}\label{eq:genband}
+ \|P/D\|\ge c_K>0,\qquad
+ \|(I-ee^t)P/D\|=o(1)
+\end{equation}
+as $J\to\infty$, uniformly in the truncation. Here $e$ is a unit
+vector on the limiting line at the inner end. Constants with subscript
+$K$ may depend on the ideal frequencies chosen for this band width.
+
+\paragraph{Independent frequency choices.}
+Take a common open interval $(b_-,b_+)$ about one whose closure
+lies in the permitted range for each factor. The active frequencies
+in generation units are bounded above by $a g b_+$. The duration
+bound and $\mu,\alpha,\kappa$ are already fixed. Thus the coefficients
+of $H_l$ in the two far estimates of Section~\ref{sec:far} can be
+made small by increasing $K$ uniformly on this box. A fixed band
+multiplier can be absorbed later by increasing $J$, as can a fixed
+constant in the jump bound since $\sup_j H_j\delta_j\to0$.
+Take $K$ large enough that labels more than $K$ generations apart
+have frequency ratio outside $[1/2,2]$ for every allowed choice of
+the factors. Its further size requirements are given below and are
+independent of the specific factors. Choose the $b_{l,d}$ periodic
+in $l$ with period $p>2K+6$, varying all $2p$ entries independently.
+Within any band a passive label has an independent factor after
+fixing all frequencies of any one edge on which it is passive.
+In fact the active generations belong to $\{j,j+1\}$, so their
+distance from $l$ is at most $K+1<p$. A factor with the same
+residue and the same letter would be the label itself. This
+also applies to a planar edge with unchanged support. Conditional
+on the other $2p-1$ factors the active connection and its coefficient
+are fixed and the tested frequency is proportional to the remaining
+factor. The sign choices form a finite list and all exclusions can
+be imposed for all of them.
+We may exclude coincidences of distinct labels, since comparable
+pairs have only finitely many types modulo $p$. Consequently distinct
+ideal frequencies have a uniform relative separation.
+
+For a fixed marked pair the passive trace as a function of $\rho$
+is real analytic. Its expansion over a period $P_0$ is
+\[
+ 2-\rho^2 P_0\int_0^{P_0}c(s)\,ds+O(\rho^4),
+\]
+by iterating the integral equation. The quadratic term is nonzero.
+We exclude the countable family of trace values $2\cos(\pi u)$,
+$u\in\mathbb Q$, for passive returns in bands. For each value the
+exceptional set is discrete in $\rho$ by real analyticity.
+
+On a band edge where the passive block is hyperbolic at both ends,
+we also exclude nonzero passive solutions decaying at both infinities
+of the full connection. At fixed active frequencies let $x_1,x_2$
+be such solutions for distinct positive $\rho_1,\rho_2$. Integration
+by parts gives
+\[
+ (\rho_1^2-\rho_2^2)\int_{\mathbb R}c(t)x_1(t)x_2(t)\,dt
+ =\big[x_1x_2'-x_1'x_2\big]_{-\infty}^{+\infty}=0.
+\]
+Exponential decay also holds for the derivatives, by the tail
+equations. Thus the exceptional frequencies give orthogonal nonzero
+vectors in the separable space $L^2(\mathbb R,c(t)\,dt)$ and are
+at most countable.
+
+The trace tests are measurable by continuous dependence. For the
+second exclusion take a unit vector at one cut and transport it to
+the $r$-th return from each cut toward its respective infinity,
+including the central flight on one side. For fixed $r$ both
+transports vary continuously in the factors and the vector.
+For an integer $m\ge1$, require both resulting norms to be at most
+$m e^{-r/m}$ for all integers $r\ge0$. This is a closed condition
+on the product of the factor box and the unit circle. Its projection
+onto the factor box is relatively closed by compactness of the
+circle. Take the countable union
+over $m$ and intersect with the open set of hyperbolicity at both
+ends. This gives exactly the second exceptional set, since the tail
+argument below shows exponential decay for every bounded solution at
+a hyperbolic end, and the transfers between returns are bounded.
+The one-dimensional slices in the independent passive factor are
+null. Fubini's theorem therefore removes only a null set of the
+factor box.
+Fix admissible factors. Up to time units and signs the resulting
+edges and passive period matrices within the bands form a finite list.
+
+\paragraph{Products on a half-stay.}
+At distance $h$ from the cut a passive return is
+$U+O_K(e^{-\mu h})$, in the same $(x,v)$ coordinates on both
+sides of a middle. In an adapted norm $\|U/g_U\|=1$ by diagonalization
+or conjugacy to a rotation. Thus every normalized subproduct on
+a half-stay is bounded by a constant times
+$\prod_{h\ge0}(1+C_K e^{-\mu h})$. Replacing factors at $h\ge R$
+by their limiting ones costs $O_K(e^{-\mu R})$ by telescoping.
+There are boundedly many half-stays and central flights per band
+for fixed $K$. This proves the subproduct bound.
+
+At an elliptic stay the incoming product from the cut toward the
+middle has form $U^n B+o(1)$ and the outgoing one $B' U^n+o(1)$,
+with fixed invertible $B,B'$. Factoring the bounded powers at
+the middle gives Cauchy limits by the replacement estimate, and the
+limits have determinant one. At a hyperbolic stay,
+$(U/g_U)^n$ up to the expanding sign is the unstable projection
+plus $g_U^{-2n}$ times the stable projection. More precisely, let
+$\sigma$ be the sign of the expanding eigenvalue and $\Pi_u$ the
+unstable projection. Write $A_n$ for the incoming product of $n$
+returns starting at the cut, multiplied by $(\sigma/g_U)^n$.
+Replacing the last $n-r$ factors by $\sigma U/g_U$ and using the
+spectral decomposition gives
+\[
+ \|A_n-\Pi_u A_r\|\le
+ C_K\big(e^{-\mu r}+g_U^{-2(n-r)}\big),\qquad 0\le r\le n .
+\]
+Comparing two long products at the same $r$, then letting $r$
+increase, proves convergence with image contained in the unstable
+line. For a product starting at distance $r$ from the cut the same
+replacement estimate puts its limit within $C_K e^{-\mu r}$ of
+$\Pi_u$. This limit is nonzero for large $r$. Multiplication on the
+right by the invertible $A_r$ proves that the full limit has rank one.
+
+To identify the kernel, denote the passive transfer at step $r$ by $T_r$,
+write $b=\sigma g_U$, and let $L_r$ be the signed normalized limit
+starting at this step. We have $L_r A_r=L_0$ by concatenation and
+$\|L_r-\Pi_u\|\le C_K e^{-\mu r}$. For $z_0\in\ker L_0$, put
+$z_r=b^r A_r z_0$. Then $L_r z_r=0$, whence
+$\|\Pi_u z_r\|\le C_K e^{-\mu r}\|z_r\|$. The identity
+$U=b^{-1}I+(b-b^{-1})\Pi_u$ gives
+\[
+ \|z_{r+1}\|\le
+ \big(g_U^{-1}+\|T_r-U\|+
+       |b-b^{-1}|\|L_r-\Pi_u\|\big)\|z_r\|.
+\]
+The multiplier is eventually bounded by a fixed number less than one.
+Thus $z_r$ decays exponentially. Conversely any bounded solution has
+$A_r z_0=b^{-r}z_r\to0$, hence $z_0\in\ker L_0$. This identifies the
+kernel with the forward decaying line. The argument uses only
+hyperbolicity at this end and the exponential approach of the
+coefficients, so it also applies before the frequency exclusions.
+
+The outgoing normalized limit has kernel the stable line at the
+middle and image the backward decaying line at its cut. This follows
+by reversing the argument, using
+$\operatorname{adj}(P/D)=P^{-1}/D$ for a determinant-one $2\times2$
+matrix $P$.
+
+\paragraph{Selecting the waits.}
+Work in chronological order, also for bands eventually traversed in
+reverse. At a shared hyperbolic middle the unstable image and stable
+kernel are transverse. Between two consecutive hyperbolic stays
+with no elliptic stay between them, a zero contraction of the two
+rank-one limits across the flight would give a solution decaying
+at both ends, already excluded. Exponential decay at the return
+nodes implies the same in continuous time by the uniform bounds on
+arcs. Otherwise use the last intermediate elliptic mark $m$.
+Its two powers combine to $U^{2n_m}$, since the marks coincide.
+In real rotation coordinates the scalar contraction of the rank-one
+factors across the intervening invertible matrices has absolute value
+\[
+ |w|\,|v|\,|\cos(2n_m\theta+\zeta)|.
+\]
+Here $\theta/\pi$ is irrational. The incoming vector uses only earlier
+waits and the outgoing covector uses none. Both lengths are uniformly
+bounded above and below because there are finitely many types and
+boundedly many invertible factors with bounded inverses.
+
+Make the tests on the infinite itinerary. A mark used for a test
+is strictly inside its band, so the outgoing edge has
+$|j(m)-l|\le K$. For a fixed label the past and future bands are
+disjoint and a given elliptic mark can be the last intermediate
+mark of at most one gap between successive hyperbolic stays.
+Thus there are at most $M_K=2(2K+1)$ tests at any mark.
+In chronological order truncation at a complete generation deletes
+a suffix of the list of half-stays and flights for any retained
+band. It cannot introduce a new consecutive pair of hyperbolic
+half-stays. A surviving intermediate elliptic mark still has
+both halves. Thus no new tests appear even for bands eventually
+traversed in reverse. The scalar between the two halves at an
+unchanged hyperbolic mark is already nonzero by the common
+projection.
+
+We can use a waiting window of exactly $M_K+1$ integers. Over the
+finite list of elliptic angles $\theta$, put
+\[
+ 2\eta=\min_{\theta,\ 1\le d\le M_K}|\sin(2d\theta)|>0 .
+\]
+Positivity follows from irrationality of $\theta/\pi$. If the list
+is empty take $\eta=1/2$. A test excludes at most one integer in
+$[H_{j(m)},H_{j(m)}+M_K]$ by the criterion
+$|\cos(2n_m\theta+\zeta)|<\eta$. Indeed, if two distinct integers
+$a_0<b_0$ failed, then $x=2b_0\theta+\zeta$ and
+$y=2a_0\theta+\zeta$ would satisfy
+\[
+ 2\eta\le|\sin(x-y)|\le|\cos x|+|\cos y|<2\eta .
+\]
+At most $M_K$ integers are therefore forbidden. Choose the least
+surviving integer at each mark in chronological order. This defines
+an infinite schedule for each $J$ before choosing $N$. Use its
+$n_0$ on the first outgoing half and its $n_{NL}$ on the last
+incoming half. For $J\ge1$ and $J^2\ge M_K$ we have
+$n_m\le2H_{j(m)}$, so an edge of generation $j$ has at most
+$2H_j+1+2H_{j+1}\le11H_j$ steps, including its central flight.
+All scalar contractions in each limiting product are now bounded
+away from zero. Outer elliptic pieces have bounded inverses. The
+last hyperbolic image is the unstable line in chronological order,
+and at a hyperbolic start the kernel is the stable line.
+The adjugate identity reverses these claims for the opposite
+orientation. The uniform replacement estimates give
+\eqref{eq:genband}.
+
+\paragraph{Actual lines.}
+These estimates persist for transfers perturbed by a total
+$o(1)$ in matrix norm per band, keeping the reference divisors.
+Expansion in the error factors with total norm $\xi$ costs at most
+$C_K(\exp(C_K\xi)-1)$ by the subproduct bound. For an empty band
+take $P=I$ and $D=1$. Choose a unit vector $e$ on the forward
+unstable line of the external block at the source for an empty past
+band, or on the forward stable line at the target for an empty future
+band. These lines exist by the switch hypothesis, independently of
+the presence of any passive returns. In all cases put
+\[
+ z_* = \frac{P^t e}{|P^t e|^2},\qquad
+ \ell=\operatorname{span}(Pz_*).
+\]
+For an empty band this gives $z_*=e$ and $\ell=\operatorname{span}(e)$
+exactly. For a nonempty band $|P^t e|\ge c_K D/2$ for large $J$.
+Every prefix applied to $z_*$ is bounded by a fixed constant,
+since its divisor product is at most $D$. Also $e^t Pz_*=1$
+and $Pz_*$ tends to $e$. In fact the perpendicular part has norm
+at most $\|(I-ee^t)P/D\|\,D/|P^te|=o(1)$.
+For a reversed band the error of an individual inverse is bounded
+by the same error in Euclidean operator norm, since adjugation of
+a two-by-two matrix is linear and norm preserving. Thus $\ell$ varies continuously with the
+transfers and tends uniformly to the limiting line. Every vector
+on $\ell$ propagates outward throughout the band at a cost bounded
+by $C_K$ times its length, using the inverses of exactly those
+transfers that defined $P$. Indeed if $P=P_2P_1$ then back-propagating
+$\lambda Pz_*$ through $P_2$ gives precisely $\lambda P_1z_*$.
+The normalization $e^tPz_*=1$ implies $|\lambda|\le|\lambda Pz_*|$.
+This identity avoids any estimate on a large unnormalized inverse.
+
+\subsection{A uniform linear inverse including the joins}\label{sec:inverse}
+
+On each edge use the fixed-energy section maps $F_s$ in its active
+subsystem at the ideal frequencies. Here $s$ numbers successive
+section nodes, and at a middle we keep two copies of the internal
+coordinate. Write $a_s$ for the edge reference, $A_s=DF_s(a_s)$.
+For corrections $w_s$ on a generation $j$ edge use the maximum norm
+with denominators
+\[
+ \delta_j\quad\text{internally},\qquad
+ \delta_j e^{-\alpha d_s}\quad\text{externally}.
+\]
+The external coordinate is present only on switches.
+The distance $d_s$ counts returns from the cut on that side of the
+edge, with zero at either cut. Consider the recurrence
+\[
+ w_{s+1}-A_s w_s=r_s
+\]
+on every step, including the chart change on each central flight.
+Prescribe the difference of the two internal corrections at every
+shared middle. At the first and last nodes require the internal
+correction to lie on the initial unstable and final stable line,
+respectively. At each switch prescribe the perpendicular projection
+of the initial and final external corrections relative to the
+corresponding selected lines $\ell$. Measure $r_s$ in the receiving
+norm, the join data with the smaller of the two internal denominators,
+and the projected data with the corresponding endpoint denominators.
+End conditions on internal corrections may similarly be given
+inhomogeneous perpendicular projections.
+
+For all sufficiently large $J$ and lines uniformly close enough to
+their limits, this system has a bounded inverse independent of $N,J$.
+If there are $M$ edges and $S$ switches, solving the recurrences
+alone leaves $2M+2S$ free initial scalars. There are $2(M-1)$ join
+equations, two global end equations and $2S$ projections on switches.
+For the four edges of Section~\ref{sec:conclusion} the counts are $M=4N$, $S=2N$
+and $12N$ remaining scalars, matched by $(8N-2)+2+4N=12N$
+conditions. The switch which changes $F$ changes the omitted oscillator
+at the flight, while retaining the same internal
+$G$ slot. The switch which changes $G$ changes that internal slot,
+while retaining the marked $F$. The two charts have the same
+dimension on both sides of either flight. It remains to prove
+the uniform estimate.
+
+Otherwise let $J$ tend to infinity and the line errors to zero, with
+corrections of weighted norm one and data tending to zero. Extract
+a local limit of normalized coordinates about a maximizing node.
+This is possible by diagonal extraction, the finite list of edge
+types and bounded ratios of adjacent internal denominators.
+The lengths of all half-stays tend to infinity.
+
+\begin{itemize}
+\item Near a cut, divide throughout that edge by $\delta_j$ and
+discard the remaining exponential weight. The limit is a nonzero
+bounded full variational solution along the connection. On a tail
+the bounded forward solutions are exactly the stable tangent space,
+and the corresponding backward solutions the unstable tangent space.
+Indeed in a fixed eigenbasis far out on a forward tail write the
+recurrence as $z_{r+1}=(D+E_r)z_r$, $r\ge0$, with
+$\|D_s\|,\|D_u^{-1}\|\le q<1$ on the stable and unstable blocks
+in the maximum norm. Choose the starting point so that
+$\eta_*=\sup_r\|E_r\|<1-q$. A bounded solution with zero initial
+stable component satisfies
+\[
+ z_r^s=\sum_{k=0}^{r-1}D_s^{r-1-k}(E_kz_k)^s,\qquad
+ z_r^u=-\sum_{k=r}^\infty D_u^{r-1-k}(E_kz_k)^u .
+\]
+The second identity follows by iterating backward from a bounded
+terminal value and sending the terminal index to infinity. Thus
+$\|z\|_\infty\le\eta_*\|z\|_\infty/(1-q)$, proving uniqueness
+for each prescribed initial stable component.
+The local stable manifold supplies that dimension of bounded
+variations. The same holds backward. The section maps are invertible
+along the connection, so transversality rules out a common nonzero
+variation on the central section.
+\item Far from the cuts, the conjugated derivatives tend to block
+diagonal constants on either half-stay. In the notation of
+this section put $W_s=\delta_j\operatorname{diag}(I_2,
+e^{-\alpha d_s}I_2)$ on a switch. The conjugated matrix is
+$W_{s+1}^{-1}A_s W_s$. In fact on a switch return
+the external output has form $T(u,z)z$, with $u$ internal and
+$z$ external. Its derivative in $u$ is $O(e^{-\mu d_s})$ at the
+reference, hence is $O(e^{-(\mu-\alpha)d_s})$ after weighting.
+The other off-diagonal block is $O(e^{-\alpha d_s})$ by boundedness
+of the unweighted derivative. The external diagonal block acquires
+the factor $e^{-\alpha}$ on the initial side and $e^\alpha$ on
+the final side. Both remain hyperbolic with unchanged splitting.
+Away also from middles, a bounded full orbit of the limiting constant
+hyperbolic matrix must vanish.
+\item Near a middle the two internal half-lines join to give a
+bounded full orbit of the same hyperbolic period derivative, after
+using the same internal denominator on both sides. The ratio
+between the two original denominators is in $[e^{-\kappa},e^\kappa]$,
+so a nonzero normalized limit is preserved. The join error
+vanishes. At a global end the prescribed internal line instead
+forces zero on the single half-line. Each external half-line present
+there or at a middle starts on the unstable line for forward time
+or ends on the stable line for backward time. Thus boundedness
+forces zero on it too.
+\end{itemize}
+Each possibility contradicts the normalized maximum. This proves
+the estimate, and finite-dimensional squareness gives existence
+and uniqueness.
+
+\subsection{Finite trial systems and an energy offset}\label{sec:trial}
+
+Choose an integer $R\ge e^{4\kappa J}$ and use the integer sine
+frequencies $\omega_i=\lfloor R\Omega_i+1/2\rfloor$. Relative separation
+and a common positive lower bound on $\Omega_i$ imply
+$R|\Omega_i-\Omega_{i'}|>1$ for $i\ne i'$ once $J$ is large.
+Thus all $\omega_i$ are distinct and positive. Use time $\tau=Ra^j t$
+on generation $j$, so $\rho_i=\omega_i/(Ra^j)\asymp a^{l-j}$ for
+$i=(l,d)$. The absolute error in the scaled frequency satisfies
+\[
+ |\rho_i-a^{-j}\Omega_i|\le\frac1{2Ra^j}
+ \le \tfrac12 e^{-4\kappa J-j\log a}=O(\delta_j^2).
+\]
+The comparison constants here can be fixed before choosing $K$,
+using the original compact factor intervals.
+
+Let $\varphi_n(x)=\sqrt{2/\pi}\sin(nx)$ for integers $n\ge1$. These
+functions are orthonormal for Lebesgue measure and complete by odd
+extension to $(-\pi,\pi)$ and completeness of the trigonometric system.
+They vanish at both endpoints and $A\varphi_n=n^2\varphi_n$.
+For $q\ge0$ the spectral domain $D(A^q)$ consists of the functions
+$z\in L^2$ for which
+\[
+ \|A^q z\|^2=\sum_{n\ge1}n^{4q}|\langle z,\varphi_n\rangle|^2
+\]
+is finite. Write the finite solution as
+$w(t)=\sum_i w_i(t)\varphi_{\omega_i}$ and set
+$x_i=\omega_i w_i$, $v_i=\dot w_i$, $Z_i=(x_i,v_i)$.
+We allow constant offsets $B,G$ and use the equations in generation
+time and their energy relation
+\begin{equation}\label{eq:genenergy}
+ \begin{aligned}
+ x_i'&=\rho_i v_i,\qquad v_i'=-\rho_i c x_i,
+ & c&=\beta+\sum_i x_i^2-B,\\
+ \sum_i v_i^2+M_\beta\Big(\sum_i x_i^2-B\Big)&=E+G .
+ \end{aligned}
+\end{equation}
+For a trial, assign coordinates at every section node except for
+the omitted $F$ pair. At a shared middle identify the two copies
+of each stored pair, including a pair external on one side and
+passive on the other. In the following closed convex constraints
+use the maximum norm on each pair. Conversion to or from Euclidean
+length in the transfer estimates costs at most a factor two.
+\begin{itemize}
+\item On an edge in generation $j$, active coordinates differ from
+their reference by at most the corresponding denominators of the
+linear inverse.
+\item Every passive coordinate $i=(l,d)$ satisfies $|Z_i|\le R_l$.
+Use the same bound on external coordinates at switch endpoints,
+including global endpoints.
+\item On each step of a generation $j$ edge, for all $l<j$ require
+$|Z_i(s+1)-Z_i(s)|\le C_{\rm slow}\rho_i R_l$.
+Such labels are passive throughout this and all later edges.
+\end{itemize}
+Here $C_{\rm slow}$ is a fixed large constant from the uniform
+duration and coefficient bounds below. The trial set is compact by
+closedness and boundedness in finite dimension. For an initial
+trial use the active references inside edges. At every middle,
+including both global ends, use the common marked internal value
+and set any external entry to zero. Set every passive entry to
+zero. At $C_m$ the changes in the active slots are bounded by
+$C e^{-\mu n_m}$. On either incident edge of generation $j$,
+\[
+ \frac{C e^{-\mu n_m}}{\delta_j e^{-\alpha n_m}}
+ \le C\exp\bigl(-(\mu-\alpha)H_j+\kappa(J+j)\bigr)=o(1)
+\]
+uniformly, since $j(m)\ge j$. Thus both active bounds hold, the
+two copies agree and every required slow difference vanishes.
+
+Use terminal values at $C_{NL}$ to set the offsets, writing
+$B=B_N$, $G=G_N$ throughout the finite problem, where
+\[
+ B_N=\sum_{l<N,\,d}x_{l,d}(C_{NL})^2,\qquad
+ G_N=\sum_{l<N,\,d}v_{l,d}(C_{NL})^2 .
+\]
+These sums exclude $(N,F)$ and $(N,G)$, both of which remain in
+the equations of motion. Every included pair is passive on the last
+edge or external at its final endpoint. Thus
+$0\le B,G\le 2\sum_{l\ge0}R_l^2$ and $B<\beta/2$ for large $J$.
+The offsets depend continuously on the input table. They are fixed
+on every arc of this trial, including across changes of generation.
+For a node on an edge of generation $j$, write $\mathcal P$ for
+the labels outside the active union of that edge. Then
+\begin{equation}\label{eq:genfreeze}
+ \left|\sum_{i\in\mathcal P}x_i^2-B\right|
+ +\left|\sum_{i\in\mathcal P}v_i^2-G\right|
+ \le C\left(H_j a^{-j}\sum_{l<j}a^l R_l^2+
+ \sum_{l\ge j}R_l^2\right)=o(\delta_j^2).
+\end{equation}
+For $l<j$ this follows by summing the slow differences to the terminal
+node, using $\sum_{h\ge j}H_h a^{j-h}\le C H_j$ and at most $C H_h$
+steps in generation $h$ once $J$ is large. For $l\ge j$ the passive
+entries and the included terminal entries have the direct Gaussian
+bound. After division by $\delta_j^2$ the first term is bounded by
+$C H_j\exp(-j(\log a-2\kappa)+2\kappa J-\alpha J^2/2)$.
+The second term also tends to zero uniformly. For example the sum
+$\sum_{l\ge0}a^l R_l^2$ is bounded by
+$e^{-\alpha J^2/2}/(1-ae^{-\alpha J})$ when $ae^{-\alpha J}<1$.
+The polynomial $H_j$ is absorbed uniformly using
+$\log a-2\kappa>0$. The estimate uses only the bounds on the
+trial, before imposing the flow equations.
+
+\paragraph{Short arcs from a trial.}
+Recover the omitted pair by $x_F=0$ and the positive velocity from
+\eqref{eq:genenergy}. By \eqref{eq:genfreeze} this velocity differs
+by $O(\delta_j^2)$ from the velocity in the ideal active energy
+chart at the same trial coordinates. All reference crossings have
+a uniform positive margin. Start an exact finite-system arc
+independently at each trial node with a following step.
+Stop near the chosen reference duration at the specified section.
+Write $c_s$ and $\tau_s$ for this arc's coefficient and stopping
+time. For each label $i$ define $T_{i,s}=U_{i,s}(\tau_s)$ by
+\[
+ U_{i,s}'(\tau)=\rho_i
+ \begin{pmatrix}0&1\\-c_s(\tau)&0\end{pmatrix}U_{i,s}(\tau),
+ \qquad U_{i,s}(0)=I .
+\]
+The coefficient includes every mode of the input arc. The matrix
+has determinant one. When applied to a corrected pair it uses the
+same $c_s$ and $\tau_s$, with no new evolution of the coefficient.
+
+To justify these stops uniformly in dimension, fix a time bound
+larger than the maximal reference duration. Total squared amplitudes
+are bounded by energy and $c\ge\beta/2$. On an arc put
+\[
+ W=\sum_{i\in\mathcal P}(1+\rho_i^2)(c x_i^2+v_i^2).
+\]
+Initially $W=o(1)$ uniformly since $\rho_i\le C a^{l-j}$ and
+$\sum_{l\ge0}(1+a^{2l})R_l^2=o(1)$. While $W\le1$,
+$c'=2\sum_i\rho_i x_i v_i$ and
+$c''=2\sum_i\rho_i^2(v_i^2-c x_i^2)$ are uniformly bounded.
+The identity $(c x_i^2+v_i^2)'=c' x_i^2$ and Gronwall close the
+bootstrap on the fixed time interval. Every passive pair stays
+bounded by $C R_l$. Its variation is bounded by $C\rho_i R_l$.
+Thus \eqref{eq:genfreeze} holds on the arc with an adjusted constant.
+
+The active variables therefore solve the ideal active equations
+up to an $O(\delta_j^2)$ error in their vector field. Bounded-time
+comparison and the crossing margin give an $O(\delta_j^2)$ error in
+the active solution and stopping time relative to the ideal flow
+from the same trial coordinates. In particular the desired crossing
+exists and is unique in the selected time interval. For a fixed
+finite system the root varies continuously by transversality.
+The flow and the matrices $T_{i,s}$ thus vary continuously as
+well. Comparing to the reference costs
+$O(\delta_j)$ in the active solution, coefficient and time.
+Consequently the passive return and flight matrices in a band have
+errors $O_K(\delta_j)$ from the ideal matrices, including the time
+change. The total error is $o(1)$ by
+$\sup_j H_j\delta_j\to0$, as required for the line selection.
+
+At a join of unmatched trial arcs let $\Delta c$ denote the jump
+from the end value to the next start value. Within an edge the
+two reference endpoints agree exactly, including at the cuts. At
+a middle $C_m$ both reference coefficients are within
+$O(e^{-\mu n_m})$ of the same marked value. The trial comparisons
+on either side cost $O(\delta_j)$ if the join is counted in the
+earlier generation $j$, since $\delta_{j+1}\le\delta_j$.
+Consequently, even before matching,
+\[
+ |\Delta c|\le C\delta_j,\qquad
+ \sum_{\text{joins in generation }j}|\Delta c|\le C H_j\delta_j .
+\]
+For the propagation argument it suffices that the jump constant
+be uniform in $J,N$ after the factors have been chosen. Denote it
+by $C_{\rm jump}$, allowing dependence on those factors. Taking
+$J$ large gives a jump sum at most $C_{\rm jump}$ per generation.
+
+\subsection{Propagation beyond the bands}\label{sec:far}
+
+In the far past $j<l-K$ the relative frequency $\rho_i$ is large.
+For a passive oscillator in the trial coefficient the form
+\[
+ \mathcal H=\sqrt c\,x^2+v^2/\sqrt c,\qquad
+ \widetilde{\mathcal H}=\mathcal H+\frac{c'}{2\rho_i c^{3/2}}xv
+\]
+satisfies $\mathcal H'=-c'(xv)'/(2\rho_i c^{3/2})$.
+Thus $\widetilde{\mathcal H}$ is uniformly positive definite for
+large $K$ and $|\widetilde{\mathcal H}'|
+\le C\widetilde{\mathcal H}/\rho_i$.
+For nonzero data at a join the logarithmic comparison of these
+forms in either direction costs at most
+$C(|\Delta c|+\rho_{\rm old}^{-1}+\rho_{\rm new}^{-1})$,
+by the uniform bounds on $c,c'$ and $1/c$.
+The form is compared on the same propagated vector at each join.
+The zero vector stays zero. With $C_*=C(1+C_{\rm jump})$, the
+resulting norm bound in either direction on any partial path is
+\[
+ C\exp\left(C_*(l+1)+C\sum_{j<l-K}H_j a^{j-l}\right)
+ \le C\exp\left(C_*(l+1)+C a^{-K}H_l\right).
+\]
+In the far future $j>l+K$ the elementary bound from the oscillator
+equation suffices, giving the cost
+\[
+ \exp\left(C\sum_{j>l+K}H_j a^{l-j}\right)
+ \le \exp\left(C(1+K)^2 a^{-K}H_l\right).
+\]
+
+The coefficients $C$ of the geometric sums require only the initial
+compact factor intervals, the finite itinerary and the bound
+$n_m\le2H_{j(m)}$. We can therefore
+choose $K$ before the periodic perturbations so that each coefficient
+of $H_l$ from the geometric sums is less than $\alpha/16$.
+Then choose ideal frequencies and a bounded waiting window, and
+finally increase $J$ and choose $R$. For sufficiently large $J$,
+$C_*(l+1)\le\alpha H_l/16$ uniformly in $l$, since
+$H_l=(J+l)^2\ge J(l+1)$ for $J\ge1$.
+An external endpoint of size at most $C e^{-\alpha H_l/2}$
+on its selected line can now be continued outward throughout its
+passive part with size at most $R_l$. The fixed band constant is
+absorbed by further increasing $J$.
+
+\subsection{Matching the finite system}\label{sec:matching}
+
+Denote the trial active slots by $y_s$ and the active output of each
+independently started short arc by $Y_s$. Compute all selected
+lines using the actual passive transfers of these arcs. Solve the
+linear problem above with
+\[
+ r_s=Y_s-F_s(a_s)-A_s(y_s-a_s).
+\]
+Choose the join data to give equality of the two corrected internal
+coordinates $a+w$ at each middle. Impose zero global internal end
+projections on the corrections, and zero perpendicular projections
+on the corrected external endpoints $a+w$ relative to their selected
+lines. In this paragraph $a_s$ always denotes a reference point.
+Use $a_s+w_s$ as the new active coordinates.
+
+Internally $r_s=O(\delta_j^2)$ by the comparison with the ideal
+flow from the trial input and Taylor's theorem. The same estimate
+works externally on the central flight, where $d_s=d_{s+1}=0$.
+On a switch return put $p=(u,z)$, $h=(\Delta u,\Delta z)$
+and $q=p+h$. The same external label $i$ is retained in both
+charts. Its ideal output is $T(p)z$ and its actual output is
+$T_{i,s}(z+\Delta z)$. Subtracting the ideal value and derivative
+at $p$ gives exactly
+\[
+ \begin{aligned}
+ (r_s)_{\rm ext}
+   &=[T(q)-T(p)-DT(p)h]z+[T(q)-T(p)]\Delta z\\
+   &\quad+[T_{i,s}-T(q)](z+\Delta z).
+ \end{aligned}
+\]
+The first two terms cost at most
+$C(\delta_j^2 |z|+\delta_j|\Delta z|)$ by the uniform $C^2$ bounds
+for the ideal matrix, including its event time. For the last term
+compare the fundamental matrices from the same trial coordinates
+$q$. The scaled frequencies and coefficients differ by
+$O(\delta_j^2)$ at common times and the stopping times differ by
+$O(\delta_j^2)$. The external frequency on this switch is bounded,
+so integration of the matrix equations and Gronwall give
+$\|T_{i,s}-T(q)\|\le C\delta_j^2$.
+Since $|z|\le C e^{-\mu d_s}$, $|\Delta z|\le
+\delta_j e^{-\alpha d_s}$ and $|d_s-d_{s+1}|\le1$, the external
+residual is $O(\delta_j^2 e^{-\alpha d_{s+1}})$.
+The join and endpoint data before division by their denominators
+are $O(e^{-\mu n_m})$ by exponential convergence of both incident
+references. Thus all normalized data tend to zero uniformly in
+$N$. The inverse estimate places the new active slots within their
+bounds. In particular each corrected external endpoint has size
+at most $C e^{-\alpha H_l/2}$ for its label generation $l$.
+Indeed its reference value and correction together cost at most
+$2\delta_j e^{-\alpha n_m}$, and $l\le j+1$ gives $H_l\le2H_j$
+for $J\ge3$.
+
+\paragraph{Jumps from the correction equation.}
+One can also obtain the jump estimate of Section~\ref{sec:trial}
+directly from these corrected active coordinates, before any far
+propagation. Set $\widehat y_s=a_s+w_s$. On a step from $s$ to $t$
+the output $Y_s$ is expressed in the target chart, with the
+destination $F$ oscillator omitted. The correction equation gives
+\[
+ Y_s-\widehat y_t=A_s(y_s-\widehat y_s).
+\]
+Let $L_*$ bound $\|A_s\|_{\infty\to\infty}$ in unweighted
+coordinates. Such a bound exists by convergence on the tails and finiteness
+of the profiles. The trial and corrected slots are each within
+$\delta_j$ of their respective references, component by component.
+Consequently $\|Y_s-y_t\|_\infty\le(2L_*+2)\delta_j$. The omitted
+positions are both zero. If all positions are bounded by $V$, at
+most three active positions contribute, giving the bound
+$6V(2L_*+2)\delta_j$ on the difference of the active squared sums.
+
+Use the incoming edge's active and passive sets on both sides of
+the comparison, even at a middle. The trial slots at the shared
+node agree, including the external entry carried as a passive slot
+on the adjacent edge. Both passive squared sums are within
+$\delta_j^2$ of $B$ by \eqref{eq:genfreeze} and its extension to
+short arcs, for large $J$. Thus
+$|\Delta c|\le(2+6V(2L_*+2))\delta_j$. This constant is independent
+of the truncation and $J$. Multiplication by a bound on the number
+of steps per generation divided by $H_j$ gives an admissible
+$C_{\rm jump}$, since the width was chosen using only the
+coefficients of the geometric sums.
+
+\paragraph{Completing the update.}
+Number the section nodes chronologically, counting a shared middle
+once. For each $i$ put $Q_i(0)=I$ and
+$Q_i(s+1)=T_{i,s}Q_i(s)$. For a passive slot at $s$ let $r$ be
+the start of the introduction switch if the slot precedes activity,
+or the end of the removal switch if it follows activity. The
+interval of activity is connected, so exactly one rule applies.
+From the corrected external value $\widehat Z_i(r)$ set
+\[
+ \widehat Z_i(s)=Q_i(s)Q_i(r)^{-1}\widehat Z_i(r).
+\]
+Factors before $\min(r,s)$ cancel. On the band this is the inverse
+of the corresponding suffix of the very product used to select the
+line. The same formula continues beyond the band. At $s=r$ it
+preserves the external value. The two copies of any passive pair
+at a middle use the same $r$ and the same node number, so they
+agree. On every passive step, including one filled backwards,
+$\widehat Z_i(s+1)=T_{i,s}\widehat Z_i(s)$.
+The propagation estimates give the passive bounds.
+On a slow step, the bound on each trial coefficient and arc
+duration gives $\|T_{i,s}-I\|\le C_{\rm slow}\rho_i$ for the passive
+transfer matrix. Indeed $\rho_i$ is uniformly bounded there and
+one can integrate the elementary exponential bound on the transfer.
+This proves the slow differences. More explicitly, fix $D_0$
+larger than the maximal reference duration, $C_0$ larger than the
+uniform energy bound for $\max(1,c)$, and $c_1$ an upper bound on
+$\rho_i$ for $l<j$ from the original compact frequency box. We may
+take $C_{\rm slow}>2D_0 C_0\exp(D_0C_0 c_1)$ before the estimate
+\eqref{eq:genfreeze}. Enlarging $J$ then ensures the crossing
+within this fixed time interval, with no feedback to $C_{\rm slow}$.
+
+The update is continuous. At each endpoint fix one of the two
+limiting unit vectors $e$ throughout the trial set. The vector
+$Pz_*$ from Section~\ref{sec:bands} satisfies $e^tPz_*=1$, so
+rotating $Pz_*/|Pz_*|$ through a quarter turn gives a continuous
+unit normal. Changing $e$ to $-e$ negates the scalar boundary
+equation and leaves its solutions unchanged. One may multiply the
+row by $1/2$ to make it contractive in the maximum norm. The
+finite linear system has continuous entries and a nonzero
+determinant. Every updated coordinate satisfies
+the trial constraints. Brouwer's fixed point theorem applies to
+this nonempty compact convex set. Appendix~\ref{app:fixed} gives a
+direct proof of the form used here.
+
+At a fixed point $w_s=y_s-a_s$ on each edge. Since
+$F_s(a_s)=a_{s+1}$, substitution into the recurrence gives
+$y_{s+1}=Y_s$ on every step in the receiving active chart.
+Each passive pair of the exact arc solves the linear equation with
+coefficient $c_s$ from its own initial value. By uniqueness its
+endpoint equals $T_{i,s} Z_i(s)=Z_i(s+1)$. Thus all pairs except
+the receiving omitted pair agree. Its label $k$ can differ from
+the source omitted label. The crossing gives $x_k=0$, $v_k>0$,
+and energy conservation gives
+\[
+ v_k^2=E+G_N-\sum_{i\ne k}v_i^2
+   -M_\beta\Big(\sum_{i\ne k}x_i^2-B_N\Big).
+\]
+This identifies the missing velocity with the positive square
+root in the next chart. Induction recovers every mode at every
+node. In particular the last omitted label is $(N,F)$, so restoring
+it does not change either terminal sum. With the same two offsets
+throughout, each step contributes physical time $\tau_s/(Ra^j)$
+in generation $j$. In this common clock all the arcs solve the
+same autonomous finite system, giving a single unforced solution
+of \eqref{eq:genenergy}.
+
+\subsection{Accumulation in finite time}\label{sec:limit}
+
+Fix $J,R$ and the infinite schedule and let $N\to\infty$. Each
+generation has a fixed number of edges, each with two half-stays and
+a central flight. Its half-stay lengths are comparable to $H_j$
+since $H_{j+1}/H_j\le4$. Each individual step has normalized duration
+in a common compact subinterval of $(0,\infty)$. Thus the physical
+duration of generation $j$ is between fixed positive multiples of
+$H_j/(Ra^j)$. Pass to a diagonal subsequence in the offsets and the
+durations of every fixed edge. The upper bounds are summable because
+$a>1$. They identify the limit of the end times with the sum $T_0$
+of the limiting durations, and the lower bound for the first
+generation gives $0<T_0<\infty$. Write $B,G$ for the limiting offsets.
+With $S=\sum_i x_i^2$, the finite energy identity reads
+\[
+ \sum_i v_i^2+(\beta-B_N)S+S^2/2
+ = E+G_N+\beta B_N-B_N^2/2.
+\]
+Since $\beta-B_N\ge\beta/2$, this bounds all the finite trajectories
+uniformly in the unweighted energy norm. The smooth finite systems
+thus extend to all physical times. We use the passive bounds only
+on the constructed intervals.
+
+Any compact time interval in $[0,T_0)$ ends before some fixed
+generation finishes, for all sufficiently large $N$. On that
+finite set of generations all sufficiently high labels are
+passive, with $|Z_{l,d}(t)|\le C R_l$ even between nodes.
+The frequencies grow at most geometrically in $l$, so for each
+integer $k\ge0$ both $\sum_{l,d}\omega_{l,d}^{k}R_l$ and
+$\sum_{l,d}\omega_{l,d}^{2k}R_l^2$ converge.
+Each fixed pair is equicontinuous by its physical equations and the
+energy bound. The Arzel\`a--Ascoli theorem for the fixed pairs, a
+further diagonal extraction and the tail estimate give convergence
+on every compact time interval in all the polynomially weighted
+energy norms. Here finite solutions are extended by zero on absent
+labels. The limit solves the modal integral equations because the
+unweighted convergence gives uniform convergence of the coefficient.
+
+\paragraph{Reconstruction.}
+For each $k\ge0$ write $\|Z\|_k^2=\sum_i\omega_i^{2k}|Z_i|^2$.
+Multiplication by $\omega_i$ maps the space of finite $(k+1)$-norm
+boundedly into the space of finite $k$-norm. The coefficient
+$\beta-B+\sum_i x_i^2$ is a smooth function of $Z$ in the unweighted
+space. The integral equations therefore give one continuous time
+derivative in every weighted space. Repeating this argument gives
+all time derivatives. For any fixed spatial derivative order $m$,
+Cauchy--Schwarz and $\sum_i\omega_i^{-2}<\infty$ give
+\[
+ \sum_i\omega_i^m|\partial_t^r Z_i|
+ \le \left(\sum_i\omega_i^{-2}\right)^{1/2}
+        \|\partial_t^r Z\|_{m+1}.
+\]
+The same bound on tails gives locally uniform convergence for every
+mixed derivative of the sine series with coefficients $x_i/\omega_i$.
+It defines a real smooth solution $w$ with $w_t$ coefficients $v_i$
+and all unused modes zero. The sine functions impose the endpoint
+conditions, and all polynomial moments at time zero are finite.
+Since $\varphi'_n/n=\sqrt{2/\pi}\cos(nx)$, orthogonality gives
+$\int_0^\pi w_x^2\,dx=\sum_i x_i^2=\|A^{1/2}w\|^2$. Thus
+\[
+ w_{tt}+(\beta-B+\|A^{1/2}w\|^2)Aw=0.
+\]
+By Parseval, for every $0\le t<T_0$ and $\sigma>0$,
+\[
+ \|A^{1/2+\sigma}w(t)\|^2+\|A^\sigma w_t(t)\|^2
+ =\sum_i\omega_i^{4\sigma}\big(x_i(t)^2+v_i(t)^2\big)<\infty .
+\]
+
+\paragraph{Escape at every time.}
+At all times in a finite generation the total squared amplitude of
+passive labels is bounded by $C\sum_l R_l^2$. Energy and the uniform
+coefficient bound give $E\le C\sum_i |Z_i|^2$, using $G\ge0$
+and $M_\beta(S-B)\le M_\beta(S)\le CS$ on the attained range
+$S=\sum_i x_i^2$, where $B<\beta/2$. Thus for large $J$
+the active union carries squared amplitude at least a fixed
+$c_*>0$. For an interior time on a limiting edge, convergence of the
+edge durations places that time on the same edge in every sufficiently
+large truncation. The active lower bound and the estimate
+$|Z_{l,d}|\le C R_l$ for each label outside that active union pass
+to the limit. By continuity both bounds hold on the closed edge,
+so both adjacent sets of bounds hold at a join.
+Every active frequency in generation $j$
+is at least $c_0Ra^j$. Hence the spectral sum is at least
+$c_*(c_0Ra^j)^{4\sigma}$ at every time of that generation, including
+the joins. Since $j\to\infty$ as $t\uparrow T_0$, this proves the
+full left limit. The same bound on the unweighted active amplitude
+precludes a strong energy trace, whose high-frequency tails would
+have to be uniformly small.
+
+\paragraph{Rate in spectral norms.}
+In generation $j$
+the time still to run is bounded above by the sum starting at $j$
+and below by the duration of generation $j+1$. Thus
+\[
+ T_0-t\asymp H_j/(Ra^j),\qquad
+ \log(1/(T_0-t))\asymp j\quad (j\to\infty).
+\]
+Indeed, taking logarithms gives
+$j\log a-2\log(J+j)+\log R+O(1)$ for $\log(1/(T_0-t))$,
+uniformly over the generation.
+All active frequencies are also bounded above by $C Ra^j$, and the
+passive contribution to every fixed polynomial moment is uniformly
+bounded by the Gaussian estimate. Hence for fixed $\sigma>0$
+\[
+ \|A^{1/2+\sigma} w(t)\|^2+\|A^\sigma w_t(t)\|^2
+ \asymp (Ra^j)^{4\sigma}
+ \asymp \left(\frac{\log^2(1/(T_0-t))}{T_0-t}\right)^{4\sigma}
+ \qquad(t\uparrow T_0).
+\]
+These comparison constants may depend on the fixed construction and
+on $\sigma$. This estimate uses neither a lower bound on one specified
+oscillator nor an assertion about the phase at the terminal time.
+
+\paragraph{Restoring the classical law.}
+Set $b=\beta-B>0$ and
+\[
+ u(t)=b^{-1/2}w(t/\sqrt b),\qquad T=\sqrt b\,T_0 .
+\]
+Writing $s=t/\sqrt b$, we have
+$S(t)=b^{-1}\|A^{1/2}w(s)\|^2$ and $u_{tt}(t)=b^{-3/2}w_{tt}(s)$.
+Substitution gives \eqref{eq:string}. The data of $u$ lie in
+$D_\infty\times D_\infty$. The identity
+$M_\beta(y-B)=M_b(y)-\beta B+B^2/2$ and compact-interval
+convergence give the constant doubled energy
+\[
+ \|u_t(t)\|^2+M_1(S(t))=b^{-2}(E+G+\beta B-B^2/2).
+\]
+Since $u_t(t)=b^{-1}w_t(s)$, the two squared spectral terms acquire
+the factors $b^{-1}$ and $b^{-2}$, respectively. Also
+$T-t=\sqrt b\,(T_0-s)$, so the logarithm changes by the constant
+$-\tfrac12\log b$. The two-sided estimate therefore holds for $u$
+with $T$ in place of $T_0$. The exponent is $4\sigma$ for the sum of
+squares and $2\sigma$ for its square root. Invertibility of the
+rescaling also preserves the failure of a strong trace. This proves
+Proposition~\ref{prop:cascade}.\qed
+
+\paragraph{Weak terminal trace and energy deficit.}
+Each fixed pair in the physical equation for $w$ has a Lipschitz
+bound depending on its own frequency but independent of $N$.
+It therefore has a trace $Z_i^\star$ at $T_0$. The end values of
+that pair on the extracted subsequence converge to this trace.
+Indeed, compare both to the values at a fixed $t<T_0$, take $N\to\infty$
+and then let $t\uparrow T_0$, using the convergence of end times.
+Keep only the terminal pairs of generations $l<N$ that enter
+$B_N,G_N$, and extend these truncated arrays by zero for $l\ge N$.
+They are bounded entrywise by $R_l$ and have the same coordinatewise
+limit as the full arrays. Dominated convergence
+in the two sums defining $B_N,G_N$ yields
+\[
+ \sum_i(x_i^\star)^2=B,\qquad \sum_i(v_i^\star)^2=G .
+\]
+For $u$ the terminal profiles are
+\[
+ u_\star=b^{-1/2}\sum_i\frac{x_i^\star}{\omega_i}\varphi_{\omega_i},
+ \qquad v_\star=b^{-1}\sum_i v_i^\star\varphi_{\omega_i}.
+\]
+The coordinate limits inherit the bound $R_l$. Thus both series
+and all their spatial derivatives converge uniformly. Both profiles
+vanish at the endpoints and lie in $D_\infty$. Testing first against
+finitely supported sequences and then using the uniform energy bound
+and density gives
+$(u(t),u_t(t))\rightharpoonup(u_\star,v_\star)$ in
+$D(A^{1/2})\times L^2$. The doubled energy of this weak trace is
+\[
+ G/b^2+M_1(B/b)=b^{-2}(G+\beta B-B^2/2).
+\]
+The exact deficit is $E/b^2>0$. Any strongly convergent subsequence
+at the terminal time would have this same weak limit and would
+preserve the doubled energy by continuity, a contradiction.
+This comparison makes no claim of a weak continuation.
+
+\paragraph{Ordinary Sobolev norms.}
+For each $s>0$ the norm of $(u(t),u_t(t))$ in
+$H^{1+s}(0,\pi)\times H^s(0,\pi)$ tends to infinity as $t\uparrow T$.
+Here the squared norm of order $m+\theta$, with $m$ a nonnegative
+integer and $0\le\theta<1$, sums the squared $L^2$ norms of derivatives
+through order $m$. For $\theta>0$ it also includes
+\[
+ [h]_{\theta,I}^2=\iint_{I\times I}
+ \frac{|h(x)-h(y)|^2}{|x-y|^{1+2\theta}}\,dx\,dy,
+ \qquad I=(0,\pi),
+\]
+where $h$ is the $m$th derivative. At each earlier time smoothness
+bounds the integrand by $C|x-y|^{1-2\theta}$, which is integrable.
+
+If the product norm stayed bounded along a sequence approaching $T$,
+then $u_x$ and $u_t$ would be bounded in $H^s$. For a subinterval
+$Q$ of length $\delta$, let $h_Q$ be the average of $h$ on $Q$. Then
+\[
+ \int_Q |h-h_Q|^2
+ =\frac{1}{2\delta}\iint_{Q\times Q}|h(x)-h(y)|^2\,dx\,dy
+ \le
+ \begin{cases}
+ \delta^{2s}[h]_{s,Q}^2/2,&0<s<1,\\
+ \delta^2\|h'\|_{L^2(Q)}^2,&s\ge1 .
+ \end{cases}
+\]
+The second bound follows by Cauchy--Schwarz. Summing over equal
+subintervals shows that the bounded sets of cell averages approximate
+both sequences uniformly in $L^2$ as the mesh tends to zero. At each
+fixed mesh the averages lie in a finite-dimensional space. Hence a
+subsequence converges strongly in $L^2\times L^2$. Since
+$D(A^{1/2})=H^1_0$ with $\|A^{1/2}z\|=\|z_x\|$, this gives strong
+energy convergence of the corresponding displacement and velocity,
+contradicting the deficit. The two-sided rate above concerns the
+spectral norms.
+
+\clearpage
+\section{Proof of the classical blow-up theorem}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classical}]
+Take the values $f,g,\beta,E$ of Proposition~\ref{prop:words}. For each
+transfer first fix the finite sequence of turns in the limiting
+problem. By Proposition~\ref{prop:chain} choose one sufficiently small
+$\varepsilon>0$ that works for both transfers, with $a=1+\varepsilon^2<g/f$.
+Use the following four edges, listing the supports at every vertex,
+\[
+\begin{aligned}
+ L_f(f,g)&\longrightarrow Q_f(af,g)\longrightarrow L_g(af,g)\\
+         &\longrightarrow Q_g(af,ag)\longrightarrow L_f(af,ag).
+\end{aligned}
+\]
+The arrows in positions one and three are the three-mode connections.
+Those in positions two and four are planar. In particular no external
+hyperbolicity is needed on a planar edge. Each switch itself has both
+endpoint blocks hyperbolic in the triple it uses. At a shared mark the
+same planar periodic orbit is used by the two incident edges. This
+verifies the hypotheses of Proposition~\ref{prop:cascade}. We perturb
+the frequencies after fixing $\varepsilon$, so the size of the
+permitted perturbations may depend on $\varepsilon$. The proposition
+now gives the required solution and all the asserted conclusions.
+\end{proof}
+
+\paragraph{Uniqueness before the terminal time.}
+On any compact interval of smooth existence, subtract the equations
+for two solutions $u,\tilde u$. The difference $z$ solves
+$z''+c_u Az=(c_{\tilde u}-c_u)A\tilde u$, where
+$c_u=1+\|A^{1/2}u\|^2$. The right hand side is bounded in $L^2$
+by $C\|A^{1/2}z\|$. With $D=\|z'\|^2+c_u\|A^{1/2}z\|^2$,
+integration by parts uses $z'=0$ at both endpoints. Boundedness
+of $c_u'$ then gives
+\[
+ D'=2(c_{\tilde u}-c_u)\langle z',A\tilde u\rangle+
+     c_u'\|A^{1/2}z\|^2\le C D .
+\]
+Gronwall's inequality gives $D=0$ for equal data. Thus the solutions
+and their velocities agree on the common interval. A smooth solution
+with the same data on $[0,S)$ for $S>T$ would be continuous in the
+energy space at $T$, giving the excluded strong trace. Hence $T$ is
+the maximal smooth lifespan of these data.
+
+\paragraph{Formal proof and reproduction.}
+The accompanying Lean proof of Theorem~\ref{thm:classical} is
+\texttt{Kirchhoff.classical\_blowup}. Its quantitative form,
+\texttt{Kirchhoff.strengthened\_blowup}, treats the weak trace,
+energy deficit, spectral rate, Sobolev divergence and uniqueness
+for the same solution. The formal argument uses the block
+construction in Appendix~\ref{app:blocks} and the return enclosures
+of Section~\ref{sec:longer}.
+
+
+The external regression checks require a C++17 compiler, the GMP development
+libraries including the C++ interface, and Python~3.8 or later.
+Run \texttt{sh regression/all.sh} from the accompanying repository.
+This command builds both
+integrators and regenerates the endpoint tables from \texttt{nodes}
+and \texttt{frames}. The default is serial. Setting
+\texttt{OPENMP=1} enables parallel integration on systems with
+OpenMP support. Both rational checks use the fresh integrations.
+The comparisons in Appendix~\ref{app:real} then use these same tables.
+
+The finite computations concern the planar returns and the four
+intervals in Proposition~\ref{prop:words}. The transfer and limiting
+arguments are analytic. They require no explicit numerical choice
+of the final detuning, waiting lengths, Fourier data or blow-up time.
+
+\appendix
+\section{Slow passage by block matching}\label{app:blocks}
+
+Here we give a second proof of the slow passage. Retain the elementary
+maps, word estimate and cutoff at the start of Section~\ref{sec:graphs} and the
+symplectic and joining arguments of Section~\ref{sec:persistence}. We replace the
+invariant graphs and their persistence argument by a construction on
+bounded sequences with the ordinary supremum norm. We use
+Proposition~\ref{prop:words}, the coordinate charts of Section~\ref{sec:coordinates}
+and the transverse limiting orbit of Section~\ref{sec:pendulum}.
+
+\subsection{The limiting inverse}\label{sec:slowinverse}
+
+Use one index $k\in\mathbb Z$ per slow block. For $k<0$ take
+time-one pieces of $L$ up to the first switch. At $k=0$ take the
+\emph{entire} finite schedule of Section~\ref{sec:pendulum} as one
+block, including the adjusted last arc. For $k>0$ take a pair of
+quarter periods $H,L$ in that order. Let $\Phi_k$ be the corresponding
+limiting map and $p_k$ the transverse orbit at block starts in
+coordinates $\eta=(\theta,\ell)$. Thus $p_0=(\pi/2,-K_L)$ and
+$p_1=\Phi_0(p_0)$ is on the local stable graph. The operator on
+bounded two-sided sequences
+\[
+ (\mathcal S v)_{k+1}=v_{k+1}-D\Phi_k(p_k)v_k
+\]
+has a bounded inverse. We also use this assertion on the two constant
+block itineraries obtained by repeating either end at its fixed point.
+
+Use the left limiting eigenbasis through index zero and the right
+one from index one onward. Write $v_k=(s_k,u_k)$ in these coordinates
+and $T_k$ for $D\Phi_k(p_k)$ from the basis at $k$ to the one at
+$k+1$. As $k\to\pm\infty$, $T_k$ tends to a diagonal matrix with
+$|\lambda_s^\pm|<1<|\lambda_u^\pm|$. Transform the residual
+$e_k=v_{k+1}-T_kv_k$ by placing its stable component at $k+1$
+and its unstable component at $k$, the latter multiplied by
+$-1/\lambda_u^\pm$ with the sign chosen according to the tail.
+Either choice works at $k=0$. These changes are bounded and
+invertible. The resulting operator is $I-P$, where
+\[
+ (Pv)^s_{k+1}=(T_kv_k)^s,\qquad
+ (Pv)^u_k=u_k+\big(u_{k+1}-(T_kv_k)^u\big)/\lambda_u^\pm.
+\]
+The absolute row sums are uniformly below one outside a finite set.
+On a sufficiently far right tail every bounded homogeneous solution
+is determined by its first stable coordinate, by contraction on all
+remaining rows. Differentiating on the local stable manifold gives
+a nonzero such solution. On the left the analogous line is the
+unstable tangent. Transport to a common index and use transversality
+from Section~\ref{sec:pendulum} to see that the kernel is zero.
+
+\paragraph{Restoring finitely many rows.}
+Set the exceptional rows of $P$ to zero to obtain $P_0$. The operator
+$U=I-P_0$ is invertible by the geometric series. Write
+\[
+ (I-P)U^{-1}=I-F,\qquad F=(P-P_0)U^{-1}.
+\]
+The image of $F$ is supported on the finite set of exceptional
+rows, hence is finite dimensional. As $I-F$ is injective, its
+restriction to this invariant image is onto. For each bounded $b$
+we may solve $(I-F)w=Fb$ there with
+$\|w\|_\infty\le C\|b\|_\infty$. Then $v=U^{-1}(b+w)$ satisfies
+$(I-P)v=b$ with a uniform bound. Undoing the changes of coordinates
+proves the assertion for $\mathcal S$. For a constant end use its
+own eigenbasis throughout, with no exceptional rows. All these
+bounds are independent of the later detuning.
+
+\subsection{Two coupled equations on bounded sequences}\label{sec:coupled}
+
+Discretize the individual stays as in Section~\ref{sec:graphs}.
+If a block contains stays of successive durations $t_j$ at letters
+$P_j$, its elementary hit count is
+\[
+ i_{k+1}-i_k=\sum_j k_{P_j}\lfloor t_j/\varepsilon\rfloor,
+ \qquad k_{\mathsf A}=1,\quad k_{\mathsf B}=90 .
+\]
+Here $i_k$ is the first hit index of block $k$, with $i_0=0$.
+The finite middle is composed in chronological order, with a
+separate rounding even for the final adjusted stay. The fast
+reference $a_i$ is the exact planar orbit at nominal frequencies.
+Write the exact maps as in \eqref{eq:slowrec}. In the following
+argument the sequence $z$ of fast deviations is first an arbitrary
+input with $\|z\|_\infty\le r$, and $\zeta_k$ is the prescribed slow
+value at $i_k$. Run just the second recurrence of \eqref{eq:slowrec}
+inside each block. Write $\mathcal E(z,\zeta)_i$ for the resulting
+value at $i_k\le i<i_{k+1}$ and $\Psi_k(z,\zeta_k)$ for the value
+computed at the right endpoint from that block. These right-end
+values have not yet been matched to the next inputs.
+
+There is a fixed neighborhood $\|\zeta-p\|_\infty\le r_0$,
+$\|z\|_\infty\le r_0$, on which
+\begin{align*}
+ \|\mathcal E(z,\zeta)-\mathcal E(\tilde z,\tilde\zeta)\|_\infty
+ &\le C(\|z-\tilde z\|_\infty+\|\zeta-\tilde\zeta\|_\infty),\\
+ \|\Psi_k(0,\cdot)-\Phi_k\|_{C^1(B(p_k,r_0))}&\le C\varepsilon,\\
+ \|D\Psi_k\|+\|D^2\Psi_k\|&\le C .
+\end{align*}
+The last line uses the supremum norm on all the fast inputs in a block.
+To see uniformity, the number of elementary hits in any block is at
+most $C_*/\varepsilon$, with the factor 90 included. If $M_j$ bounds
+a first variation at the $j$-th hit from unit inputs, the next bound is
+$(1+C\varepsilon)M_j+C\varepsilon$. For a second variation replace the
+last term by $C\varepsilon(1+M_j)^2$. Both are uniformly bounded by
+iteration. Third variations obey the same argument if needed.
+For $z=0$, freezing the slow input during a word and then summing the
+first-order increments gives error $O_{C^1}(\varepsilon^2+
+\varepsilon\gamma^d)$ relative to one step of its limiting flow.
+This follows directly from locality at the elementary hits and the
+bounded word length, independently of any graph. On each run
+$\sum\gamma^d\le2/(1-\gamma)$, including a block inside a longer
+run. Iterating the value and derivative inequalities gives an
+$O(\varepsilon)$ error per stay, including the time lost by rounding.
+The number of stays per block is uniformly bounded since the entire
+finite schedule was fixed before choosing $\varepsilon$. Composition
+therefore gives the second displayed estimate, including at $k=0$.
+For a prefix inside a block, start at $p_k$, apply the exact flows
+for the full prescribed times of completed stays, then apply the
+current flow for $\varepsilon$ times the number of completed words in
+the current stay. Call this sample $\bar\eta_i$. A partially
+traversed word adds at most $90$ bounded increments of size
+$O(\varepsilon)$, so
+$|\mathcal E(0,p)_i-\bar\eta_i|\le C\varepsilon$.
+First use the cutoff in Section~\ref{sec:graphs}, then shrink $r_0$
+using the first estimate so that all values stay in the unmodified
+region. For the contraction only the value and derivative
+comparisons at $p_k$ are needed. The uniform second derivative
+estimate and the first derivative comparison give, for small $v_k$,
+\[
+ \|D_\zeta\Psi_k(z,p_k+v_k)-D\Phi_k(p_k)\|
+ \le C(\varepsilon+\|z\|_\infty+|v_k|).
+\]
+
+Write $\zeta=p+v$. For the fast difference operator $\mathcal L$ of
+Section~\ref{sec:words} and the slow operator $\mathcal S$ above, use the simultaneous
+update
+\begin{align*}
+ z^+ &=\mathcal L^{-1}
+ \big(Q_{i-1}(z_{i-1},\mathcal E(z,p+v)_{i-1})\big)_i,\\
+ v^+ &=\mathcal S^{-1}
+ \big(\Psi_{k-1}(z,p_{k-1}+v_{k-1})-p_k
+       -D\Phi_{k-1}(p_{k-1})v_{k-1}\big)_k .
+\end{align*}
+The first nonlinear term has size $O(\varepsilon^2+\|z\|_\infty^2)$.
+The second has size $O(\varepsilon+\|z\|_\infty+
+\varepsilon\|v\|_\infty+\|v\|_\infty^2)$. On the closed ball
+\[
+ \max\{\varepsilon^{-1}\|z\|_\infty,\|v\|_\infty\}\le M\varepsilon
+\]
+the two rows of the Lipschitz estimate in the unscaled variables
+are bounded entrywise by
+\[
+ \begin{pmatrix}
+ O_M(\varepsilon^2)&O_M(\varepsilon^2)\\
+ O(1)&O_M(\varepsilon)
+ \end{pmatrix}.
+\]
+Indeed the first row uses $D_zQ=O(|z|+\varepsilon^2)$,
+$D_\eta Q=O(\varepsilon^2)$ and the first bound for $\mathcal E$.
+The lower right uses $D_\zeta\Psi_k(0,\cdot)-D\Phi_k=O(\varepsilon)$
+and the uniform second derivative bound. Conjugating by
+$\operatorname{diag}(\varepsilon^{-1},1)$ gives norm $O_M(\varepsilon)$.
+The image of zero has scaled norm $\le C\varepsilon$ independent of $M$.
+With the cutoffs fixed, take the maximum of the constants $C$
+for the three codes of each of the two replacements. Choose a
+single $M>2C$ for these six problems, then decrease the common
+positive $\varepsilon$ until the scaled Lipschitz bound is below
+$1/2$. Each update takes the closed ball strictly into its interior.
+The fixed points match all block endpoints and satisfy both
+elementary recurrences exactly. In the original section coordinates
+there is a constant $B$, independent of $\varepsilon$ and the hit,
+such that on all six sequences
+\[
+ |z_i|\le B\varepsilon^2,\qquad
+ |\eta_i-\bar\eta_i|\le B\varepsilon .
+\]
+The first estimate uses the bounded frame matrices. The second
+uses the estimate for $\mathcal E$ and the prefix comparison.
+
+\subsection{The full tangent test and the ends}\label{sec:fulltangent}
+
+Let $J_i$ be the derivative of the elementary map at the matched
+orbit, at fixed detuning. For any bounded forcing $b=(b^z,b^\eta)$
+consider
+\[
+ (\xi_{i+1},\omega_{i+1})
+   = J_i(\xi_i,\omega_i)+b_{i+1}.
+\]
+Retain all $\xi_i$ and $w_k=\omega_{i_k}$. Within block $k$ of
+length $N_k=i_{k+1}-i_k$, the slow variation is the derivative
+of the slow recursion applied to $(\xi,w_k)$, plus $d_{k,j}$ at
+offset $j$. With $i=i_k+j$ the latter satisfies
+\[
+ d_{k,0}=0,\qquad
+ d_{k,j+1}=(I+\varepsilon D_\eta B_i)d_{k,j}+b^\eta_{i+1}
+ \quad(0\le j<N_k).
+\]
+All derivatives here are evaluated along the solution. With
+$N_*=\sup_k N_k\le C_*/\varepsilon$ this gives
+\[
+ \sup_{k,j}|d_{k,j}|\le N_*e^{C\varepsilon N_*}\|b^\eta\|_\infty .
+\]
+
+The update for $(\xi,w)$ has the same linear part as the
+derivative of the simultaneous update. Before applying
+$\mathcal L^{-1}$, add
+$b^z_{i+1}+D_\eta Q_i\,d_{k,j}$ to its row $i+1$.
+Before applying $\mathcal S^{-1}$, add $d_{k,N_k}$ to its row
+$k+1$. The resulting affine map is a contraction with linear
+part of norm below $1/2$ in the scaled norm. Its constant term
+is bounded by $C_\varepsilon\|b\|_\infty$ for each fixed positive
+$\varepsilon$. The fixed point and the reconstructed intermediate
+variations give a unique bounded solution, with a bound of the
+same form. In particular the full homogeneous kernel is zero.
+The coordinate changes back to the physical sections and their
+inverses are bounded for fixed detuning, as in
+Section~\ref{sec:persistence}. No bound uniform as
+$\varepsilon\to0$ is needed here.
+
+\paragraph{Sampling the forced equations.}
+For any strictly increasing sampling sequence $s_k$ of elementary
+indices with bounded gaps, the difference equation with matrices
+$J_{s_{k+1}-1}\cdots J_{s_k}$ inherits the same inverse norm bound.
+Place the prescribed forcing at the sampled indices, extend it by zero
+at all other hits, solve the elementary equation and restrict its
+solution to $s_k$. For uniqueness propagate a homogeneous sampled
+solution through all intermediate hits. Bounded gaps and bounded
+matrices make this a bounded elementary variation, hence zero.
+This applies to full periods on the tails and a single finite flight
+in the middle. Changing to marked sections conjugates the derivatives
+by the differentials of the local changes of section. These and their
+inverses are bounded on the two convergent tails and the finite middle
+at the chosen detuning.
+
+\paragraph{Limits at the two ends.}
+Repeat the construction for each periodic tail code, with the
+same block repeated, including the two runs on the right. The solution
+is periodic in blocks by uniqueness. The slow coordinate is exactly
+the distinguished fixed point, since this constraint is preserved
+by the update and by all elementary maps. The fast part is the
+unique planar coded orbit for the perturbed pair by the strict
+interior margin in Section~\ref{sec:words}. On the left this also gives the
+individual word period. The bounded-variation test excludes all
+unit-modulus multipliers. For the original connection, translate by
+block boundaries tending to either infinity with $\varepsilon$ fixed.
+Locality gives convergence of the planar references. The limiting
+slow reference is constant. All finite windows have convergent
+subsequences by compactness and the physical
+elementary maps are eventually the tail maps on each such window.
+After recentering, the maps and derivatives converge by locality
+and smoothness. Any diagonal limit solves the tail recurrences
+in the same closed ball. As both limiting difference operators are
+invertible, this is equivalent to the fixed point equations for the
+repeated tail. Uniqueness identifies the limit. In absolute
+section coordinates write $X_i$ for the connecting sequence
+and $Y_i^\pm$ for the two repeated sequences. There are only
+finitely many residues in each period. Thus
+\[
+ X_i-Y^-_i\longrightarrow0\quad(i\to-\infty),\qquad
+ X_i-Y^+_{i-i_1}\longrightarrow0\quad(i\to+\infty).
+\]
+For each node the closure of its connecting hits is contained in
+the union of those hits and the two endpoint sequences at that
+same node. This compact set is inside the smooth return domain.
+
+Here is a direct exponential estimate. Work with either repeated
+sequence $Y$ and let $a_0=0$ on the left and $a_0=i_1$ on the right.
+Set $u_i=X_{i+a_0}-Y_i$ on a sufficiently remote half-line and
+zero elsewhere. Write $(\mathcal D u)_{i+1}=u_{i+1}-J_i u_i$
+for the difference operator of the repeated sequence in the
+absolute coordinates. The inverse just proved is bounded there
+as well, since a coordinate change with differential $R_i$ changes
+the step derivative to $R_{i+1}J_i R_i^{-1}$.
+Except at one destination index $b$,
+$|(\mathcal D u)_{i+1}|\le\delta |u_i|$, with $\delta$ arbitrarily
+small by differentiability at the finitely many periodic hits.
+For any $j$ multiply by $w_i=e^{-r|i-j|}$. With
+$K=\|\mathcal D^{-1}\|$ and $A_*=\sup_i\|J_i\|$ one gets
+\[
+ \|wu\|_\infty\le K\big(e^r\delta+(e^r-1)A_*\big)\|wu\|_\infty
+    +K|(\mathcal D u)_b|e^{-r|b-j|}.
+\]
+Indeed $w_{i+1}/w_i$ is between $e^{-r}$ and $e^r$. Choose
+$r,\delta>0$ to make the first coefficient less than $1/2$.
+Since $w_j=1$, this proves exponential convergence at every
+hit. The corresponding flight times converge exponentially too,
+by smoothness on the same compact neighborhoods.
+
+To see the nonlinear transverse intersection directly, fix a hit
+$k$ and add a small vector $v$ at destination $k$ alone to the
+elementary recurrences in these coordinates. Their residual is a
+smooth map on an open neighborhood in the ordinary supremum norm,
+by the compact domain observation and the finite list of maps.
+The inverse just constructed on the connection gives a smooth
+local solution $X(v)$ by the implicit function theorem. Its two
+unforced halves have traces $X_k(v)$ and $X_k(v)-v$.
+The preceding weight estimate, now using the connection's
+derivative, shows exponential approach to the unperturbed orbit
+on the respective halves, both for the differences and for
+their first variations at zero. Uniform Taylor estimates give
+the required small coefficient away from the jump.
+
+The trace derivatives differ by the identity, so their images
+span the section. They intersect trivially since a common vector
+would give a bounded homogeneous variation on the full line.
+Each image is isotropic by symplecticity and decay on its half-line,
+so both have dimension two. Restricting the trace parameters to
+a complement of each derivative kernel gives two transverse local
+disks. The two planar connections follow by appending the
+constant codes, as at the end of Section~\ref{sec:persistence}. The frequency neighborhood
+in Section~\ref{sec:generationproof} may depend on the fixed positive detuning.
+
+\section{Real Taylor remainders for the second integration}\label{app:real}
+
+The second integrator, \texttt{regression/alt/rederive.cpp}, starts
+from the same rational centers and frames. It uses second-order
+variables and real derivative estimates throughout. To run it on
+its own use \texttt{sh regression/alt/run.sh}. Its event window has
+half-width less than $1/128$, so the first-return argument in Section~\ref{sec:words}
+applies unchanged.
+
+\subsection{Equations and alternative integral identities}\label{sec:altcolumns}
+
+Write $X=(x,y)$, $D=\operatorname{diag}(1,18/5)$ and use
+$(X,\dot X)$ with $\dot X=(p,gv)$.
+Evolve $X''=-D^2 cX$ and directly differentiate in the two
+initial frame directions. Each variational column $Z=(\delta x,\delta y)$
+satisfies $Z''=-D^2(cZ+2(X\cdot Z)X)$. At time zero take
+$(\delta y,\delta v)$ from the corresponding column of the input frame
+and set
+\[
+ \delta x=-\frac{y\delta y+v\delta v/c}{x},\qquad
+ \delta\dot x=0,\qquad \delta\dot y=g\,\delta v .
+\]
+Let $T$ be the enclosed first positive zero of $\dot x$. Evaluate the
+fixed-time variations at $T$, including the step from $\tau_i$ to $T$.
+The variation of the event time is
+$\delta T=\delta\dot x(T)/(c(T)x(T))$.
+Add $\dot y(T)\,\delta T$ to $\delta y(T)$ and
+$-gc(T)y(T)\,\delta T$ to $\delta\dot y(T)/g$.
+
+For each phase pair $q=(X_h,\dot X_h/h)$, let $U$ be a passive
+solution in the same phase coordinates initialized to either $(0,1)$
+or $(-1,0)$, chosen so that $\Delta=\det(q(0),U(0))$ is separated
+from zero. The check of the reciprocal enforces this. With brackets
+denoting endpoint difference, one has
+\[
+ C_h=\frac1\Delta\left[\frac{q\cdot U}{|q|^2}\right],
+ \qquad
+ D_h=2h\int c X_h^2\,dt + [X_h\dot X_h/h].
+\]
+The first formula follows by decomposing
+$U=\Delta Jq/|q|^2+aq$ and differentiating $a$.
+The second is the integrated product rule. The program carries a
+Taylor integral of $c X_h^2$. These formulas avoid the forced column
+and the normalized initial vector of the first verifier.
+
+\subsection{Real derivative majorants}\label{sec:altmajorants}
+
+Use $H=1/64$, order $n=42$ and 256 equal nominal substeps.
+For a scalar $f$ let $f_k=H^kf^{(k)}(t)/k!$ at an arbitrary real
+point $t$ on one substep. Put $r=1/8$. Conservation of the doubled
+energy $1001/2000$ gives $|X|\le1$, $|\dot X_i|\le4$.
+At the start of that substep let $M\ge1$ bound all auxiliary
+positions and their physical derivatives in absolute value.
+The maximum absolute row sum of the first-order system for those
+columns is bounded by 53. Indeed
+$h^2(c+2|X_i|(|x|+|y|))\le 13(1.001+2\sqrt2)<53$,
+and the passive columns have smaller bounds. Thus at $t$ they
+are bounded by $\exp(53H)M<3M$, for either time orientation.
+
+For each component of $X$ and each position component $Z$ of
+an auxiliary column, one has at every such $t$
+\[
+ |X_k|\le r^k,\qquad |Z_k|\le 3M r^k,
+\]
+where the first inequality is componentwise. Orders zero and one
+follow from the preceding bounds. For the step $k\to k+2$ in the
+second-order recurrence, the coefficient of a product of three
+series has $\binom{k+2}{2}$ terms. After extracting $r^k$ and
+the corresponding prefactor $1$ or $3M$, the remaining upper bound is
+\[
+ \frac{(4H)^2}{(k+1)(k+2)}
+ \left(\beta+m\binom{k+2}{2}\right)<r^2 ,
+\]
+with $m=2$ for the base solution and $m=6$ for a variation
+(two terms from $|X|^2 Z_i$, four from $2(X\cdot Z)X_i$).
+The passive estimate follows as well.
+
+The scaled coefficient of order $n+1$ for a physical derivative
+is bounded by $3M(n+2)r^{n+2}/H$. For the primitive of $c X_h^2$
+the bound is
+\[
+ \frac{H}{n+1}\left(\beta(n+1)+2\binom{n+3}{3}\right)r^n .
+\]
+All these quantities and the position bounds are smaller than
+$2^{18}M\,8^{-n}$. Taylor's real remainder formula therefore justifies
+the single error radius in the program for all step lengths of
+magnitude at most $H$. This also applies to the last interval of
+possible event times. The numerical factor $2^{18}$ is uniform. The bound $M$ is
+recomputed at each start and can grow.
+
+\subsection{Enclosures and tests}\label{sec:alttests}
+
+The second code uses integer midpoint-radius balls with denominator
+$2^{196}$. The product of balls with integer data $(m,r),(p,s)$
+has unscaled uncertainty $|m|s+r(|p|+s)$ before division by the
+denominator. Two units cover the separate roundings of center and
+radius. The same estimate is summed before rounding each convolution.
+Reciprocal and square root use outward bounds on the endpoints.
+At the nominal time $\tau_i$ take $w=4\sup|\dot x|+2\cdot2^{-196}$,
+checking $w<1/128$. Bound changes of $x,y$ over this window by
+$w,4w$ using energy, and check $x<0$ and $\ddot x=-cx>1/2$
+throughout. This brackets the event on each center and box run
+separately. The mean value theorem places the signed time correction
+in $-\dot x(\tau_i)/[\ddot x]$, where the denominator encloses
+the whole window. The exact displacement is less than $w/2$ in
+magnitude. Check that the rounded correction interval lies in
+$[-1/64,1/64]$ and apply another degree-42 real Taylor step to
+that interval. The final low velocity enclosure must contain zero.
+
+The rational postprocessor uses all corners of each pair of intervals
+to project onto the receiving frame. It applies the full-return signs
+after the physical integration, including the additional high sign
+at node 90. For the first mixed row it tests both the signed endpoint
+of the diagonal interval of greatest magnitude and its midpoint
+as pivots $p$. For each pivot the derivative and box inclusion tests
+use
+\[
+ \max_{t\in a}|1-t/p|+\frac{1+|b|}{|p|},
+ \qquad
+ \max_{t\in a}|1-t/p|+\frac{1+|b|+|e_1|/R_*}{|p|}.
+\]
+The second row has respective bounds $|c_*|+|d|$ and
+$|c_*|+|d|+|e_2|/R_*$. We also test $l>0$ and
+$(1+|b|+|e_1|/R_*)/l<231/250$. Both rows and both pivots on all
+93 edges meet the strict $231/250$ threshold. In particular the
+endpoint pivot is exactly $\sigma_a m$ of Section~\ref{sec:parameters}.
+
+\paragraph{Comparison and negative controls.}
+The first integrator reports negated terminal coordinates and the
+negated section derivative in standard coordinates. Undo that sign
+and multiply the derivative on the right by the source frame $B_i$.
+The resulting quantities can now be compared with the physical output
+of the second integrator. The two center coordinates, four derivative
+entries and four arc integrals give ten comparisons per node.
+All 910 interval pairs overlap. At each of the 91 nodes the first
+derivative determinant encloses one, as required by the constant
+section form $g^{-1}dy\wedge dv$. The second determinant encloses
+$\det B_i$, which gives the same test after correcting for the frame.
+
+For the edges $90\to0$, $90\to1$, $0\to0$, $0\to1$ and $45\to46$,
+the second mixed row at the center lies inside its allowed interval.
+On each edge reverse the sign or shift the receiving center by
+$100R_*$ in $y$. All ten altered tests fail. These controls and the
+comparisons are diagnostic. The two integrations establish the same
+four open intervals in Proposition~\ref{prop:words} from shared
+input data, the same mathematical model and the GMP library.
+\clearpage
+\subsection{A longer real step for the same return boxes}\label{sec:longer}
+
+The center image enters the mixed tests divided by $R_*$, whereas the
+box derivatives and integral bounds enter without this large factor.
+This permits different orders in the two integrations. For a second
+mesh set
+\[
+ H=3/64,\qquad \rho=31/256,\qquad r=1/8.
+\]
+Since $\tau_i<15/4$ at every node, 80 equal nominal steps suffice.
+We also check the upper bound $H$ on each rounded step. Use order 34
+for the center and 19 for the box. The correction to the section event
+always uses the shorter bound $1/64$ and order 42.
+
+For this mesh the scaled derivatives, now formed with the new $H$,
+satisfy the Euclidean estimates
+\[
+ \|X_k\|_2\le\rho^k,\qquad
+ \|Z_k\|_2\le54M(k+1)\rho^k.
+\]
+Here $Z$ is a two-component variational or passive position column.
+Energy gives $\|X\|_2\le1$ and
+$H\|\dot X\|_2\le H(18/5)\sqrt E<\rho$. Applying the preceding row-sum
+bound on three consecutive intervals of length at most $1/64$ bounds
+each auxiliary scalar and its physical derivative by $27M$. This gives
+both starting orders since $\sqrt2<2$ and $H<\rho$.
+
+By Cauchy--Schwarz the coefficient of degree $k$ in $(X\cdot X)X$
+has norm at most $\binom{k+2}{2}\rho^k$. For each of the three
+differentiated cubic terms the weights $j+1$ at the varied factor
+sum to $\sum_{j=0}^k(j+1)(k-j+1)=\binom{k+3}{3}$. Since
+$\|D^2\|\le13$, division by the respective bounds at order $k+2$
+gives the two ratios
+\[
+ 13(H/\rho)^2\left(\frac12+\frac{\beta}{(k+1)(k+2)}\right),\qquad
+ 13(H/\rho)^2\left(\frac12+\frac{\beta}{(k+2)(k+3)}\right).
+\]
+Both are strictly below one. The passive recurrence has two fewer
+terms. This proves the induction.
+
+As $(k+1)(31/32)^k\le\sum_{j=0}^k(31/32)^j\le32$, the auxiliary
+coefficients are bounded componentwise by $2048M r^k$. For
+$6\le n\le42$ the position, physical derivative and primitive
+remainders, after extraction of $M r^n$, have respective bounds
+\[
+ 2048r,\qquad 2048(n+2)r^2/H,\qquad
+ H\bigl(\beta+(n+2)(n+3)/3\bigr).
+\]
+Each is less than $2^{18}$. Thus the same outward integer rounding
+applies, with a right shift by $3n-18$ followed by addition of one unit.
+
+\paragraph{Combining the meshes.}
+Keep the 256-step degree-42 integrations at nodes $0,46,90$.
+At the remaining 88 nodes use the longer nominal step and the two
+orders above. In both meshes the final signed correction uses
+Section~\ref{sec:alttests} without change. We select each complete
+row before applying the signs or changing to a receiving frame.
+All its outgoing edge tests use the same enclosures. The resulting
+table passes the strict tests on all 93 edges with both pivots,
+the integral sign tests and the same open bounds on $K_f,K_g$.
+
+For reconstruction the program \texttt{scripts/gen\_flights.py}
+takes the second integration's endpoint table as its reference.
+It records the interval state every 16 nominal steps at the center
+and every eight on the box, and after each correction. This gives
+\[
+ 3(16+32+2)+88(5+10+2)=1646
+\]
+checkpoints. These records split
+the arithmetic into shorter calculations without changing the step
+recurrence. The two full integrations in Section~\ref{sec:flow}
+and Sections~\ref{sec:altcolumns}--\ref{sec:alttests} remain
+separate checks.
+\clearpage
+\section{Bounded laws and prescribed energies}\label{app:laws}
+
+\begin{corollary}[A bounded law]\label{cor:bounded}
+There is a smooth bounded uniformly positive constitutive function on
+$[0,\infty)$ for which the Dirichlet string exhibits the loss of
+regularity in Theorem~\ref{thm:classical}.
+\end{corollary}
+
+\begin{proof}
+Keep the Dirichlet Laplacian on $L^2(0,\pi)$. Let $\mathcal E$ be the
+conserved doubled energy of the solution of Theorem~\ref{thm:classical}.
+We have $\mathcal E>0$, since zero energy would give the zero
+solution and a strong trace. Along the solution,
+$S=\|A^{1/2}u\|^2\le\mathcal E$.
+Choose a smooth $0\le\chi\le1$ on $\mathbb R$ equal to one up to
+$\mathcal E+1$ and zero above $\mathcal E+2$. The law
+\[
+ m_*(s)=1+\int_0^s\chi(r)\,dr
+\]
+is smooth and satisfies $\tfrac12\le m_*(s)\le\mathcal E+3$ on
+$(-\tfrac12,\infty)$. For every attained strain $S$ we have
+\[
+ m_*(S)=1+S,\qquad \int_0^S m_*(r)\,dr=S+S^2/2.
+\]
+The same trajectory therefore solves the new equation with the
+same conserved doubled energy $\mathcal E$ and the same loss of
+regularity.
+\end{proof}
+
+\paragraph{A conditional extension.}
+The Lean theorem
+\texttt{Kirchhoff.bounded\_law\_blowup} proves Corollary~\ref{cor:bounded}. Theorem~\ref{thm:prescribed}
+below is a separate analytic result outside the scope of the
+accompanying Lean proof. A prescribed constitutive function requires
+separate hypotheses.
+For example, a constant positive coefficient conserves every
+polynomially weighted modal energy. The following conditional result
+uses a two-mode input for the prescribed law at the prescribed energy.
+It plays no role in Theorem~\ref{thm:classical}.
+
+\begin{theorem}[Prescribed law and energy]\label{thm:prescribed}
+Let $m_0$ be smooth, bounded and uniformly positive on $[0,\infty)$,
+put $M_0(s)=\int_0^s m_0(v)\,dv$, and fix a doubled energy $E_0>0$.
+Suppose that for some ratio $r>1$ the two-mode system with frequencies
+$1,r$ and coefficient $m_0(\sum_i x_i^2)$ has hyperbolic
+single-frequency periodic orbits at energy $E_0$ and a transverse
+heteroclinic connection between them on that energy surface.
+Hyperbolicity and transversality are taken on fixed-energy sections.
+
+Then the unforced Dirichlet problem
+\[
+ u_{tt}+m_0(\|A^{1/2}u\|^2)Au=0,\qquad
+ \|u_t\|^2+M_0(\|A^{1/2}u\|^2)=E_0
+\]
+has data in $D_\infty\times D_\infty$ and a solution smooth on
+$[0,T)\times[0,\pi]$ for some $0<T<\infty$, with no strong
+energy-space limit and with divergence of every higher spectral norm
+as in Theorem~\ref{thm:classical}.
+\end{theorem}
+
+\begin{proof}
+We adapt Section~\ref{sec:generationproof} while retaining the Dirichlet spectrum, so that
+frequency one and the rounded higher frequencies are available.
+By time reversal we may orient the connection from the lower
+frequency to the higher one. Fix sufficiently small $b_0,g_0>0$.
+Use the reference law and reference doubled energy
+\[
+ \bar m(s)=m_0(b_0+s),\qquad
+ \bar M(s)=M_0(b_0+s)-M_0(b_0),\qquad
+ \bar E=E_0-M_0(b_0)-g_0>0.
+\]
+Hyperbolicity and the transverse connection persist by local
+continuation in the fixed-energy charts, including the small change
+in energy. The physical system will have one additional oscillator
+of frequency one. Use $B=b_0,G=g_0$ in the offset equations with
+$\bar m,\bar M,\bar E$. Then the coefficient is exactly $m_0(S)$ and
+the physical doubled energy is exactly $E_0$.
+
+Use a single ordinary label $j$ per generation with frequency
+$r^j\lambda_j$ before common scaling and rounding. With $b_0,g_0$
+fixed, choose the periodic factors $\lambda_j$ close to one as in
+Section~\ref{sec:bands}, varying one factor independently for each residue class
+modulo $p$. Take $R$ large enough that all rounded frequencies exceed
+one. Each edge is the continued switch from $j$ to $j+1$. Delete
+the marked pair at its zero crossing. The only active section variable
+is the external pair. The passive bands and waits of Section~\ref{sec:bands}
+apply to the ordinary labels with $a=r$. A spectator differs from
+each of the two edge labels, so the exclusion by orthogonality
+applies unchanged. The finite inverse now has $2N$ free initial
+scalars and $2N$ endpoint projections, with no internal joins or
+internal end conditions. The cut, constant-tail and external
+half-line cases of Section~\ref{sec:inverse} exhaust its possible normalized
+limits. At a shared middle the deleted velocity is common and is
+recovered by energy. The external labels on the incident edges are
+distinct. No tangent matching in an extra center direction is needed.
+
+At the terminal section write $Z_i^*=(x_i^*,v_i^*)$ for the ordinary
+labels $i<N$, all of which obey the endpoint or passive bounds.
+Give the extra oscillator the terminal vector
+\[
+ Z_-^*=\left(\sqrt{b_0-\sum_{i<N}(x_i^*)^2},
+             \sqrt{g_0-\sum_{i<N}(v_i^*)^2}\right).
+\]
+The radicands are uniformly positive for large $J$.
+Use variables $D_s=Z_-(s)-Z_-^*$ with zero terminal value and
+$|D_{s+1}-D_s|\le C_1\sqrt{b_0+g_0}/(Rr^j)$ on a generation $j$
+step. This is a convex constraint independent of the ordinary
+variables. The total displacement from that terminal vector is
+$O(C_1\sqrt{b_0+g_0}\,H_j/(Rr^j))$. Thus the additional error in
+the two frozen sums is $O((b_0+g_0)H_j/(Rr^j))=o(\delta_j^2)$
+for fixed $C_1$. The estimate applies on the short arcs too.
+At the terminal mark the sums over the extra oscillator and
+the ordinary labels strictly below $N$ are exactly
+\[
+ (x_-^*)^2+\sum_{i=0}^{N-1}(x_i^*)^2=b_0,\qquad
+ (v_-^*)^2+\sum_{i=0}^{N-1}(v_i^*)^2=g_0 .
+\]
+The marked label $N$ is excluded. It has $x_N^*=0$ and
+$(v_N^*)^2=\bar E$ by the energy relation. The passive set on the
+last edge also excludes $N-1$, so restricting these sums to that set
+costs at most $R_{N-1}^2=o(\delta_{N-1}^2)$ in the sum of the two
+absolute errors, as required in \eqref{eq:genfreeze}.
+
+The finite evolution has $S$ in a compact interval by strict
+positivity of $m_0$. All derivatives of the law used on this interval
+are bounded. The coefficient bounds in Section~\ref{sec:trial} now follow from
+$c'=m_0'(S)S'$ and $c''=m_0''(S)(S')^2+m_0'(S)S''$ with the same
+expressions for $S',S''$ as for the derivatives of the affine
+coefficient there. The extra pair is estimated separately from the
+small sum $W$. Its relative frequency is $1/(Rr^j)$ and its amplitude
+is bounded. The identity $(cx_i^2+v_i^2)'=c'x_i^2$ and the corrected
+high-frequency form of Section~\ref{sec:far} use only positivity and those
+derivative bounds. The external remainder estimate uses only smoothness
+and homogeneity in the external oscillator along a prescribed
+coefficient. These estimates therefore hold with new constants.
+
+In the update propagate the trial terminal pair backward with the
+trial transfers and subtract the same trial terminal pair to update
+$D_s$. Its product norm is at most
+$\exp(C\sum_j H_j/(Rr^j))\le2$ for large $J$. This gives the increment
+bound for a fixed large $C_1$, chosen from energy and duration bounds
+before $J$. The resulting continuous self-map has a fixed point,
+where the extra pair matches across all nodes and solves its own
+homogeneous equation. The ordinary compactness and escape estimates
+are unchanged because the extra pair has size $O(\sqrt{b_0+g_0})$,
+chosen small compared to $\sqrt{E_0}$. This gives the required
+solution at the prescribed law and energy.
+\end{proof}
+
+\section{A fixed point argument for the finite matching}\label{app:fixed}
+
+For completeness we prove the form of Brouwer's theorem used in
+Section~\ref{sec:matching} and Appendix~\ref{app:laws}. Every continuous
+self-map of a nonempty compact convex subset of a finite-dimensional
+normed space has a fixed point.
+
+\paragraph{A finite incidence argument.}
+Let $I$ be a set of $n\ge1$ labels and $V$ a finite nonempty set.
+Give each point of $V$ one label and a real score for every $i\in I$.
+Order the points by increasing score for each $i$, breaking ties
+by a fixed enumeration. Add a point $b_i$ of label $i$ for each
+$i\in I$. In order $i$ put $b_i$ at the bottom and all other
+boundary points above $V$ in any order. A set $S$ in the enlarged
+space is \emph{dominant} if for each $v\in V$ there is an order in
+which $v$ is no higher than every member of $S$.
+Dominance passes to subsets. Every member of a nonempty dominant
+set minimizes at least one order there, by dominance for an original
+point and by construction for a boundary point.
+
+Consider a dominant set of size $n-1$ that meets $V$. Exactly one
+of its members minimizes two orders, and every other member minimizes
+one. There are precisely two extensions to a dominant $n$-set.
+Every member must still minimize an order. Thus the added point
+must lower exactly one of the repeated minima and lie strictly above
+the minima in every other order. For each repeated order $i$ call
+a point meeting these conditions admissible for $i$. Such a point
+exists, since the repeated minimizer belongs to $V$ and $b_i$ is
+admissible. Choose the highest admissible point in order $i$.
+Any $v\in V$ above all the other minima must lie below the old
+$i$-minimum by dominance, strictly so because this minimum is
+repeated. Hence $v$ itself is admissible and cannot exceed the
+chosen point in order $i$. This proves dominance of the extension.
+Conversely a higher admissible point would belong to $V$ and violate
+dominance. This proves uniqueness for each of the two choices.
+
+Count incidences between dominant $n$-sets and their $(n-1)$-subsets
+displaying all labels except a fixed $k$. Among the latter sets
+the boundary face $\{b_i:i\ne k\}$ is dominant and has just one
+extension, by the highest original point in order $k$. Indeed all
+other orders are blocked by their boundary points. The same argument
+applies to the empty face when $n=1$. All other dominant faces of
+this type have two extensions, so the total incidence count is odd.
+Unless a dominant $n$-set displays every label, it contributes
+either zero or two incidences, the latter by deleting either point
+of its one repeated label. Thus a fully labeled dominant set exists.
+
+Delete its boundary points to obtain $S'\subseteq V$. This set is
+nonempty because the set of all boundary points is not dominant.
+For each $v\in V$ there is a label $i$ represented in $S'$ at which
+the score of $v$ is at most the minimum score on $S'$.
+Indeed, the comparison in order $i$ precludes $b_i$ from the
+dominant set.
+
+\paragraph{From a simplex to a compact convex set.}
+Let $F$ be a continuous self-map of the standard simplex in
+$\mathbb R^I$. For $\delta>0$ take a finite set $V$ of simplex
+points whose open maximum-norm $\delta$-balls cover it. Use the
+coordinates as scores and label $x$ by an $i$ with $x_i\le F(x)_i$,
+which exists because the coordinate sums agree. Let $a_i$ be the
+minimum of coordinate $i$ on $S'$ if that label occurs there, and
+zero otherwise. Put $d=1-\sum_i a_i\ge0$. Approximate the simplex
+point $(a_i+d/n)_i$ by $v\in V$ within $\delta$. The preceding
+comparison gives $v_i\le a_i$ for some represented $i$, so $d<n\delta$.
+Every $x\in S'$ satisfies $a_i\le x_i\le a_i+d$ for all $i$.
+Thus its distance from a point of any represented label is at most
+$d$, and each coordinate of a missing label is at most $d$.
+By uniform continuity all positive deficits $x_i-F(x)_i$ on $S'$
+tend uniformly to zero as $\delta\to0$. Since $\sum_i(x_i-F(x)_i)=0$,
+compactness gives a fixed point.
+
+Finally take a finite cover of a nonempty compact convex set $C$
+by open balls of radius $r$ with centers $a_i\in C$. Given a
+continuous $F\colon C\to C$, send simplex weights $p$ to the
+normalized positive parts of $r-\|F(\sum_i p_i a_i)-a_j\|$ indexed
+by $j$. The normalizing sum is positive by the cover. At a fixed
+point of this simplex map the barycenter $\sum_i p_i a_i$ lies
+within $r$ of its image, by convexity of the ball. Letting $r$
+tend to zero and using compactness proves the assertion.
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{2}
+\small\raggedright
+\bibitem{map} M. Ghisi and M. Gobbino.
+\emph{A road map to the blow-up for a Kirchhoff equation with external force}.
+\href{https://arxiv.org/abs/2211.06711}{arXiv:2211.06711}.
+\bibitem{bill} M. Ghisi and M. Gobbino.
+\emph{Billiards, Refraction, and Blow-Up for Kirchhoff Equations}.
+\mbox{\href{https://arxiv.org/abs/2609.14502}{arXiv:2609.14502}}.
+\end{thebibliography}
+\end{document}

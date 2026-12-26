@@ -1,7 +1,7 @@
 module
 
 public import Kirchhoff.Cascade.Bands
-public import Kirchhoff.PDE.Series
+public import Kirchhoff.RealModes.Grid
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -14,7 +14,7 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Integer frequencies and zero extension of a sparse cascade
+# Real frequencies and zero extension of a sparse cascade
 
 The bounds on the ideal family and its separation concern all labels.
 The choice of scale therefore works for every truncation at once. The
@@ -28,16 +28,24 @@ namespace Kirchhoff.Cascade.Frequencies
 
 open Function Set Filter Real
 
-/-- Sine frequency obtained by rounding the dilated ideal frequency. -/
-def ω (R : ℕ) (Ω : Label → ℝ) (i : Label) : ℕ :=
-  (round ((R : ℝ) * Ω i)).toNat
+set_option linter.concreteInstances false
 
-/-- Zero-based index for the sine series. -/
-def index (R : ℕ) (Ω : Label → ℝ) (i : Label) : ℕ := ω R Ω i - 1
+section
+variable [G : Grid]
+
+/-- Select once, before forming any finite trial system. -/
+def index (R : ℕ) (Ω : Label → ℝ) (i : Label) : ℕ :=
+  G.pick (R * Ω i)
+
+/-- The selected eigenfrequency in the common normalized clock. -/
+def ω (R : ℕ) (Ω : Label → ℝ) (i : Label) : ℝ :=
+  G.ν (index R Ω i)
 
 /-- Frequency in the time variable of generation `j`. -/
 def ρ (R : ℕ) (Ω : Label → ℝ) (a : ℝ) (j : ℕ) (i : Label) : ℝ :=
-  (ω R Ω i : ℝ) / (R * a ^ j)
+  ω R Ω i / (R * a ^ j)
+
+end
 
 variable {Ω : Label → ℝ} {R J : ℕ} {a L U η κ : ℝ}
 
@@ -87,23 +95,14 @@ theorem scale_ge (κ : ℝ) (J : ℕ) : exp (4 * κ * J) ≤ (scale κ J : ℝ) 
 
 namespace Admissible
 
-variable (h : Admissible R Ω)
+variable [G : Grid] (h : Admissible R Ω)
 include h
 
-theorem cast_ω (i : Label) : (ω R Ω i : ℝ) = (round ((R : ℝ) * Ω i) : ℝ) := by
-  have hr : 0 ≤ (round ((R : ℝ) * Ω i) : ℝ) := by
-    linarith [(abs_le.mp (abs_sub_round ((R : ℝ) * Ω i))).2, h.lower i]
-  have hri : 0 ≤ round ((R : ℝ) * Ω i) := by exact_mod_cast hr
-  unfold ω
-  exact_mod_cast Int.toNat_of_nonneg hri
-
-theorem rounding (i : Label) : |(ω R Ω i : ℝ) - R * Ω i| ≤ 1 / 2 := by
-  rw [abs_sub_comm, h.cast_ω i]
-  exact abs_sub_round _
+theorem rounding (i : Label) : |ω R Ω i - R * Ω i| ≤ 1 / 2 :=
+  G.near _ (h.lower i)
 
 theorem positive (i : Label) : 0 < ω R Ω i := by
-  have hp : 0 < (ω R Ω i : ℝ) := by linarith [(abs_le.mp (h.rounding i)).1, h.lower i]
-  exact_mod_cast hp
+  linarith [(abs_le.mp (h.rounding i)).1, h.lower i]
 
 theorem injective : Injective (ω R Ω) := by
   intro i j hij
@@ -111,32 +110,24 @@ theorem injective : Injective (ω R Ω) := by
   have h1 := h.rounding i
   rw [hij, abs_sub_comm] at h1
   exact (h.separated i j hne).not_ge
-    ((abs_sub_le _ (ω R Ω j : ℝ) _).trans (by linarith [h.rounding j]))
+    ((abs_sub_le _ (ω R Ω j) _).trans (by linarith [h.rounding j]))
 
-theorem freq_index (i : Label) : freq (index R Ω i) = (ω R Ω i : ℝ) := by
-  unfold freq index
-  rw [Nat.cast_sub (h.positive i), Nat.cast_one, sub_add_cancel]
-
-theorem index_injective : Injective (index R Ω) := by
-  intro i j hij
-  have hh := congrArg freq hij
-  rw [h.freq_index, h.freq_index] at hh
-  exact h.injective (by exact_mod_cast hh)
+theorem index_injective : Injective (index R Ω) :=
+  fun _ _ hij => h.injective (congrArg G.ν hij)
 
 /-- The embedding is fixed globally, even when a finite system uses just a prefix. -/
 def embedding : Label ↪ ℕ := ⟨index R Ω, h.index_injective⟩
 
-@[simp] theorem freq_embedding (i : Label) : freq (h.embedding i) = (ω R Ω i : ℝ) :=
-  h.freq_index i
+@[simp] theorem freq_embedding (i : Label) : G.ν (h.embedding i) = ω R Ω i := rfl
 
 theorem comparison (i : Label) :
-    (R : ℝ) * Ω i / 2 ≤ ω R Ω i ∧ (ω R Ω i : ℝ) ≤ 3 * ((R : ℝ) * Ω i) / 2 := by
+    (R : ℝ) * Ω i / 2 ≤ ω R Ω i ∧ ω R Ω i ≤ 3 * ((R : ℝ) * Ω i) / 2 := by
   obtain ⟨hl, hu⟩ := abs_le.mp (h.rounding i)
   constructor <;> linarith [h.lower i]
 
 theorem shape (i : Label) (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1) :
     L / 2 * (R * a ^ i.1) ≤ ω R Ω i ∧
-      (ω R Ω i : ℝ) ≤ (3 * U / 2) * (R * a ^ i.1) := by
+      ω R Ω i ≤ (3 * U / 2) * (R * a ^ i.1) := by
   have hR : 0 ≤ (R : ℝ) := Nat.cast_nonneg _
   constructor
   · exact le_trans (by linarith [mul_le_mul_of_nonneg_left hl hR]) (h.comparison i).1
@@ -161,7 +152,7 @@ theorem scaled_rounding (ha : 0 < a) (j : ℕ) (i : Label) :
     |ρ R Ω a j i - Ω i / a ^ j| ≤ 1 / (2 * R * a ^ j) := by
   have hR : 0 < (R : ℝ) := by exact_mod_cast h.pos
   have heq : ρ R Ω a j i - Ω i / a ^ j =
-      ((ω R Ω i : ℝ) - R * Ω i) / (R * a ^ j) := by
+      (ω R Ω i - R * Ω i) / (R * a ^ j) := by
     unfold ρ
     field_simp
   rw [heq, abs_div, abs_of_pos (by positivity : 0 < (R : ℝ) * a ^ j), mul_assoc,
@@ -174,7 +165,7 @@ section Extension
 
 variable {ι : Type*}
 
-/-- Extend by zero at all unused positive sine frequencies, indexed from zero. -/
+/-- Extend by zero at all unused frequency indices, indexed from zero. -/
 def fill (e : ι ↪ ℕ) (x : ι → ℝ) : ℕ → ℝ :=
   extend e x (fun _ => 0)
 
@@ -235,7 +226,7 @@ theorem hasDerivWithinAt_fill (e : ι ↪ ℕ) {x : ℝ → ι → ℝ} {v : ι 
 
 variable {b T : ℝ} {x v : ℝ → ι → ℝ}
 
-/-- The same summable majorants work on the full sine index set after extension. -/
+/-- The same summable majorants work on the full grid index set after extension. -/
 theorem rapidOn_fill (e : ι ↪ ℕ) (ν : ι → ℝ) (he : ∀ i, freq (e i) = ν i)
     (hx : ∀ τ ∈ Ico 0 T, ∀ k : ℕ, ∃ M : ι → ℝ, Summable M ∧
       ∀ t ∈ Icc 0 τ, ∀ i, ν i ^ k * |x t i| ≤ M i) :
@@ -284,7 +275,7 @@ end Extension
 
 namespace Admissible
 
-variable (h : Admissible R Ω)
+variable [G : Grid] (h : Admissible R Ω)
 include h
 
 /-- In generation time the rounding error is bounded by half of the square
@@ -317,8 +308,8 @@ including the marked endpoints of the last edge. -/
 theorem active_shape (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     {m : ℕ} {i : Label} (hact : i ∈ activeAt m)
     (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1) :
-    (L / 2 * R) * a ^ (m / 4) ≤ freq (h.embedding i) ∧
-      freq (h.embedding i) ≤ (3 * U / 2 * R * a) * a ^ (m / 4) := by
+    (L / 2 * R) * a ^ (m / 4) ≤ G.ν (h.embedding i) ∧
+      G.ν (h.embedding i) ≤ (3 * U / 2 * R * a) * a ^ (m / 4) := by
   have hgen := mem_active_generation hact
   have hlo := pow_le_pow_right₀ ha (show m / 4 ≤ i.1 by omega)
   have hhi := pow_le_pow_right₀ ha (show i.1 ≤ m / 4 + 1 by omega)
@@ -341,7 +332,7 @@ theorem eventually_uniform (ha : 1 < a) (hL : 0 < L) (hη : 0 < η)
     (hsep : ∀ i j : Label, i ≠ j → η * max (Ω i) (Ω j) ≤ |Ω i - Ω j|)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ J : ℕ in atTop, ∀ R : ℕ, exp (4 * κ * J) ≤ R →
-      Admissible R Ω ∧ ∀ j : ℕ, ∀ i : Label,
+      Admissible R Ω ∧ ∀ [Grid], ∀ j : ℕ, ∀ i : Label,
         |ρ R Ω a j i - Ω i / a ^ j| < ε * exp (-κ * (J + (j : ℝ))) ^ 2 := by
   have ht : Tendsto (fun J : ℕ => exp (-(2 * κ * J))) atTop (nhds 0) :=
     tendsto_exp_neg_atTop_nhds_zero.comp (Tendsto.const_mul_atTop
@@ -350,7 +341,8 @@ theorem eventually_uniform (ha : 1 < a) (hL : 0 < L) (hη : 0 < η)
     ht.eventually (gt_mem_nhds (by positivity : 0 < 2 * ε))] with J hJ he
   intro R hR
   have h := hJ R hR
-  refine ⟨h, fun j i => ?_⟩
+  refine ⟨h, ?_⟩
+  intro G j i
   have he' : exp (-(2 * κ * J)) < 2 * ε := he
   exact (h.scaled_delta (zero_lt_one.trans ha) hκ hk hR j i).trans_lt
     (mul_lt_mul_of_pos_right (by linarith) (by positivity))

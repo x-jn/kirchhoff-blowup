@@ -20,6 +20,8 @@ coefficient, both for the initial boundary direction and for outward propagation
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Far
 
 open Modal Directions Set Filter
@@ -250,12 +252,12 @@ theorem eventually_widthBounds (μ β E L : ℝ) (hd : 0 < D) (hc : 0 < C)
 variable {Ω : Label → ℝ} {R₀ : ℕ} {L₀ U₀ : ℝ} {A : ℕ → Arc (Mode N)}
 
 /-- Frequencies on a physical step, including the factor from changing the time unit. -/
-def Scaled (R₀ : ℕ) (Ω : Label → ℝ) (a : ℝ)
+def Scaled [Grid] (R₀ : ℕ) (Ω : Label → ℝ) (a : ℝ)
     (w : ℕ → ℕ) (A : ℕ → Arc (Mode N)) :=
   ∀ ⦃s t : Node N w⦄, Step s t → ∀ i : Mode N,
     (A (stamp s)).ρ i = Frequencies.ρ R₀ Ω a (gen s) i.val
 
-lemma Scaled.at_step (h : Scaled R₀ Ω a w A) {r : ℕ} (hr : first+r < offset w (4*N))
+lemma Scaled.at_step [Grid] (h : Scaled R₀ Ω a w A) {r : ℕ} (hr : first+r < offset w (4*N))
     (i : Mode N) :
     (A (first+r)).ρ i = Frequencies.ρ R₀ Ω a (pathEdge N w first r / 4) i.val := by
   obtain ⟨s,t,hs,hst⟩ := step_at hr
@@ -279,7 +281,7 @@ lemma future_generation {r l : ℕ} (hr : first+r < offset w (4*N))
   have := (offset_strictMono w).lt_iff_lt.mp hs
   omega
 
-theorem WidthBounds.backward
+theorem WidthBounds.backward [Grid]
     (h : WidthBounds μ β E L D C V κ α a (Frequencies.scaleBound L₀ U₀) B K J)
     (hμ : 0 < μ) (hc : 0 ≤ C) (hv : 0 ≤ V) (ha : 1 < a) (hL : 0 < L₀)
     (had : Frequencies.Admissible R₀ Ω) (hs : Scaled R₀ Ω a w A)
@@ -304,7 +306,7 @@ theorem WidthBounds.backward
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left hend (by norm_num)
 
-theorem WidthBounds.forward
+theorem WidthBounds.forward [Grid]
     (h : WidthBounds μ β E L D C V κ α a (Frequencies.scaleBound L₀ U₀) B K J)
     (hμ : 0 < μ) (hc : 0 ≤ C) (hv : 0 ≤ V) (ha : 1 < a)
     (had : Frequencies.Admissible R₀ Ω) (hs : Scaled R₀ Ω a w A)
@@ -331,7 +333,7 @@ theorem WidthBounds.forward
 
 /-- The band includes both boundary stamps. On either complementary interval
 its outer stamp is the input for an estimate that runs outwards. -/
-theorem WidthBounds.outward
+theorem WidthBounds.outward [Grid]
     (h : WidthBounds μ β E L D C V κ α a (Frequencies.scaleBound L₀ U₀) B K J)
     (hμ : 0 < μ) (hc : 0 ≤ C) (hv : 0 ≤ V) (ha : 1 < a) (hL : 0 < L₀)
     (had : Frequencies.Admissible R₀ Ω) (hs : Scaled R₀ Ω a w A)
@@ -384,7 +386,7 @@ theorem WidthBounds.outward
 finite box. The in-band estimate and the outward step use the very same family
 of transfers. The small-frequency difference bound holds for every input in the
 allowed ball, including before any fixed point has been found. -/
-theorem WidthBounds.propagationBounds
+theorem WidthBounds.propagationBounds [Grid]
     (h : WidthBounds μ β E L D C V κ α a (Frequencies.scaleBound L₀ U₀) B K J)
     (hμ : 0 < μ) (hc : 0 ≤ C) (hv : 0 ≤ V) (ha : 1 < a) (hL : 0 < L₀) (hU : 0 < U₀)
     (had : Frequencies.Admissible R₀ Ω) (hs : Scaled R₀ Ω a w A)

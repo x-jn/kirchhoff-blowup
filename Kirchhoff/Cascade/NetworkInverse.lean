@@ -146,7 +146,7 @@ theorem targets_continuous (w : ℕ → ℕ) (α κ : ℝ) (J : ℕ)
 end Continuity
 
 
-private theorem form_apply (P : Plane →L[ℝ] ℝ) (E : Plane ≃L[ℝ] Plane) (a : ℝ) (v : Plane) :
+theorem form_apply (P : Plane →L[ℝ] ℝ) (E : Plane ≃L[ℝ] Plane) (a : ℝ) (v : Plane) :
     P (a • E v) = a * (P (E (1,0)) * v.1 + P (E (0,1)) * v.2) := by
   have hv : v = v.1 • ((1,0) : ℝ × ℝ) + v.2 • ((0,1) : ℝ × ℝ) := by
     ext <;> simp

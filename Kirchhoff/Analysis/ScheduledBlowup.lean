@@ -17,6 +17,8 @@ in a compact box. Brouwer supplies the actual matched tables.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Parameters
 
 open Set Filter Elliptic Factors Gluing Trial Frequencies
@@ -27,7 +29,7 @@ variable {a α κ β E L U : ℝ} {Ω : Label → ℝ} {K : ℕ} {V : Label → 
 estimates can both be imposed after fixing the direction tests and before
 choosing the common waiting counts. No continuity of the resulting sequence
 of finite fixed points is needed. -/
-theorem WithWaits.strengthened (schedule : WithWaits a α κ β E Ω K V)
+theorem WithWaits.strengthened [Grid] (schedule : WithWaits a α κ β E Ω K V)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1) (ha : 1 < a) (hα : 0 < α)
     (hL : 0 < L) (hU : 0 < U) (hΩ : ∀ i : Label, L * a^i.1 ≤ Ω i ∧ Ω i ≤ U * a^i.1)
     (solve : ∀ γ : ℝ, 0 < γ →
@@ -48,14 +50,14 @@ theorem WithWaits.strengthened (schedule : WithWaits a α κ β E Ω K V)
             ContinuousOn c D.box ∧
             (∀ x ∈ D.box, ActiveBounds D (c x)) ∧
             (∀ x ∈ D.box, PropagationBounds D (c x)
-              (trialTransfer β E (fun i => freq (h.embedding i.val))
+              (trialTransfer β E (fun i => Grid.ν (h.embedding i.val))
                 (fun j => S * a^j) time x)) ∧
             (∀ x ∈ D.box, ∀ s t, Step s t → StepControl β E l u
-              (fun i => freq (h.embedding i.val)) (fun j => S * a^j) x (c x) s t (time x s))) :
-    StrengthenedBlowup β E := by
+              (fun i => Grid.ν (h.embedding i.val)) (fun j => S * a^j) x (c x) s t (time x s))) :
+    CascadeLimit β E := by
   obtain ⟨γ, hγ, choose⟩ := schedule.realize
   obtain ⟨v, z, C, ε, l, u, hC, hε, hl, hlu, hsolve⟩ := solve γ hγ
-  have hterminal := ArcTable.eventually_rounded hβ hE ha hL hU hα hl hlu (2 * (2*K+1))
+  have hterminal := ArcTable.eventually_grid hβ hE ha hL hU hα hl hlu (2 * (2*K+1))
   obtain ⟨Jmin, hmin⟩ := eventually_atTop.1 (hsolve.and hterminal)
   obtain ⟨J, S, w, hJ, hS, h, hr, hw, hcontrols, hcross, hfinite⟩ :=
     choose v z C hC ε hε Jmin

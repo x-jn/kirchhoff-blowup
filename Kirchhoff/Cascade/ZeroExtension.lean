@@ -9,7 +9,7 @@ public import Kirchhoff.Cascade.Slots
 /-!
 # From a finite matched system to the modal compactness hypotheses
 
-A single embedding into the positive Dirichlet spectrum is used throughout.
+A single embedding into the positive frequency grid is used throughout.
 The finite flow is defined at every real time. The bounds on the passive
 coordinates are only needed on the actual generations and at their last mark.
 -/
@@ -76,8 +76,9 @@ theorem strain_V (β E t : ℝ) :
     modalStrain (V e β E P) t = ∑ i, (P.solution β E t).2 i ^ 2 :=
   strain e (fun s => (P.solution β E s).2) t
 
-theorem dx (β E : ℝ) (hω : ∀ i, P.ω i = freq (e i.val)) (t : ℝ) (n : ℕ) :
-    HasDerivAt (fun s => X e β E P s n) (freq n * V e β E P t n) t := by
+set_option linter.concreteInstances false in
+theorem dx [G : Grid] (β E : ℝ) (hω : ∀ i, P.ω i = Grid.ν (e i.val)) (t : ℝ) (n : ℕ) :
+    HasDerivAt (fun s => X e β E P s n) (Grid.ν n * V e β E P t n) t := by
   by_cases hn : n ∈ Set.range (finiteIndex e N)
   · obtain ⟨i, rfl⟩ := hn
     have h := (Modal.hasDerivAt_field_iff.mp (P.derivative β E t)).1 i
@@ -87,9 +88,10 @@ theorem dx (β E : ℝ) (hω : ∀ i, P.ω i = freq (e i.val)) (t : ℝ) (n : �
   · simp only [X, V, fill_off _ _ hn, mul_zero]
     exact hasDerivAt_const _ _
 
-theorem dv (β E : ℝ) (hω : ∀ i, P.ω i = freq (e i.val)) (t : ℝ) (n : ℕ) :
+set_option linter.concreteInstances false in
+theorem dv [G : Grid] (β E : ℝ) (hω : ∀ i, P.ω i = Grid.ν (e i.val)) (t : ℝ) (n : ℕ) :
     HasDerivAt (fun s => V e β E P s n)
-      (-freq n * (β - P.B + modalStrain (X e β E P) t) * X e β E P t n) t := by
+      (-Grid.ν n * (β - P.B + modalStrain (X e β E P) t) * X e β E P t n) t := by
   by_cases hn : n ∈ Set.range (finiteIndex e N)
   · obtain ⟨i, rfl⟩ := hn
     have h := (Modal.hasDerivAt_field_iff.mp (P.derivative β E t)).2 i
@@ -188,15 +190,16 @@ theorem G_le (hs : Summable (fun n => A n ^ 2)) : P.G ≤ ∑' n, A n ^ 2 := by
   rw [Schedule.G, hN, funext hgen]
   exact offset_le e _ (fun i hi => (hterm i hi).2) hs
 
+set_option linter.concreteInstances false in
 /-- Construct the compactness input without any additional assumptions
 on the exact solution beyond the trial bounds and the matched equations.
 All equation and energy fields follow from the same finite modal flow. -/
-def approximation (β E : ℝ) (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
+def approximation [G : Grid] (β E : ℝ) (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (e : Label ↪ ℕ) (P : ∀ N, Schedule (↥(allLabels N)))
     (d : ℕ → ℕ → ℝ) (lo hi : ℕ → ℝ) (A : ℕ → ℝ)
     (hN : ∀ N, (P N).N = N)
     (hgen : ∀ N (i : ↥(allLabels N)), (P N).gen i = i.val.1)
-    (hω : ∀ N (i : ↥(allLabels N)), (P N).ω i = freq (e i.val))
+    (hω : ∀ N (i : ↥(allLabels N)), (P N).ω i = Grid.ν (e i.val))
     (hend : ∀ N, ((P N).omitIndex (P N).steps).val.1 = N)
     (hm : ∀ N, 0 < margin β E (P N).B (P N).G ((P N).omitIndex 0) ((P N).y 0))
     (hmatch : ∀ N k, k < (P N).steps → (P N).MatchedAt β E k)

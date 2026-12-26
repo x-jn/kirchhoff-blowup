@@ -16,6 +16,8 @@ total number of generations retained.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Factors.Profile
 
 open Function Filter Metric Set Letter Real Frequencies
@@ -43,10 +45,10 @@ theorem data_eq (a f g : ℝ) (z : Label → ℝ) (m : ℕ) :
     he ((m+1+3)/4) F (by omega), he ((m+1+1)/4) G (by omega)]
 
 /-- Actual factors after dividing out the nominal unperturbed frequency. -/
-def roundedFactor (R : ℕ) (a f g : ℝ) (b : Values p) (i : Label) : ℝ :=
+def roundedFactor [Grid] (R : ℕ) (a f g : ℝ) (b : Values p) (i : Label) : ℝ :=
   (ω R (Ω a f g b) i : ℝ) / (R * a ^ i.1 * base f g i.2)
 
-theorem rounded_eq (ha : 0 < a) (hf : 0 < f) (hfg : f < g) {b : Values p}
+theorem rounded_eq [Grid] (ha : 0 < a) (hf : 0 < f) (hfg : f < g) {b : Values p}
     (h : Admissible R (Ω a f g b)) (m : ℕ) :
     data (ρ R (Ω a f g b) a) m =
       edgeData a f g (finiteView (m+2) (roundedFactor R a f g b)) m := by
@@ -59,7 +61,7 @@ theorem rounded_eq (ha : 0 < a) (hf : 0 < f) (hfg : f < g) {b : Values p}
   field_simp
 
 /-- Adjacent edges still use exactly the same physical frequencies. -/
-theorem shared_rounded (ha : 0 < a) {b : Values p}
+theorem shared_rounded [Grid] (ha : 0 < a) {b : Values p}
     (h : Admissible R (Ω a f g b)) (m : ℕ) :
     (data (ρ R (Ω a f g b) a) m).2.2 =
       a ^ ((m+1)/4 - m/4) • (data (ρ R (Ω a f g b) a) (m+1)).2.1 := by
@@ -71,7 +73,7 @@ theorem shared_rounded (ha : 0 < a) {b : Values p}
   exact Prod.ext (hs _) (hs _)
 
 /-- The minimum nominal frequency `f` suffices for every label. -/
-theorem roundedFactor_dist (ha : 1 ≤ a) (hf : 0 < f) (hfg : f < g)
+theorem roundedFactor_dist [Grid] (ha : 1 ≤ a) (hf : 0 < f) (hfg : f < g)
     {b : Values p} (h : Admissible R (Ω a f g b))
     {d : ℝ} (hd : 0 < d) (hR : 1 ≤ (R : ℝ) * (f * d)) (i : Label) :
     dist (roundedFactor R a f g b i) (b (Factors.slot p i)) ≤ d / 2 := by
@@ -107,7 +109,7 @@ theorem factors_margin {b : Values p} (hb : b ∈ box lo hi) :
   simpa using hsub ht i
 
 /-- The threshold depends on the selected factors. No finite cutoff is used. -/
-theorem eventually_in_box (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
+theorem eventually_in_box [Grid] (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     (hκ : 0 < κ) (hlo : 0 < lo) {b : Values p} (hb : b ∈ box lo hi)
     (hinj : Injective (Ω a f g b)) :
     ∀ᶠ J : ℕ in atTop, ∀ R : ℕ, exp (4 * κ * J) ≤ R →
@@ -127,7 +129,7 @@ theorem eventually_in_box (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
   exact (roundedFactor_dist ha.le hf hfg h hd ht i).trans_lt (by linarith)
 /-- Any common set for all periods still contains all actual rounded data.
 The finite view used here varies with the edge. -/
-theorem eventually_mem (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
+theorem eventually_mem [Grid] (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     (hκ : 0 < κ) (hlo : 0 < lo) {b : Values p} (hb : b ∈ box lo hi)
     (hinj : Injective (Ω a f g b)) {S : Set EdgeData}
     (hS : ∀ (q : ℕ) [NeZero q], ∀ c : Values q, c ∈ box lo hi →
@@ -143,7 +145,7 @@ theorem eventually_mem (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
 
 /-- One compact set determined solely by the nominal neighborhood suffices
 for every ideal family and all sufficiently large rounded realizations. -/
-theorem compact_rounded_of_preimage (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
+theorem compact_rounded_of_preimage [Grid] (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     {U : Set EdgeData} (hU : ∀ r : Fin 4, template a f g r ⁻¹' U ∈ 𝓝 (fun _ => 1)) :
     ∃ lo hi : ℝ, 0 < lo ∧ lo < 1 ∧ 1 < hi ∧ ∃ S : Set EdgeData, IsCompact S ∧ S ⊆ U ∧
       ∀ (p : ℕ) [NeZero p], ∀ b : Values p, b ∈ box lo hi →
@@ -165,7 +167,7 @@ theorem data_dist {b : Values p} {ν : ℕ → Label → ℝ} {m : ℕ} {ε : �
     Prod.dist_eq, Real.dist_eq, max_le_iff]
   exact ⟨⟨h _, h _⟩, h _, h _⟩
 
-theorem data_delta (ha : 0 < a) (hκ : 0 < κ) (hk : κ < log a / 5)
+theorem data_delta [Grid] (ha : 0 < a) (hκ : 0 < κ) (hk : κ < log a / 5)
     {b : Values p} (h : Admissible R (Ω a f g b)) {J : ℕ}
     (hR : exp (4 * κ * J) ≤ R) (m : ℕ) :
     dist (data (ρ R (Ω a f g b) a) m).2 (edgeData a f g b m).2 ≤
@@ -174,7 +176,7 @@ theorem data_delta (ha : 0 < a) (hκ : 0 < κ) (hk : κ < log a / 5)
 
 /-- The scale of generation zero already suffices for unweighted convergence
 uniformly over the whole infinite itinerary. -/
-theorem eventually_data_dist (ha : 1 ≤ a) (hκ : 0 < κ) (f g : ℝ) (b : Values p)
+theorem eventually_data_dist [Grid] (ha : 1 ≤ a) (hκ : 0 < κ) (f g : ℝ) (b : Values p)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ J : ℕ in atTop, ∀ R : ℕ, exp (4 * κ * J) ≤ R → Admissible R (Ω a f g b) →
       ∀ m, dist (data (ρ R (Ω a f g b) a) m).2 (edgeData a f g b m).2 < ε := by
@@ -207,7 +209,7 @@ theorem uniform_slice {A : Type*} [PseudoMetricSpace A] {S : Set EdgeData}
 
 /-- Every finite list of continuous observables on the compact domain remains
 uniformly close to its ideal values, for all edges at the same time. -/
-theorem eventually_profile {A σ : Type*} [PseudoMetricSpace A] [Finite σ]
+theorem eventually_profile [Grid] {A σ : Type*} [PseudoMetricSpace A] [Finite σ]
     (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     (hκ : 0 < κ) (hlo : 0 < lo) {b : Values p} (hb : b ∈ box lo hi)
     (hinj : Injective (Ω a f g b)) {S : Set EdgeData} (hS : IsCompact S)

@@ -8,12 +8,14 @@ public import Kirchhoff.Analysis.TerminalData
 /-!
 # Frequency packets for the limit and for the terminal offsets
 
-A generation slot consists of the two sine indices carrying its labels.
+A generation slot consists of the two grid indices carrying its labels.
 Each whole generation uses two adjacent slots. The offsets count only
 completed generations and therefore exclude both terminal active labels.
 -/
 
 noncomputable section
+
+set_option linter.concreteInstances false
 
 namespace Kirchhoff.Cascade.Frequencies
 
@@ -77,7 +79,7 @@ theorem endSet_succ (N : ℕ) :
     endSet (slot e) (N+1) = slot e N ∪ endSet (slot e) N := by
   simp [endSet, Finset.range_add_one, Finset.biUnion_insert]
 
-/-- The inclusion of the complete truncation into the global sine spectrum. -/
+/-- The inclusion of the complete truncation into the global frequency grid. -/
 def finiteIndex (N : ℕ) : ↥(allLabels N) ↪ ℕ :=
   ⟨fun i => e i.val, fun _ _ h => Subtype.ext (e.injective h)⟩
 
@@ -139,11 +141,11 @@ theorem packet_eq_union (j : ℕ) :
 variable {R : ℕ} {Ω : Label → ℝ} {a L U : ℝ}
 
 /-- Recover a two-sided bound in the units used by the spectral rate estimate. -/
-theorem Admissible.slot_shape (h : Admissible R Ω)
+theorem Admissible.slot_shape [Grid] (h : Admissible R Ω)
     (hl : ∀ i : Label, L * a ^ i.1 ≤ Ω i)
     (hu : ∀ i : Label, Ω i ≤ U * a ^ i.1) :
     ∀ j n, n ∈ slot h.embedding j →
-      L / 2 * (R * a ^ j) ≤ freq n ∧ freq n ≤ (3 * U / 2) * (R * a ^ j) := by
+      L / 2 * (R * a ^ j) ≤ Grid.ν n ∧ Grid.ν n ≤ (3 * U / 2) * (R * a ^ j) := by
   intro j n hn
   obtain ⟨d, rfl⟩ := (mem_slot_iff h.embedding).mp hn
   rw [h.freq_embedding]
@@ -151,12 +153,12 @@ theorem Admissible.slot_shape (h : Admissible R Ω)
 
 /-- Both the active upper and lower estimates hold for the complete packet.
 The constants are independent of the factors after their compact bounds are fixed. -/
-theorem Admissible.packet_shape (h : Admissible R Ω)
+theorem Admissible.packet_shape [Grid] (h : Admissible R Ω)
     (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     (hl : ∀ i : Label, L * a ^ i.1 ≤ Ω i)
     (hu : ∀ i : Label, Ω i ≤ U * a ^ i.1) :
     ∀ j n, n ∈ packet (slot h.embedding) j →
-      L / 2 * (R * a ^ j) ≤ freq n ∧ freq n ≤ (3 * U / 2 * a) * (R * a ^ j) := by
+      L / 2 * (R * a ^ j) ≤ Grid.ν n ∧ Grid.ν n ≤ (3 * U / 2 * a) * (R * a ^ j) := by
   intro j n hn
   rw [packet_eq_union, Finset.mem_biUnion] at hn
   obtain ⟨k, hk, hi⟩ := hn

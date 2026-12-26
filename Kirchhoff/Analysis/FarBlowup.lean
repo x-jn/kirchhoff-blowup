@@ -16,6 +16,8 @@ and the tolerance for each boundary row have been fixed.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Far
 
 open Parameters Set Filter BandLimit.Model
@@ -24,14 +26,14 @@ variable {β E a α κ L U u : ℝ} {K : ℕ} {Ω : Label → ℝ} {p : HalfStay
 
 /-- Every contribution to the propagation estimates and to the comparison
 of the actual trial rows comes from a single prepared route. -/
-theorem Width.strengthened (h : Width β E a α κ L U u K)
+theorem Width.strengthened [Grid] (h : Width β E a α κ L U u K)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
     (hL : 0 < L) (hU : 0 < U)
     (hΩ : ∀ i, L * a ^ i.1 ≤ Ω i ∧ Ω i ≤ U * a ^ i.1)
     (hp : PassiveRoute.Prepared p K) (hw : WithWaits a α κ β E Ω K p.model.U)
     (hs : Sections β E a α κ L U u K p Ω) :
-    StrengthenedBlowup β E := by
+    CascadeLimit β E := by
   obtain ⟨hfin,hap,hb⟩ := hp.realize
   apply hw.strengthened_of_band hβ hE ha hα hL hU hΩ rfl hfin hap hb
   intro γ B hγ _
@@ -56,7 +58,7 @@ variable {f g lo hi : ℝ} {q : ℕ} [NeZero q] {σ : Type*} [Finite σ]
 /-- For any admissible periodic perturbation one may choose the signed
 itinerary after fixing the perturbed factors. This condition does not
 involve the choice of an infinite waiting sequence or a matched solution. -/
-def SignedSections (β E a α κ f g lo hi u : ℝ) (K q : ℕ) [NeZero q]
+def SignedSections [Grid] (β E a α κ f g lo hi u : ℝ) (K q : ℕ) [NeZero q]
     (F : Family σ) : Prop :=
   ∀ b : Values q, b ∈ box lo hi → Avoids F a f g b K →
     Injective (Factors.Ω a f g b) →
@@ -67,7 +69,7 @@ def SignedSections (β E a α κ f g lo hi u : ℝ) (K q : ℕ) [NeZero q]
 
 /-- Choose the periodic factors and the signs, followed by one chronology
 of waiting counts for every truncation of the route. -/
-theorem Width.marked (h : Width β E a α κ (f * lo) (g * hi) u K)
+theorem Width.marked [Grid] (h : Width β E a α κ (f * lo) (g * hi) u K)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
     (hf : 0 < f) (hfg : f < g) (hlo : 0 < lo) (hhi : lo < hi)
@@ -75,7 +77,7 @@ theorem Width.marked (h : Width β E a α κ (f * lo) (g * hi) u K)
     (hc : Continuation (MarkTemplates.family a β y T v z left right) q a f g lo hi)
     (hs : SignedSections β E a α κ f g lo hi u K q
       (MarkTemplates.family a β y T v z left right)) :
-    StrengthenedBlowup β E := by
+    CascadeLimit β E := by
   obtain ⟨b,hb,havoid,hij,hΩ,_,hroute⟩ := MarkTemplates.select z left right hq ha hα hκ hk
     hβ.1 hE.1 hf hfg hlo hhi hv hc
   obtain ⟨tag,hsec⟩ := hs b hb havoid hij hΩ
@@ -86,7 +88,7 @@ theorem Width.marked (h : Width β E a α κ (f * lo) (g * hi) u K)
 /-- The width and the period of the independent perturbations are chosen
 inside this result, using the coarse bounds only. The allowed thresholds
 on the local estimates may depend on both choices. -/
-theorem marked_blowup
+theorem marked_blowup [Grid]
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1) (hu : 0 < u)
     (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
     (hf : 0 < f) (hfg : f < g) (hlo : 0 < lo) (hhi : lo < hi)
@@ -95,7 +97,7 @@ theorem marked_blowup
       Continuation (MarkTemplates.family a β y T v z left right) q a f g lo hi)
     (hs : ∀ᶠ K : ℕ in atTop, 0 < K → ∀ (q : ℕ) [NeZero q], 2 * K + 6 < q →
       SignedSections β E a α κ f g lo hi u K q (MarkTemplates.family a β y T v z left right)) :
-    StrengthenedBlowup β E := by
+    CascadeLimit β E := by
   obtain ⟨K,hK,hsec⟩ := ((eventually_width E hβ.1 hu ha hα hκ (mul_pos hf hlo)
     (mul_pos (hf.trans hfg) (hlo.trans hhi))).and hs).exists
   let : NeZero (2 * K + 7) := ⟨(Parameters.period K).2.ne'⟩

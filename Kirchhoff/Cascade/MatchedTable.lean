@@ -60,11 +60,14 @@ theorem Matches.exists_corrections {ω : Mode N → ℝ} {σ : ℕ → ℝ}
   choose C hC using hs
   exact ⟨C, schedule_matched ω x σ (time x) C hx hC⟩
 
+set_option linter.concreteInstances false
+variable [G : Grid]
+
 /-- Match the local sections in order, including the first section where
 the omitted velocity must have a positive square root. -/
 theorem Matches.exists_fits (hN : 0 < N) (hx : x ∈ D.box) (hr : D.R = Cascade.R α J)
-    (hm : Matches c (trialTransfer β E (fun i => freq (e i.val)) (fun j => r * a^j) time) x)
-    (hc : ∀ s t, Step s t → StepControl β E l u (fun i => freq (e i.val))
+    (hm : Matches c (trialTransfer β E (fun i => Grid.ν (e i.val)) (fun j => r * a^j) time) x)
+    (hc : ∀ s t, Step s t → StepControl β E l u (fun i => Grid.ν (e i.val))
       (fun j => r * a^j) x (c x) s t (time x s)) :
     ∃ A : ArcTable N w, A.Fits e r a α J l u β E := by
   obtain ⟨C, hC⟩ := hm.exists_corrections hx hc
@@ -84,8 +87,8 @@ theorem ArcTable.exists_fits (hN : 0 < N)
     (hu : ContinuousOn c D.box)
     (ha : ∀ x ∈ D.box, ActiveBounds D (c x))
     (hp : ∀ x ∈ D.box, PropagationBounds D (c x)
-      (trialTransfer β E (fun i => freq (e i.val)) (fun j => r * a^j) time x))
-    (hc : ∀ x ∈ D.box, ∀ s t, Step s t → StepControl β E l u (fun i => freq (e i.val))
+      (trialTransfer β E (fun i => Grid.ν (e i.val)) (fun j => r * a^j) time x))
+    (hc : ∀ x ∈ D.box, ∀ s t, Step s t → StepControl β E l u (fun i => Grid.ν (e i.val))
       (fun j => r * a^j) x (c x) s t (time x s)) :
     ∃ A : ArcTable N w, A.Fits e r a α J l u β E := by
   obtain ⟨x, hx, hm⟩ := exists_matches hne hu

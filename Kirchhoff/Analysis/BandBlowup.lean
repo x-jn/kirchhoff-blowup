@@ -16,6 +16,8 @@ scale and solve for the finite tables.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Parameters
 
 open Set Filter Gluing Trial Frequencies BandLimit BandLimit.Model
@@ -26,7 +28,7 @@ variable {a α κ β E L U : ℝ} {Ω : Label → ℝ} {K : ℕ} {M : Model}
 /-- The normalized-product estimates are available on the very schedule
 used in the finite trial solve. The lower constant and the subproduct
 upper constant are independent of the size of the truncation. -/
-theorem WithWaits.strengthened_of_band (schedule : WithWaits a α κ β E Ω K M.U)
+theorem WithWaits.strengthened_of_band [Grid] (schedule : WithWaits a α κ β E Ω K M.U)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1) (ha : 1 < a) (hα : 0 < α)
     (hL : 0 < L) (hU : 0 < U) (hΩ : ∀ i : Label, L * a^i.1 ≤ Ω i ∧ Ω i ≤ U * a^i.1)
     (hs : M.H = Factors.hyper M.U) (hf : M.FiniteTypes K)
@@ -46,14 +48,14 @@ theorem WithWaits.strengthened_of_band (schedule : WithWaits a α κ β E Ω K M
             ContinuousOn c D.box ∧
             (∀ x ∈ D.box, ActiveBounds D (c x)) ∧
             (∀ x ∈ D.box, PropagationBounds D (c x)
-              (trialTransfer β E (fun i => freq (h.embedding i.val))
+              (trialTransfer β E (fun i => Grid.ν (h.embedding i.val))
                 (fun j => S * a^j) time x)) ∧
             (∀ x ∈ D.box, ∀ s t, Step s t → StepControl β E l u
-              (fun i => freq (h.embedding i.val)) (fun j => S * a^j) x (c x) s t (time x s))) :
-    StrengthenedBlowup β E := by
+              (fun i => Grid.ν (h.embedding i.val)) (fun j => S * a^j) x (c x) s t (time x s))) :
+    CascadeLimit β E := by
   obtain ⟨γ, B, hγ, hB, n, hw, hp, hlarge⟩ := schedule.band hs hf hap hb
   obtain ⟨C, ε, l, u, hC, hε, hl, hlu, hsolve⟩ := solve γ B hγ hB
-  have hterminal := ArcTable.eventually_rounded hβ hE ha hL hU hα hl hlu (2 * (2*K+1))
+  have hterminal := ArcTable.eventually_grid hβ hE ha hL hU hα hl hlu (2 * (2*K+1))
   obtain ⟨J, hlocal, hlimit, hwaits, hcontrols, hband⟩ :=
     (hsolve.and (hterminal.and (hlarge C hC ε hε))).exists
   refine hlimit (n J) (fun m => Finset.mem_Icc.mp (hw J m)) (scale κ J) Ω

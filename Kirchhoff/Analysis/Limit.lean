@@ -1,6 +1,6 @@
 module
 
-public import Kirchhoff.PDE.Series
+public import Kirchhoff.RealModes.Grid
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -269,41 +269,43 @@ theorem equations
     · exact integral_equation h hx hf hc ht n
   · exact inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (Iic_mem_nhds htτ))
 
+set_option linter.concreteInstances false in
 /-- The first equation only uses the convergence of the two coordinate sequences. -/
-theorem deriv_x
-    (h : ∀ N t n, HasDerivAt (fun s => X N s n) (freq n * V N t n) t)
+theorem deriv_x [G : Grid]
+    (h : ∀ N t n, HasDerivAt (fun s => X N s n) (Grid.ν n * V N t n) t)
     (hx : Converges T X x) (hv : Converges T V v)
     (hvc : ∀ N n, Continuous (fun s => V N s n)) :
-    ∀ t ∈ Ico 0 T, ∀ n, HasDerivWithinAt (fun s => x s n) (freq n * v t n) (Ici 0) t := by
+    ∀ t ∈ Ico 0 T, ∀ n, HasDerivWithinAt (fun s => x s n) (Grid.ν n * v t n) (Ici 0) t := by
   have hlim (τ : ℝ) (hτ : τ ∈ Ico 0 T) (n : ℕ) :=
-    (OnInterval.const (tendsto_const_nhds (x := freq n))).mul
+    (OnInterval.const (tendsto_const_nhds (x := Grid.ν n))).mul
       (OnInterval.of_continuous (hv τ hτ n) (fun N => hvc N n))
-  exact equations (F := fun N t n => freq n * V N t n) (f := fun t n => freq n * v t n)
+  exact equations (F := fun N t n => Grid.ν n * V N t n) (f := fun t n => Grid.ν n * v t n)
     h hx (fun τ hτ n => (hlim τ hτ n).uniform) (fun τ hτ n => (hlim τ hτ n).continuous)
 
 end Equations
 
 variable {b : ℕ → ℝ} {b' : ℝ}
 
+set_option linter.concreteInstances false in
 /-- Closure of the modal system under convergence on successive compact intervals.
 The offset may vary with the truncation, but is fixed along each trajectory. -/
-theorem modalSolution (hb : Tendsto b atTop (𝓝 b'))
-    (hdx : ∀ N t n, HasDerivAt (fun s => X N s n) (freq n * V N t n) t)
+theorem modalSolution [G : Grid] (hb : Tendsto b atTop (𝓝 b'))
+    (hdx : ∀ N t n, HasDerivAt (fun s => X N s n) (Grid.ν n * V N t n) t)
     (hdv : ∀ N t n, HasDerivAt (fun s => V N s n)
-      (-freq n * (b N + modalStrain (X N) t) * X N t n) t)
+      (-Grid.ν n * (b N + modalStrain (X N) t) * X N t n) t)
     (hx : Converges T X x) (hv : Converges T V v)
-    (hX : Majorant T X) (hV : Majorant T V) : ModalSolution b' T x v := by
+    (hX : Majorant T X) (hV : Majorant T V) : Driven Grid.ν b' T x v := by
   have hxc (N n : ℕ) : Continuous (fun s => X N s n) :=
     continuous_iff_continuousAt.mpr fun t => (hdx N t n).continuousAt
   have hvc (N n : ℕ) : Continuous (fun s => V N s n) :=
     continuous_iff_continuousAt.mpr fun t => (hdv N t n).continuousAt
   refine ⟨hx.rapidOn hX, hv.rapidOn hV, deriv_x hdx hx hv hvc, ?_⟩
   have hlim (τ : ℝ) (hτ : τ ∈ Ico 0 T) (n : ℕ) :=
-    ((OnInterval.const (tendsto_const_nhds (x := -freq n))).mul
+    ((OnInterval.const (tendsto_const_nhds (x := -Grid.ν n))).mul
       ((OnInterval.const hb).add (strain_path hx hX hxc hτ))).mul
       (OnInterval.of_continuous (hx τ hτ n) (fun N => hxc N n))
-  exact equations (F := fun N t n => -freq n * (b N + modalStrain (X N) t) * X N t n)
-    (f := fun t n => -freq n * (b' + modalStrain x t) * x t n)
+  exact equations (F := fun N t n => -Grid.ν n * (b N + modalStrain (X N) t) * X N t n)
+    (f := fun t n => -Grid.ν n * (b' + modalStrain x t) * x t n)
     hdv hv (fun τ hτ n => (hlim τ hτ n).uniform) (fun τ hτ n => (hlim τ hτ n).continuous)
 
 /-- The coordinate squares are summable on the entire time interval for all

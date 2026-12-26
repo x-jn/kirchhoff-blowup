@@ -1,6 +1,7 @@
 module
 
 public import Kirchhoff.Analysis.TerminalBlowup
+public import Kirchhoff.RealModes.Orbit
 public import Kirchhoff.Cascade.Frequencies
 public import Kirchhoff.Cascade.Gaussian
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -345,7 +346,7 @@ def TwoSided (T : ℝ) (u : ℝ → ℝ → ℝ) : Prop :=
 
 /-- The frequency cap concerns only the active packet. Frequencies outside
 it can be arbitrarily high, subject to the common envelope. -/
-theorem spectral_of_modes {b₀ : ℝ} {active : ℕ → Finset ℕ}
+theorem index_rate {active : ℕ → Finset ℕ}
     (hT : T = ∑' k, d k) (hb : 0 < b) (ha : 1 < a) (hR : 0 < R) (hJ : 1 ≤ J)
     (hc : 0 < c) (hC : 0 < C) (hm : 0 < m) (hM : 0 < M) (hf : 0 < f) (hg : 0 < g)
     (hd : ∀ j, c * H J j / (R * a^j) ≤ d j ∧ d j ≤ C * H J j / (R * a^j))
@@ -355,9 +356,9 @@ theorem spectral_of_modes {b₀ : ℝ} {active : ℕ → Finset ℕ}
       (∑ n ∈ active (Duration.generation d t), (x t n ^ 2 + v t n ^ 2)) ≤ M)
     (hpass : ∀ t ∈ Ico 0 T, ∀ n ∉ active (Duration.generation d t),
       |x t n| ≤ A n ∧ |v t n| ≤ A n)
-    (hA : ∀ k : ℕ, Summable (fun n => freq n ^ k * A n ^ 2))
-    (hs : ModalSolution b₀ (√b * T) (Rescale.X b x) (Rescale.V b v)) :
-    TwoSided (√b * T) (reconstruct (Rescale.X b x)) := by
+    (hA : ∀ k : ℕ, Summable (fun n => freq n ^ k * A n ^ 2)) :
+    ∀ σ : ℝ, 0 < σ → RealModes.RateBounds (√b * T) σ
+      (fun t => RealModes.Moment freq σ (Rescale.X b x t) (Rescale.V b v t)) := by
   obtain ⟨h₀, L, hL, U, hU, hclock⟩ := rescaled_clock hb hJ ha hR hc hC hd hT
   intro σ hσ
   let p : ℝ := 4 * σ
@@ -376,8 +377,30 @@ theorem spectral_of_modes {b₀ : ℝ} {active : ℕ → Finset ℕ}
   have hr : R ≤ R * a^j := le_mul_of_one_le_right hR.le (one_le_pow₀ ha.le)
   have hh := packet_moment (t := t) hb hp (hR.trans_le hr) hf hg (hfreq j)
     (hmass _ ht') (hpass _ ht') (envelope hA p)
-  rw [spectral_eq hs ht σ]
   exact compare_moment hL hU hR hr hf hg hp hm' hM' hS hq hh.2
+
+/-- For the sine basis the counting weight is exactly the frequency. -/
+theorem spectral_of_modes {b₀ : ℝ} {active : ℕ → Finset ℕ}
+    (hT : T = ∑' k, d k) (hb : 0 < b) (ha : 1 < a) (hR : 0 < R) (hJ : 1 ≤ J)
+    (hc : 0 < c) (hC : 0 < C) (hm : 0 < m) (hM : 0 < M) (hf : 0 < f) (hg : 0 < g)
+    (hd : ∀ j, c * H J j / (R * a^j) ≤ d j ∧ d j ≤ C * H J j / (R * a^j))
+    (hfreq : ∀ j n, n ∈ active j → f * (R * a^j) ≤ freq n ∧ freq n ≤ g * (R * a^j))
+    (hmass : ∀ t ∈ Ico 0 T,
+      m ≤ ∑ n ∈ active (Duration.generation d t), (x t n ^ 2 + v t n ^ 2) ∧
+      (∑ n ∈ active (Duration.generation d t), (x t n ^ 2 + v t n ^ 2)) ≤ M)
+    (hpass : ∀ t ∈ Ico 0 T, ∀ n ∉ active (Duration.generation d t),
+      |x t n| ≤ A n ∧ |v t n| ≤ A n)
+    (hA : ∀ k : ℕ, Summable (fun n => freq n ^ k * A n ^ 2))
+    (hs : ModalSolution b₀ (√b * T) (Rescale.X b x) (Rescale.V b v)) :
+    TwoSided (√b * T) (reconstruct (Rescale.X b x)) := by
+  intro σ hσ
+  obtain ⟨l, hl, h, hh, hr⟩ :=
+    index_rate hT hb ha hR hJ hc hC hm hM hf hg hd hfreq hmass hpass hA σ hσ
+  refine ⟨l, hl, h, hh, ?_⟩
+  have ht := (rescaled_clock hb hJ ha hR hc hC hd hT).1
+  filter_upwards [hr, Ico_mem_nhdsLT (Rescale.terminal_pos hb ht)] with t hrt ht'
+  rw [spectral_eq hs ht' σ]
+  exact hrt
 
 /-- The normalized solution has this rate in physical time. -/
 theorem spectral {active : ℕ → Finset ℕ}
@@ -446,11 +469,13 @@ namespace Kirchhoff.Terminal.Approximation.Witness
 open Cascade (H Label Letter)
 open Cascade.Frequencies (Admissible)
 
+set_option linter.concreteInstances false
+
 variable {β E a R c C f g : ℝ} {J : ℕ} {P : Approximation β E} {w : P.Extraction}
 
 /-- A packet includes the adjacent slot. This only increases the frequency
 upper constant by one factor of the fixed dilation. -/
-theorem packet_frequencies (ha : 1 < a) (hR : 0 < R) (hf : 0 < f) (hg : 0 < g)
+theorem packet_frequencies [grid : Grid] {P : @Approximation grid β E} (ha : 1 < a) (hR : 0 < R) (hf : 0 < f) (hg : 0 < g)
     (hslot : ∀ j n, n ∈ P.slot j → f * (R * a^j) ≤ freq n ∧ freq n ≤ g * (R * a^j)) :
     ∀ j n, n ∈ packet P.slot j → f * (R * a^j) ≤ freq n ∧ freq n ≤ (g * a) * (R * a^j) := by
   intro j n hn
@@ -506,7 +531,6 @@ theorem wave_rate_rounded (hw : Witness w) {N : ℕ} {Ω : Label → ℝ}
   · exact fun j => ⟨(hd j).1.trans (w.duration j).1, (w.duration j).2.trans (hd j).2⟩
   · intro j n hn
     obtain ⟨k, rfl⟩ := hslot j n hn
-    rw [h.freq_embedding]
     exact h.shape (j, k) (hΩ _).1 (hΩ _).2
 
 end Kirchhoff.Terminal.Approximation.Witness

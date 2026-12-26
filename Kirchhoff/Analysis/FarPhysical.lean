@@ -17,6 +17,8 @@ marked states leave those scalar coefficients unchanged.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Far
 
 open Set Filter Factors MarkTemplates PassiveRoute
@@ -44,14 +46,14 @@ abbrev Chosen (a f g α κ β E lo hi : ℝ) (K : ℕ) (b : Values q)
 
 /-- No further global estimates are needed once the reference sections and
 their active solve have been realized on the chosen physical profiles. -/
-theorem Width.physical (h : Width β E a α κ (f * lo) (g * hi) u K)
+theorem Width.physical [Grid] (h : Width β E a α κ (f * lo) (g * hi) u K)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
     (hL : 0 < f * lo) (hU : 0 < g * hi)
     (tag : ℕ → σ) (hb : Chosen a f g α κ β E lo hi K b y T z left right)
     (hs : RouteInput β E a α κ (f * lo) (g * hi) u K
       (itinerary a f g β b y T z left right tag) (Factors.Ω a f g b)) :
-    StrengthenedBlowup β E := by
+    CascadeLimit β E := by
   have hΩ := hb.2.2.2.1
   obtain ⟨_,hp,hw,_⟩ := hb.2.2.2.2.2 tag
   exact h.strengthened hβ hE ha hα hκ hk hL hU hΩ hp hw
@@ -60,7 +62,7 @@ theorem Width.physical (h : Width β E a α κ (f * lo) (g * hi) u K)
 /-- The upper duration and two exponents are fixed on the original box.
 The local constants internal to `RouteInput` can still depend on the
 selected factors and width. -/
-def PhysicalInputs (a f g β E : ℝ) (U : Set EdgeData) (V : Set Key)
+def PhysicalInputs [Grid] (a f g β E : ℝ) (U : Set EdgeData) (V : Set Key)
     (y : Key → Pair) (T : Key → ℝ) (z : σ → EdgeData → Modal.State (Fin 3))
     (left right : σ → EdgeData → ℕ → ℝ) : Prop :=
   ∀ lo hi : ℝ, 0 < lo → lo < 1 → 1 < hi →
@@ -75,7 +77,7 @@ def PhysicalInputs (a f g β E : ℝ) (U : Set EdgeData) (V : Set Key)
 
 /-- Choose the box, width and periodic factors on the given physical cuts.
 The terminal limit and all estimates are taken on this same choice. -/
-theorem physical_blowup [Finite σ]
+theorem physical_blowup [Grid] [Finite σ]
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     (hU : ∀ r : Fin 4, Profile.template a f g r ⁻¹' U ∈ 𝓝 (fun _ => 1))
@@ -87,7 +89,7 @@ theorem physical_blowup [Finite σ]
     (htails : ∀ s e, e ∈ U → HasTails a β y T e (z s e) (left s e) (right s e) ∧
       SignLifts.Oriented β e (z s e) (left s e) (right s e))
     (hin : PhysicalInputs a f g β E U V y T z left right) :
-    StrengthenedBlowup β E := by
+    CascadeLimit β E := by
   obtain ⟨lo,hi,hlo,hl,hh,S,hc,hs,hkeys,hbox⟩ :=
     compact_box (zero_lt_one.trans ha) f g hU hV
   obtain ⟨u,α,κ,hu,hα,hκ,hk,hinputs⟩ := hin lo hi hlo hl hh S hc hs hkeys hbox

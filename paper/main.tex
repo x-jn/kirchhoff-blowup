@@ -11,9 +11,10 @@
 \definecolor{muted}{HTML}{475663}
 \usepackage[unicode,bookmarksnumbered,colorlinks,
   linkcolor=link,citecolor=link,urlcolor=link,
-  pdftitle={Finite-time blow-up for the unforced classical Kirchhoff string},
+  pdftitle={Finite-time blow-up for the unforced classical Kirchhoff equation on smooth bounded domains},
   pdfauthor={Jianuo Xu},
-  pdfsubject={Nonlinear waves, transverse connections and energy transfer},
+  pdfsubject={Nonlinear waves, Dirichlet spectra and energy transfer},
+  pdfkeywords={Kirchhoff equation, blow-up, smooth domains, spectral gaps, weak limits, CC BY 4.0},
   pdfcreator={},pdfproducer={}]{hyperref}
 
 \ifdefined\pdfinfoomitdate
@@ -43,7 +44,7 @@
 \fi
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape\color{muted}Finite-time blow-up for the unforced classical Kirchhoff string}
+\fancyhead[L]{\small\itshape\color{muted}Kirchhoff blow-up on smooth bounded domains}
 \fancyhead[R]{\small\color{muted}Jianuo Xu}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -67,8 +68,10 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainclaim}{Theorem}
+\renewcommand{\themainclaim}{\Alph{mainclaim}}
 
-\title{Finite-time blow-up for the\\[1pt]unforced classical Kirchhoff string}
+\title{Finite-time blow-up for the unforced\\[1pt]classical Kirchhoff equation\\[1pt]on smooth bounded domains}
 \author{Jianuo Xu}
 \date{}
 
@@ -80,32 +83,100 @@
     \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}}
   \fancyfoot[R]{\small\thepage}}
 \thispagestyle{firstpage}
-\pdfbookmark[1]{The classical string}{introduction}
+\pdfbookmark[1]{Smooth bounded domains}{introduction}
 \makeatletter
 \begin{center}
   {\fontsize{20}{24}\selectfont\bfseries\color{ink}\@title\par}
   \vspace{10pt}
-  {\large\@author\par}
+  {\large\@author\par}\vspace{3pt}
+  {\small\color{muted}Version 2\par}
 \end{center}
 \makeatother
 
 \begin{abstract}
-We construct a smooth solution of the unforced Kirchhoff equation on a
-bounded string. It conserves energy. For every $\sigma>0$, the norm
-of the displacement and velocity in
-$D(A^{1/2+\sigma})\times D(A^\sigma)$ tends to infinity in finite time.
-Two periodic motions of a two-mode subsystem have distinct responses to
-a small frequency change. We enclose these responses by integer interval
-arithmetic. Alternating the motions creates a transverse transfer to a
-nearby frequency. We then match finite sequences of such transfers on
-the integer sine spectrum, keeping every passive mode in the evolution.
-The limit has a weak terminal trace with a strictly positive energy deficit.
+On every nonempty smooth bounded open set in any positive dimension,
+we construct smooth Dirichlet data for which the unforced classical
+Kirchhoff equation with $m(s)=1+s$ blows up in finite time.
+Energy is conserved. Every spectral energy of strictly higher order
+tends to infinity at a two-sided rate, while the weak terminal trace
+is smooth and has strictly less energy. Two periodic motions,
+certified by integer interval arithmetic, respond differently to a
+change of frequency. We use this difference to transfer energy along
+a sequence of exact unforced solutions of finite systems.
+The construction works for any nonnegative self-adjoint operator
+with an orthonormal family whose positive frequencies approximate
+every sufficiently large real number with bounded absolute error.
+An interior plane wave gives this property for Dirichlet spectra.
+On the string we also prove loss of strong compactness for finite-mode
+approximations and rule out weak continuation that is strongly
+continuous in the energy space and bounded by the initial energy.
+We also prove exponential separation of two-mode solutions on one
+energy surface.
 \end{abstract}
 
-Let $A=-\partial_{xx}$ be the Dirichlet Laplacian on the real space
-$L^2(0,\pi)$ with Lebesgue measure. Its domain is
-$H^2(0,\pi)\cap H^1_0(0,\pi)$. Write
-$D_\infty=\bigcap_{k\ge0}D(A^k)$, with $k$ an integer.
+Let $d\ge1$ and let $\Omega\subset\mathbb R^d$ be a nonempty bounded
+open set with $C^\infty$ boundary. We use real Lebesgue space
+$L^2(\Omega,dx)$, its norm $\|\cdot\|_2$ and the positive Dirichlet
+Laplacian $A=-\Delta_D$. Write
+\[
+ D_\infty(A)=\bigcap_{k=0}^\infty D(A^k),\quad
+ X_\Omega=H^1_0(\Omega)\times L^2(\Omega),\quad
+ S(u)=\int_\Omega |\nabla u|^2\,dx .
+\]
+The doubled energy is $H(u,v)=\|v\|_2^2+S(u)+S(u)^2/2$.
+
+\setcounter{mainclaim}{3}
+\begin{mainclaim}[Smooth bounded domains]\label{thm:domain}
+There are real data $(u_0,u_1)\in D_\infty(A)^2$ and a solution
+with maximal smooth lifespan $0<T<\infty$ of
+\begin{equation}\label{eq:domain}
+ u_{tt}+(1+S(u))Au=0,\qquad
+ u|_{\partial\Omega}=0,\qquad (u,u_t)|_{t=0}=(u_0,u_1).
+\end{equation}
+The solution is smooth on every $[0,\tau]\times\overline\Omega$,
+$0<\tau<T$, unique on its interval of existence and conserves $H$.
+As $t\uparrow T$, its state converges weakly in $X_\Omega$ to a
+pair in $D_\infty(A)^2$ of strictly lower energy. No sequence
+of times tending to $T$ from below gives a strongly convergent
+sequence of states. For this same solution and every real $\sigma>0$,
+\begin{equation}\label{eq:domainrate}
+ \|A^{1/2+\sigma}u(t)\|_2^2+\|A^\sigma u_t(t)\|_2^2
+ \asymp\left(\frac{\log^2(1/(T-t))}{T-t}\right)^{4\sigma}
+ \longrightarrow+\infty .
+\end{equation}
+\end{mainclaim}
+\setcounter{mainclaim}{0}
+Both components of the weak trace are smooth up to the boundary.
+The constants in \eqref{eq:domainrate} may depend on the construction
+and on $\sigma$. The proof in Section~\ref{sec:domains} uses neither
+connectedness nor simplicity of any eigenvalue.
+
+\medskip
+{\small\noindent\textbf{Disclosure.}
+OpenAI Codex was the only AI tool used. It generated most of the text,
+developed arguments, wrote the formal proofs and ran automated checks.
+No human verification of the new arguments is claimed. The checks
+concern the Lean propositions. Their correspondence with the
+mathematical statements requires separate review.\par}
+\clearpage
+\pdfbookmark[1]{The classical string}{string}
+\section*{The string and energy-space consequences}
+
+We first give the construction on an interval. Its modal part
+will also prove Theorem~\ref{thm:domain}. The additional
+conclusions of Theorems~\ref{thm:approximation}, \ref{thm:weak}
+and~\ref{thm:separation} below concern the interval.
+
+Let $A=-\partial_{xx}$ on the real space $L^2(0,\pi)$ with Lebesgue
+measure and Dirichlet domain $D(A)=H^2(0,\pi)\cap H^1_0(0,\pi)$.
+Put $D_\infty=\bigcap_{k\ge0}D(A^k)$, with $k$ an integer.
+On the energy space $X=H^1_0(0,\pi)\times L^2(0,\pi)$ write
+\[
+ S(v)=\|v_x\|^2,\qquad
+ \|(v,w)\|_X^2=S(v)+\|w\|^2,\qquad
+ H(v,w)=\|(v,w)\|_X^2+\tfrac12 S(v)^2 .
+\]
+Here $\|\cdot\|$ denotes the $L^2$ norm and $H$ is the doubled energy.
 
 \begin{theorem}[Classical string]\label{thm:classical}
 There exist $(u_0,u_1)\in D_\infty\times D_\infty$, a time
@@ -113,12 +184,12 @@ $0<T<\infty$ and a real smooth solution $u$ on $[0,T)\times[0,\pi]$
 with $u(0)=u_0$, $u_t(0)=u_1$, satisfying
 \begin{equation}\label{eq:string}
  \begin{gathered}
- u_{tt}+(1+S(t))Au=0,\qquad S(t)=\int_0^\pi u_x(t,x)^2\,dx,\\
+ u_{tt}+(1+S(u(t)))Au=0,\qquad S(u(t))=\int_0^\pi u_x(t,x)^2\,dx,\\
  u(t,0)=u(t,\pi)=0.
  \end{gathered}
 \end{equation}
-The doubled energy $\|u_t(t)\|^2+S(t)+S(t)^2/2$ is constant.
-The pair $(u,u_t)$ has no strong limit in $D(A^{1/2})\times L^2$ at $T$.
+The doubled energy $H(u(t),u_t(t))$ is constant.
+The pair $(u,u_t)$ has no strong limit in $X$ at $T$.
 For this same solution and every real $\sigma>0$,
 \[
  \lim_{t\uparrow T}\bigl(\|A^{1/2+\sigma}u(t)\|^2+
@@ -126,19 +197,93 @@ For this same solution and every real $\sigma>0$,
 \]
 \end{theorem}
 
-For fixed $\sigma>0$, the squared norm in this limit is comparable to
+For fixed $\sigma>0$, the sum of squares above is comparable to
 \[
  \left(\frac{\log^2(1/(T-t))}{T-t}\right)^{4\sigma}\qquad(t\uparrow T).
 \]
-The energy deficit of the weak trace rules out even a strongly
-convergent subsequence. The question of continuation in weaker
-classes remains separate.
+The state has a weak limit $z_\star$ in $X$ with
+$H(z_\star)<H(u_0,u_1)$. Theorems~\ref{thm:approximation}
+and~\ref{thm:weak} concern this same solution. At time $T$ the
+solutions from the successive Fourier truncations of the data
+converge weakly to $z_\star$, yet their squared distances from
+$z_\star$ in $X$ have lower limit at least $2000$. Every weak
+solution continuous in $X$ up to $T$ with the limiting data
+would have to exceed the initial energy at an earlier time.
+
+On a single energy surface, Theorem~\ref{thm:separation} uses
+two modes to rule out uniform continuity in $X$ of the solution
+map at each positive time. No uniform H\"older estimate survives
+even a finite loss of derivatives in the output.
+
+\paragraph{Guide to the proof.}
+Sections~\ref{sec:words}--\ref{sec:conclusion} construct the
+solution of Theorem~\ref{thm:classical}. Sections~\ref{sec:approximation}
+and~\ref{sec:separation} establish the further interval results.
+For the domain theorem one may go directly from
+Section~\ref{sec:conclusion} to Section~\ref{sec:domains}.
+The spectral criterion is Theorem~\ref{thm:spectral}.
+Appendix~\ref{app:blocks} gives a second slow passage proof by block
+matching, and Appendix~\ref{app:real} gives real Taylor bounds for
+a second integration. Appendix~\ref{app:laws} discusses bounded and
+prescribed laws. Appendix~\ref{app:fixed} proves the fixed point
+principle used in the matching.
+
+\clearpage
+\pdfbookmark[1]{Background and strategy}{background}
+\section*{Background and strategy}
+
+\paragraph{Heteroclinic transfer.}
+Ghisi and Gobbino~\cite[Definition~2.1 and Theorem~2.3]{map}
+start from an unforced two-mode orbit joining simple modes of
+frequencies $1$ and $\lambda>1$, with exponential decay of the
+inactive component at each end. They cut off the tails to reach
+the simple modes in finite time. The resulting error supplies an
+external force. Rescaling these transitions along eigenvalues
+$\lambda^{2k}$ gives finite-time blow-up for the forced abstract
+equation~\cite[Propositions~3.2 and~3.3]{map}.
+
+For a specially constructed smooth, bounded, uniformly positive
+law, Ghisi and Gobbino~\cite[Theorem~1.1]{bill} obtain such a
+connection transversely between hyperbolic axial periodic orbits.
+Their infinite-dimensional example applies the forced construction
+on $\ell^2$ with $\lambda=\sqrt{1+\varepsilon}$. Each higher
+spectral energy has infinite limsup and the velocity has no
+strong terminal limit~\cite[Corollary~8.1]{bill}.
+Remark~8.2 there discusses the single-mode data and a time
+regularity refinement. It retains the forcing and explicitly
+limits the conclusion to the chosen setting. Remark~8.3 proposes
+using persistence for nearby ratios to reach the integer spectrum
+of the one-dimensional periodic Laplacian. That extension is left
+open in~\cite{bill}. Here the law is fixed at $1+s$ and all arcs
+solve the unforced equation. Theorem~\ref{thm:spectral} allows
+any orthonormal family meeting the additive frequency condition
+\eqref{eq:cover}. An interior test verifies it for every bounded
+Dirichlet domain. The full limit in \eqref{eq:domainrate} holds
+on the resulting solution.
+
+\paragraph{Energy-space limits.}
+For the Dirichlet problem \eqref{eq:string}, Arosio and
+Panizzi~\cite[Theorem~2.1 and Corollary~5.2]{ap96} prove local existence, uniqueness and
+continuous dependence in $D(A^{3/4})\times D(A^{1/4})$, as well as
+convergence of the Ritz--Galerkin approximations on compact subintervals
+of the guaranteed local existence interval.
+Ghisi and Gobbino~\cite[\S4]{gap} ask whether convergence of
+initial data in the energy space guarantees a strongly convergent
+subsequence of the corresponding weak solutions. For the law
+$m(s)=1+s$, Theorem~\ref{thm:approximation} gives a negative answer
+already at the single time $T$, even for the global smooth solutions
+from the successive Fourier truncations of our initial data.
+Theorem~\ref{thm:weak} rules out a weak solution in their
+sense on $[0,T]$ with these limiting data and energy bounded above
+by its initial value.
 
 \paragraph{Construction.}
-The transfer mechanism builds on the study of Kirchhoff equations by
-Ghisi and Gobbino~\cite{map,bill}. Their infinite-dimensional application
-in~\cite{bill} uses a specially chosen coefficient and a forcing term.
-Here the law is $1+s$ and the evolution is unforced. The finite calculation
+We adopt the idea in~\cite{map} of repeating a transfer on
+successively shorter time scales. For the fixed law $m(s)=1+s$ we
+construct connections between periodic motions with two active
+frequencies. We match exact
+unforced arcs on the integer Dirichlet spectrum, keeping every
+passive mode in the coefficient. The finite calculation
 in Section~\ref{sec:words} supplies two periodic motions and a
 uniform inverse for the linearized dynamics along any sequence of
 their returns. Section~\ref{sec:connections}
@@ -152,11 +297,22 @@ Section~\ref{sec:generationproof} repeats the resulting cycle on integer
 frequencies. A terminal energy adjustment and a constant rescaling recover
 \eqref{eq:string}. Section~\ref{sec:conclusion} assembles the argument.
 
-Appendix~\ref{app:blocks} gives a second slow passage proof by block
-matching, and Appendix~\ref{app:real} gives real Taylor bounds for
-a second integration. Appendix~\ref{app:laws} discusses bounded and
-prescribed laws. Appendix~\ref{app:fixed} proves the fixed point
-principle used in the matching.
+\paragraph{Boundary data.}
+The choice of boundary data in Sections~\ref{sec:bands}
+and~\ref{sec:matching} was motivated by the strip constructions
+for the surface quasi-geostrophic equation (SQG) and its generalized
+form (gSQG). Silvestre~\cite[Propositions 9.1 and 10.2,
+Lemma 11.1]{SilvestreSQG} prescribes growing components at a later
+time and determines the missing coefficient at the common endpoint
+by matching two traces. In the gSQG construction for $0<\alpha<1$,
+Xu~\cite[Lemma 4.2(b), Definition 4.3, Proposition 4.5]{XuGSQG}
+uses a transported linear functional to select the initial value
+of a forced mode and bound its evolution. The graph function
+in~\cite[(4.2), Lemma 4.7]{XuGSQG} recovers a perturbation of a
+level set from weighted variables. Here the unknowns at a join are
+oscillator pairs in the original phase coordinates. We give the
+selection and matching estimates directly for these pairs.
+
 \clearpage
 \section{Two periodic words and an interval certificate}\label{sec:words}
 
@@ -440,6 +596,10 @@ stop before the enclosed event would create such a pair of stops with
 one nonzero endpoint, since $4.01/2<21/10$.
 
 \paragraph{Return derivative.}
+For the return-time correction in a rigorous computation
+of a Poincar\'e map, see Zgliczy\'nski~\cite[\S5.1 of the author's version, (69)--(70)]{Zgliczynski}.
+We give our own enclosures for the flow and its variations here and
+in Appendix~\ref{app:real}.
 At the event, differentiation of $p(t)=0$ gives
 $\delta t=-\delta p/\dot p=\delta p/(cx)$ for a fixed-time variation.
 Add $(gv,-gcy)\delta t$ to the $(y,v)$ variation and apply the
@@ -464,7 +624,6 @@ each $h=f,g$,
 \end{equation}
 The order of the two $K_h$ values may depend on $h$.
 
-\newpage
 \begin{proposition}[Frequency transfer]\label{prop:chain}
 For every sufficiently small $\varepsilon>0$ put
 $a=1+\varepsilon^2<g/f$. At the energy of Section~\ref{sec:words}
@@ -607,7 +766,6 @@ For a duplicated higher pair use the unchanged lower velocity.
 The term in the flow direction pairs to zero against every energy
 tangent under the Hamiltonian form.
 
-
 Integrating the first-order terms over one full word in the constant
 repetition of $P$ now gives the increment
 $\varepsilon V_P(\eta)+O(\varepsilon^2)$ in
@@ -650,8 +808,10 @@ The origin is a fixed point of the period map. Its linearization is
  \begin{pmatrix}0&1/K_H\\-K_H&0\end{pmatrix}
  =\operatorname{diag}(-K_H/K_L,-K_L/K_H).
 \]
-The stable curve through the origin is a smooth graph $u=G(s)$
-with $G(0)=G'(0)=0$.
+The period map is a smooth local diffeomorphism, with stable space
+the $s$-axis. By the local stable manifold theorem
+\cite[Theorem~3.1]{AbbondandoloMajer}, its stable curve is a smooth
+graph $u=G(s)$ with $G(0)=G'(0)=0$.
 
 A finite sequence of switches connects the two curves transversely.
 Starting at $(0,s_0)$, where $0<|s_0|\le K_L$, put $r=s_0/K_H$.
@@ -1029,13 +1189,20 @@ higher reflection is a symmetry. The return time in the last
 clock is the initial return time divided by $a$. This phase
 calculation concerns the nominal frequencies.
 
-
 All four connections are transverse on the sections of their
 respective active systems. For fixed small $\varepsilon$, each
 involves finitely many marked returns in its end periods.
-Hyperbolic continuation and the implicit function theorem on a
-common section give nearby connections for nearby frequencies at
-the same energy. A shared periodic orbit has the same continuation
+In fixed-energy charts the marked return maps and their local
+inverses depend smoothly on the active frequencies. Apply
+Robbin's parameterized local stable manifold theorem
+\cite[Theorem~4.1]{Robbin} to the return and its inverse for the
+stable and unstable disks, respectively. For each required finite
+order the uniform differentiability hypotheses hold on smaller
+relatively compact chart and parameter neighborhoods. Continue
+the disks for a fixed finite flight to a common section. There
+transversality and the implicit function theorem give a nearby
+connection for all nearby frequencies at the same energy.
+A shared periodic orbit has the same continuation
 on both adjacent edges by local uniqueness in its supporting pair.
 After a common frequency scaling one can therefore concatenate
 copies of this pattern, choosing the sign lifts to agree at each
@@ -1153,6 +1320,8 @@ point in its own two frequencies. The external zero remains zero
 in a larger subsystem. A transverse intersection on an intermediate
 section persists smoothly by the implicit function theorem applied
 to the local invariant manifolds continued for finite time.
+The parameter dependence used here is that of
+\cite[Theorem~4.1]{Robbin}, applied also to the inverse return.
 We thus fix a compact neighborhood of the nominal frequency factors,
 with nonempty interior, on which every edge and the shared marked
 orbits persist. We can make the factors independent in a small product
@@ -1470,6 +1639,12 @@ the presence of any passive returns. In all cases put
  z_* = \frac{P^t e}{|P^t e|^2},\qquad
  \ell=\operatorname{span}(Pz_*).
 \]
+This choice adapts the normalization in~\cite[(4.4)]{XuGSQG}.
+There the transported pairing determines a scalar initial component
+from the source and a later boundary condition. Here the passive
+equation is homogeneous. We normalize the pullback $P^te$ of the
+endpoint functional so that $e^tPz_*=1$ and leave the amplitude on
+$\ell$ free for the active matching problem.
 For an empty band this gives $z_*=e$ and $\ell=\operatorname{span}(e)$
 exactly. For a nonempty band $|P^t e|\ge c_K D/2$ for large $J$.
 Every prefix applied to $z_*$ is bounded by a fixed constant,
@@ -1558,8 +1733,11 @@ The second identity follows by iterating backward from a bounded
 terminal value and sending the terminal index to infinity. Thus
 $\|z\|_\infty\le\eta_*\|z\|_\infty/(1-q)$, proving uniqueness
 for each prescribed initial stable component.
-The local stable manifold supplies that dimension of bounded
-variations. The same holds backward. The section maps are invertible
+On a sufficiently small stable disk the restricted return is a
+contraction in an adapted norm. Its tangent vectors therefore give
+that dimension of bounded variations
+\cite[Theorem~3.1]{AbbondandoloMajer}. The same holds backward.
+The section maps are invertible
 along the connection, so transversality rules out a common nonzero
 variation on the central section.
 \item Far from the cuts, the conjugated derivatives tend to block
@@ -1592,6 +1770,12 @@ the estimate, and finite-dimensional squareness gives existence
 and uniqueness.
 
 \subsection{Finite trial systems and an energy offset}\label{sec:trial}
+
+Ghisi and Gobbino~\cite[Remark~8.3]{bill} suggest approximating a
+fixed frequency ratio by ratios of integers for a possible periodic
+realization. We first work with the Dirichlet sine spectrum. We first choose the factors to control the passive
+transfers, then bound the rounding errors uniformly in the number
+of generations.
 
 Choose an integer $R\ge e^{4\kappa J}$ and use the integer sine
 frequencies $\omega_i=\lfloor R\Omega_i+1/2\rfloor$. Relative separation
@@ -1818,6 +2002,12 @@ projections on the corrections, and zero perpendicular projections
 on the corrected external endpoints $a+w$ relative to their selected
 lines. In this paragraph $a_s$ always denotes a reference point.
 Use $a_s+w_s$ as the new active coordinates.
+
+In~\cite[Lemma 11.1]{SilvestreSQG} a contraction equates two
+graph traces at one interface. Here we solve simultaneously for
+the internal joins and the external endpoint projections. The
+same trial transfers that determine the boundary lines must also
+propagate the corrected passive pairs.
 
 Internally $r_s=O(\delta_j^2)$ by the comparison with the ideal
 flow from the trial input and Taylor's theorem. The same estimate
@@ -2071,13 +2261,13 @@ Set $b=\beta-B>0$ and
  u(t)=b^{-1/2}w(t/\sqrt b),\qquad T=\sqrt b\,T_0 .
 \]
 Writing $s=t/\sqrt b$, we have
-$S(t)=b^{-1}\|A^{1/2}w(s)\|^2$ and $u_{tt}(t)=b^{-3/2}w_{tt}(s)$.
+$S(u(t))=b^{-1}\|A^{1/2}w(s)\|^2$ and $u_{tt}(t)=b^{-3/2}w_{tt}(s)$.
 Substitution gives \eqref{eq:string}. The data of $u$ lie in
 $D_\infty\times D_\infty$. The identity
 $M_\beta(y-B)=M_b(y)-\beta B+B^2/2$ and compact-interval
 convergence give the constant doubled energy
 \[
- \|u_t(t)\|^2+M_1(S(t))=b^{-2}(E+G+\beta B-B^2/2).
+ \|u_t(t)\|^2+M_1(S(u(t)))=b^{-2}(E+G+\beta B-B^2/2).
 \]
 Since $u_t(t)=b^{-1}w_t(s)$, the two squared spectral terms acquire
 the factors $b^{-1}$ and $b^{-2}$, respectively. Also
@@ -2121,7 +2311,8 @@ $D(A^{1/2})\times L^2$. The doubled energy of this weak trace is
 The exact deficit is $E/b^2>0$. Any strongly convergent subsequence
 at the terminal time would have this same weak limit and would
 preserve the doubled energy by continuity, a contradiction.
-This comparison makes no claim of a weak continuation.
+Theorem~\ref{thm:weak} below treats weak continuation under an
+upper bound on the energy.
 
 \paragraph{Ordinary Sobolev norms.}
 For each $s>0$ the norm of $(u(t),u_t(t))$ in
@@ -2159,7 +2350,6 @@ energy convergence of the corresponding displacement and velocity,
 contradicting the deficit. The two-sided rate above concerns the
 spectral norms.
 
-\clearpage
 \section{Proof of the classical blow-up theorem}\label{sec:conclusion}
 
 \begin{proof}[Proof of Theorem~\ref{thm:classical}]
@@ -2203,7 +2393,7 @@ with the same data on $[0,S)$ for $S>T$ would be continuous in the
 energy space at $T$, giving the excluded strong trace. Hence $T$ is
 the maximal smooth lifespan of these data.
 
-\paragraph{Formal proof and reproduction.}
+\paragraph{Formal proof.}
 The accompanying Lean proof of Theorem~\ref{thm:classical} is
 \texttt{Kirchhoff.classical\_blowup}. Its quantitative form,
 \texttt{Kirchhoff.strengthened\_blowup}, treats the weak trace,
@@ -2212,22 +2402,1074 @@ for the same solution. The formal argument uses the block
 construction in Appendix~\ref{app:blocks} and the return enclosures
 of Section~\ref{sec:longer}.
 
+The Lean theorem \texttt{Kirchhoff.approximation\_and\_obstruction}
+gives Theorems~\ref{thm:approximation} and~\ref{thm:weak}
+for one choice of data, solution, terminal time and weak trace,
+including the two families of Fourier truncations.
+Theorem~\ref{thm:separation} and its consequences for the solution
+map are combined in \texttt{Kirchhoff.two\_mode\_separation}.
+In these interval statements the modal index starts at zero, so
+index $k$ represents physical frequency $k+1$. Section~\ref{sec:domains}
+separates this indexing convention from the actual eigenfrequencies.
 
-The external regression checks require a C++17 compiler, the GMP development
-libraries including the C++ interface, and Python~3.8 or later.
-Run \texttt{sh regression/all.sh} from the accompanying repository.
-This command builds both
-integrators and regenerates the endpoint tables from \texttt{nodes}
-and \texttt{frames}. The default is serial. Setting
-\texttt{OPENMP=1} enables parallel integration on systems with
-OpenMP support. Both rational checks use the fresh integrations.
-The comparisons in Appendix~\ref{app:real} then use these same tables.
+\section{Finite-mode approximation and weak continuation}\label{sec:approximation}
 
-The finite computations concern the planar returns and the four
-intervals in Proposition~\ref{prop:words}. The transfer and limiting
-arguments are analytic. They require no explicit numerical choice
-of the final detuning, waiting lengths, Fourier data or blow-up time.
+Fix the solution of Theorem~\ref{thm:classical} constructed in
+Section~\ref{sec:conclusion}. Write $U(t)=(u(t),u_t(t))$,
+$z_0=U(0)$ and $z_\star=(f,g)=(u_\star,v_\star)$.
+Both results below use this same solution, terminal time and weak
+trace. We recall from Section~\ref{sec:limit} that
+\begin{equation}\label{eq:terminal-data}
+ \begin{gathered}
+ U(t)\rightharpoonup z_\star\quad\text{in }X\quad(t\uparrow T),
+ \qquad S(f)=B/b,\qquad H(z_0)-H(z_\star)=E/b^2,\\
+ b=\beta-B>0,\qquad B\ge0,\qquad
+ \beta=1/2000,\qquad E=1001/2000=\beta+1/2 .
+ \end{gathered}
+\end{equation}
+For a function $h$ write $h_n=\langle h,\varphi_n\rangle$ and let
+$P_N$ project onto the first $N$ sine modes, acting on both components
+of a pair. We use the exact norm
+\[
+ \|(h,k)\|_X^2=S(h)+\|k\|^2=\sum_{n\ge1}(n^2 h_n^2+k_n^2),
+ \qquad H(h,k)=\|(h,k)\|_X^2+\tfrac12 S(h)^2 .
+\]
+Adding $\|h\|^2$ to this squared norm gives an equivalent graph norm
+since $\|h\|^2\le S(h)$. The numerical bound below uses the displayed
+norm without this extra term.
 
+\paragraph{Weak solutions.}
+We restrict the global definition of Ghisi and
+Gobbino~\cite[Definition~2.1, (2.1)--(2.3)]{gap} to a closed time
+interval and use their equivalent formulation in modes.
+For $L>0$ a weak solution on $[0,L]$ with data $(a,h)\in X$ satisfies
+\[
+ v\in C([0,L],H^1_0(0,\pi))\cap C^1([0,L],L^2(0,\pi)),
+ \qquad V=(v,v_t),\qquad V(0)=(a,h).
+\]
+With $c_v(t)=1+S(v(t))$, each $v_n$ belongs to $C^2([0,L])$ and
+\begin{equation}\label{eq:weak-modes}
+ v_n''+n^2c_v(t)v_n=0,\qquad v_n(0)=a_n,\qquad v_n'(0)=h_n
+ \qquad(n\ge1).
+\end{equation}
+A global weak solution has these properties on every finite interval
+starting at zero. Indeed the weak equation is
+\[
+ \int_0^L\langle v_t,\phi_t\rangle\,dt
+ =\int_0^L c_v(t)\langle v_x,\phi_x\rangle\,dt
+\]
+for tests $\phi$ of the same time regularity vanishing at $0,L$.
+Testing one mode at a time gives \eqref{eq:weak-modes} in distributions,
+hence classically since $c_v$ is continuous. Conversely, integrate the
+modal equations against the coefficients of $P_N\phi$ and let
+$N\to\infty$. The projections converge uniformly in time on the
+compact ranges of $\phi$ in $H^1_0$ and $\phi_t$ in $L^2$.
+This definition imposes no energy inequality.
+
+\begin{mainclaim}[Finite-mode approximation]\label{thm:approximation}
+Let $(z_j)$ be any sequence of pairs of finite sine sums converging to
+$z_0$ in $X$. These data give global smooth solutions of
+\eqref{eq:string} with states $Z_j$ and $Z_j(0)=z_j$.
+For every sequence $t_j\ge0$ with $t_j\to T$,
+\begin{equation}\label{eq:terminal-separation}
+ Z_j(t_j)\rightharpoonup z_\star\quad\text{in }X,\qquad
+ \liminf_{j\to\infty}\|Z_j(t_j)-z_\star\|_X^2
+ \ge \frac1b=\frac{1}{\beta-B}\ge 2000 .
+\end{equation}
+In particular, the states at $T$ have no strongly convergent subsequence
+in $X$. This holds for $P_j z_0$ and also for the rescaled truncations
+$\lambda_j P_j z_0$ with $\lambda_j\to1$ chosen for all large $j$ so
+that $H(\lambda_j P_j z_0)=H(z_0)$. Both sequences of data converge
+in every integer-order spectral norm.
+\end{mainclaim}
+
+\begin{mainclaim}[Weak continuation]\label{thm:weak}
+There is no weak solution $V$ on $[0,T]$ with $V(0)=z_0$ and
+$H(V(t))\le H(z_0)$ for every $t\in[0,T]$. In particular there is
+no global energy-conserving weak solution with these data. Any global
+weak solution with these data must satisfy $H(V(t))>H(z_0)$ at some
+$0<t<T$.
+\end{mainclaim}
+
+\paragraph{A common relative energy estimate.}
+Fix $0<\tau<T$ and let $V$ be a weak solution on $[0,\tau]$,
+possibly with different data, satisfying $H(V(t))\le H(V(0))$ there.
+As vectors in $L^2(0,\pi)$ put
+\[
+ x=v_x,\qquad y=u_x,\qquad d=x-y,\qquad p=v_t,\qquad q=u_t,
+ \qquad P(y)=(1+\|y\|^2)y .
+\]
+Set $c_u=1+\|y\|^2$ and define
+\[
+ \mathcal C=\langle q,p-q\rangle+\langle P(y),d\rangle,\qquad
+ R=\tfrac12 H(V)-\tfrac12 H(U)-\mathcal C .
+\]
+Expansion gives
+\begin{equation}\label{eq:relative}
+ R=\tfrac12\|p-q\|^2+\tfrac12 c_u\|d\|^2+
+       \tfrac14(\|x\|^2-\|y\|^2)^2
+ \ \ge\ \tfrac12\|V-U\|_X^2 .
+\end{equation}
+
+We compute the change of $\mathcal C$ by finite projection. Write
+$p^N=P_Np$, $q^N=P_Nq$, $x^N=\partial_x P_Nv$,
+$y^N=\partial_x P_Nu$ and $d^N=x^N-y^N$.
+Keep the full coefficients $c_v,c_u$ in the equations and set
+\[
+ \mathcal C_N=\langle q^N,p^N-q^N\rangle+c_u\langle y^N,d^N\rangle .
+\]
+Here and below a dot denotes a time derivative. By
+\eqref{eq:weak-modes} and integration by parts in space,
+\[
+ \langle\dot q^N,p^N-q^N\rangle=-c_u\langle y^N,\dot d^N\rangle,
+ \qquad
+ \langle q^N,\dot p^N-\dot q^N\rangle
+   =-\langle\dot y^N,c_v x^N-c_u y^N\rangle .
+\]
+Thus the terms containing $\dot d^N$ cancel and
+\[
+ \dot{\mathcal C}_N
+ =-(c_v-c_u)\langle \dot y^N,x^N\rangle
+    +\dot c_u\langle y^N,d^N\rangle .
+\]
+Integrate from $0$ to $t\le\tau$ before taking $N\to\infty$.
+All projected quantities in this last formula and in $\mathcal C_N$
+converge uniformly in $L^2$ on $[0,\tau]$ by compactness of the
+corresponding ranges. In particular $\dot y^N\to u_{xt}$ because
+$u_t$ is continuous into $H^1_0$ there. Using
+$\dot c_u=2\langle y,\dot y\rangle$ and
+$DP(y)d=c_u d+2\langle y,d\rangle y$ gives
+\[
+ \mathcal C(t)-\mathcal C(0)
+ =-\int_0^t
+   \langle\dot y,P(x)-P(y)-DP(y)d\rangle\,ds .
+\]
+Since $H(U)$ is constant and $H(V(t))\le H(V(0))$, we have
+\[
+ R(t)\le R(0)+\int_0^t
+    \langle\dot y,P(x)-P(y)-DP(y)d\rangle\,ds .
+\]
+This uses only the comparison with the initial energy of $V$.
+It requires neither a derivative of $H(V)$ nor an $L^2$ bound for
+$v_{xt}$.
+
+Take $M=\max\{\sqrt{H(z_0)},\sqrt{H(V(0))}\}$, so
+$\|x\|,\|y\|\le M$. The identity
+\[
+ P(x)-P(y)-DP(y)d=2\langle y,d\rangle d+\|d\|^2x
+\]
+bounds the remainder in norm by $3M\|d\|^2\le6MR$.
+By Gronwall's inequality,
+\begin{equation}\label{eq:relative-bound}
+ R(t)\le R(0)+6M\int_0^t\|u_{xt}(s)\|R(s)\,ds
+ \le R(0)\exp\left(6M\int_0^t\|u_{xt}(s)\|\,ds\right).
+\end{equation}
+In particular, if the initial states converge to $z_0$, then $M$
+stays bounded and $R(0)\to0$ by \eqref{eq:relative}. We obtain
+uniform convergence to $U$ in $X$ on every such $[0,\tau]$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:approximation}]
+Solve \eqref{eq:weak-modes} on the finite union of the two initial
+supports and set all other modes to zero. The resulting sine sum
+solves the full equation, since the scalar coefficient couples the
+modes without creating a forcing term in an absent mode.
+Multiplication of the modal equations by twice the corresponding
+velocities and summation give $H(Z_j(t))=H(z_j)$. This bounds
+every coordinate of the finite smooth system, which therefore
+extends globally. These smooth solutions are weak solutions in
+the above sense, and \eqref{eq:relative-bound} gives
+$Z_j\to U$ in $C([0,\tau],X)$ for every $\tau<T$.
+
+For each fixed physical frequency $n\ge1$ write
+$F_n(a,h)=(na_n,h_n)$. Take $K>0$ with $H(z_j)\le K$ for all $j$.
+Equation~\eqref{eq:weak-modes} gives, at every time,
+\[
+ |(F_n Z_j)'|\le n(1+K)|F_n Z_j|\le Cn,\qquad C=(1+K)\sqrt K .
+\]
+Comparing first at $\tau<T$ yields
+\[
+ \limsup_{j\to\infty}|F_n Z_j(t_j)-F_n z_\star|
+ \le Cn(T-\tau)+|F_n U(\tau)-F_n z_\star|.
+\]
+Indeed the intervening difference at $\tau$ tends to zero and
+$|t_j-\tau|\to T-\tau$. This includes $t_j=T$ and approach from
+the right. Letting $\tau\uparrow T$ in \eqref{eq:terminal-data}
+gives convergence of every coordinate. The uniform $X$ bound
+and density of finite sine sums then give weak convergence in $X$.
+
+Write $Z_j(t_j)=(a^j,h^j)$, $r_j=\|Z_j(t_j)-z_\star\|_X^2$
+and $d_j=S(a^j-f)$, so $0\le d_j\le r_j$. Weak convergence gives
+\[
+ \|Z_j(t_j)\|_X^2=\|z_\star\|_X^2+r_j+o(1),\qquad
+ S(a^j)=S(f)+d_j+o(1).
+\]
+Since $d_j$ is bounded and $H(Z_j(t_j))=H(z_j)\to H(z_0)$,
+\[
+ \frac E{b^2}+o(1)
+   = r_j+S(f)d_j+\tfrac12 d_j^2
+   \le (1+S(f))r_j+\tfrac12 r_j^2 .
+\]
+The right side is strictly increasing as a function of $r_j\ge0$.
+At $r_j=1/b$ its value is
+$(1+B/b)/b+1/(2b^2)=(\beta+1/2)/b^2=E/b^2$.
+This proves the lower bound in \eqref{eq:terminal-separation},
+since $b\le\beta$. A strongly convergent subsequence would have
+to converge to $z_\star$, contradicting this bound on the
+squared distance.
+
+\emph{Truncations with prescribed energy.}
+Both components of $z_0$ lie in $D_\infty$. Thus for every integer
+$k\ge0$, summability of the weighted squares gives
+\[
+ \sum_{n>j} n^{4k}\bigl(|(u_0)_n|^2+|(u_1)_n|^2\bigr)\longrightarrow0 .
+\]
+The same limit holds with an extra factor $n^2$ on the displacement
+term, since $n^{4k+2}\le n^{4(k+1)}$ and we may apply the estimate at order $k+1$.
+Also $H(P_jz_0)\uparrow H(z_0)>0$ by \eqref{eq:terminal-data}.
+For a nonzero pair $z=(a,h)$ the function
+\[
+ H(\lambda z)=\lambda^2\|z\|_X^2+\tfrac12\lambda^4 S(a)^2
+\]
+is strictly increasing for $\lambda\ge0$ and dominates
+$\lambda^2 H(z)$ for $\lambda\ge1$. Hence for all large $j$
+there is a unique positive $\lambda_j$ with
+\[
+ H(\lambda_j P_j z_0)=H(z_0),\qquad
+ 1\le\lambda_j\le\sqrt{H(z_0)/H(P_j z_0)}\longrightarrow1 .
+\]
+The rescaled truncations have the same convergence of the initial
+data. Applying \eqref{eq:terminal-separation} to either sequence
+with $t_j=T$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weak}]
+If the initial energy bound holds for $0\le t<T$, then $R(0)=0$
+for the common data. By \eqref{eq:relative} and
+\eqref{eq:relative-bound}, $V=U$ on every $[0,\tau]$ with
+$\tau<T$. Strong continuity of $V$ at $T$ would give $U$ the
+strong trace $V(T)$, contrary to Theorem~\ref{thm:classical}.
+Thus any weak solution defined through $T$ must already exceed
+its initial energy at some time strictly between $0$ and $T$.
+\end{proof}
+
+\paragraph{Spectral gaps and the subsequence question.}
+Ghisi and Gobbino~\cite[\S4, Continuous dependence on initial data]{gap}
+ask whether a sequence of weak solutions whose data converge in
+energy must have a subsequence converging in energy. A positive
+answer on $[0,T]$ would in particular give a strongly convergent
+subsequence at $T$. Theorem~\ref{thm:approximation} excludes even
+this conclusion. With finite initial support each initially absent
+mode stays zero by uniqueness for its scalar linear equation.
+Finite-dimensional uniqueness then leaves no choice of weak
+solution for these data~\cite[\S4, Uniqueness]{gap}.
+
+To compare with the positive case of~\cite[\S4]{gap}, put
+\[
+ R_k(z)=\|(I-P_k)z\|_X^2,\qquad
+ \mathcal K(z)=\{k\in\mathbb N:k\ge1,\ k^2 e^{k^2}R_k(z)\le1\}.
+\]
+Since the sine frequencies are $1,2,\ldots$, the spectral gap
+class of~\cite[Definition~2.2, (2.4)--(2.5)]{gap} consists of
+the data for which $\mathcal K(z)$ is infinite. For data in this
+class converging in $X$, the authors record convergence of their
+Galerkin limits when the sets of admissible cutoffs are identical.
+
+In fact a common infinite subset suffices. It passes to the
+limiting state by continuity of each $R_k$. Write $\mathcal G(z)$
+for the Galerkin limit with datum $z$ and fix $L>0$. For two
+Galerkin solutions from that datum with truncation levels $n,m>k$,
+the final estimate in~\cite[\S3]{gap} bounds the squared distance in
+$C([0,L],X)$ by $5/k$ for sufficiently large admissible $k$, uniformly
+for bounded initial energies. Send $n$ to infinity and fix $m=k+1$.
+
+If $a_j\to a$ in $X$ with these common cutoffs, finite-dimensional
+continuous dependence at that fixed level and the triangle inequality
+give
+\[
+ \limsup_{j\to\infty}\|\mathcal G(a_j)-\mathcal G(a)\|_{C([0,L],X)}
+ \le 2\sqrt{5/k}.
+\]
+Let $k$ tend to infinity through the common subset.
+
+Every finite datum belongs to this class separately. The limiting
+datum $z_0$ in Theorem~\ref{thm:approximation} lies outside it.
+Indeed, for the locally Lipschitz law $m(s)=1+s\ge1$,
+\cite[Theorem~2.4]{gap} would otherwise give a global energy-conserving
+weak solution, contrary to Theorem~\ref{thm:weak}. Thus no subsequence
+of the approximating data can have infinitely many common cutoffs.
+
+\paragraph{Scope of the comparison.}
+For the questions in~\cite[\S4, Uniqueness and Energy equality]{gap},
+the initial energy bound is essential to our argument. It gives
+uniqueness against a smooth solution before $T$. We leave open the
+existence of a weak solution through $T$ without that bound. In
+particular we have constructed no weak solution violating energy
+equality, and we draw no conclusion about uniqueness among
+unrestricted weak solutions.
+
+Two positive results help locate the loss of compactness.
+For data converging in $D(A^{3/4})\times D(A^{1/4})$, Ghisi and
+Gobbino~\cite[Theorem~2.2(2) in the preprint]{almost} prove
+continuous dependence in that topology on compact intervals
+strictly inside the lifespan of the limiting solution. The endpoint
+$T$ is essential here. For the Kirchhoff--Pohozaev law
+$m(s)=(1+s)^{-2}$, Campos, Killip and Vi\c{s}an~\cite[Definition~1.2
+and Theorems~1.3, 1.5]{poho} prove global existence in the energy
+space and propagation of uniform smallness of the high-frequency
+tails for bounded smooth families with this property. On a bounded
+string their bounds imply relative compactness of the states on
+bounded time intervals for every convergent sequence of smooth data,
+by projection onto finitely many modes. Theorem~\ref{thm:approximation}
+shows that this conclusion fails for $m(s)=1+s$.
+
+\clearpage
+\section{Exponential separation on a two-mode energy surface}\label{sec:separation}
+
+A simple mode is a periodic motion supported on one eigenfunction.
+For a fixed pair of distinct positive eigenvalues, Ghisi and
+Gobbino~\cite[Theorem~1.1]{ggstable} prove orbital stability of a
+simple mode at sufficiently small energy within the two-mode system
+for smooth nonnegative laws $a$ with $a(0)>0$ and $a'(0)\ne0$.
+For each fixed higher perturbing frequency they also prove instability
+on the same energy surface at sufficiently large energy
+\cite[Theorem~1.1 and Definition~2.2]{ggunstable}, assuming that $a$
+is positive, nondecreasing and $C^1$, with
+$a(\sigma r)/a(\sigma)\to0$ as $\sigma\to\infty$ for every $0\le r<1$.
+For $a(s)=1+s$ this ratio tends to $r$. For the affine law itself,
+Cazenave and Weissler~\cite[Theorem~1.1]{cw96} construct two-mode
+trajectories converging exponentially to a simple mode on the same
+high energy surface for certain frequency ratios, including $3$.
+Reversing time gives exponential tracking in the past. This alone
+does not control the distance for the entire future.
+
+On tori, Baldi, Giuliani, Guardia and Haus construct small global
+solutions supported on four Fourier spheres
+\cite[Theorem~1.1 and Remark~1.2]{bggh}.
+Symbolic dynamics for an effective system
+\cite[Proposition~4.7]{bggh} controls the timing of oscillations of
+size $\varepsilon^2$ in the $H^{3/2}\times H^{1/2}$ norm of the
+solution on $[0,K\varepsilon^{-3}\log(1/\varepsilon)]$.
+
+The two words of Section~\ref{sec:words} describe returns of
+the exact two-mode system for the Dirichlet string. Both modes are
+active on each of two periodic orbits. A connecting trajectory tracks
+the first exponentially in the past and stays a positive distance
+from its entire orbit after a prescribed time. Multiplying both
+frequencies by the same integer speeds up the motion while preserving
+the energy and the size of the separation in $X$.
+
+\begin{mainclaim}[Two-mode separation]\label{thm:separation}
+There are constants $C,c,\delta>0$ such that for every $T_0>0$ and
+every integer $m\ge1$ there are two real smooth solutions $u,\tilde u$
+of \eqref{eq:string} on $\mathbb R\times[0,\pi]$, both supported on
+the sine frequencies $5m,18m$ and both of doubled energy $2\,002\,000$.
+Writing
+\[
+ d_m(t)=\big\|(u(t),u_t(t))-(\tilde u(t),\tilde u_t(t))\big\|_X,
+\]
+we have
+\begin{equation}\label{eq:two-mode-estimate}
+ \begin{aligned}
+ d_m(t)&\le C\exp\bigl(-cm(T_0-t)\bigr) &&(t\le T_0),\\
+ d_m(t)&\ge\delta &&(t\ge T_0).
+ \end{aligned}
+\end{equation}
+\end{mainclaim}
+
+\begin{proof}
+Use the modal system \eqref{eq:modal} in time $r$, with
+\[
+ \beta=1/2000,\qquad E=1001/2000,\qquad (h_1,h_2)=(1,18/5).
+\]
+Write $p_i$ for the variable $v_i$ of that system and
+$|\cdot|$ for the Euclidean norm of the four coordinates. The energy
+surface is compact and the flow $\Psi_r$ is complete.
+
+\paragraph{Two periodic orbits and a connection.}
+Take the constant repetitions of $\mathsf A$ and $\mathsf B$ and the
+sequence with $\mathsf A$ at every negative word index and $\mathsf B$
+at every nonnegative word index. Let $P,Q,W$ be the corresponding
+trajectories from Proposition~\ref{prop:words}, respectively.
+In each case take $r=0$ at the first hit of word zero, with the signs
+of its section representative. Undoing the prescribed sign
+changes at the successive hits gives trajectories of the original
+modal flow in both time directions.
+
+For a trajectory $Y$ in this list write $s_j^Y$, $j\in\mathbb Z$,
+for the successive hit times, with $s_0^Y=0$. These are exactly the
+zeros of $p_1$. Indeed, each step ends at the first subsequent zero
+and pair reflections preserve the zero set. The return time is smooth
+near the rectangles by transversality of the return and the exclusion
+of earlier zeros in Section~\ref{sec:words}. Its positive minimum and
+finite maximum on the finite collection of closed rectangles give
+\[
+ 0<a\le s_{j+1}^Y-s_j^Y\le M .
+\]
+Thus the consecutive flights cover $\mathbb R$.
+
+For each constant repetition the section representative repeats after
+one word by uniqueness of the coded orbit. The net pair reflection
+over the word squares to the identity and commutes with the flow.
+Hence two word durations give a period in the original coordinates.
+The compact orbits $\mathcal P=P(\mathbb R)$ and
+$\mathcal Q=Q(\mathbb R)$ are disjoint. Indeed, an intersection
+would identify the trajectories up to a time translation by uniqueness,
+so the increasing lists of all their hits would agree up to an index
+shift and the same time translation. At a hit the condition
+$|x_2|<1/10$ is independent of the signs and detects precisely
+node~46. It occurs once per word on $Q$ and never on $P$.
+Consequently
+\[
+ \rho=\operatorname{dist}(\mathcal P,\mathcal Q)>0.
+\]
+
+\paragraph{Exponential tracking with a time shift.}
+On the past half-line put $V=P$ and $j_k=-k-1$, and on the future
+half-line put $V=Q$ and $j_k=k$, for $k\ge0$. Here the indices count
+individual hits. The node labels of $W$ and $V$ agree from $j_k-k$
+through $j_k+k$. By the locality estimate of Section~\ref{sec:words} the
+section representatives at $j_k$ differ by at most $2R_*\gamma^k$
+in frame coordinates, where $\gamma=231/250$. The signs used to
+recover the actual states at that hit coincide, since they depend
+only on the steps between that hit and hit zero. The section
+embedding and the return time have bounded derivatives on each
+rectangle. Thus, with $b_j^Y=s_{j+1}^Y-s_j^Y$, there is $D>0$ such that
+\[
+ |W(s_{j_k}^W)-V(s_{j_k}^V)|+|b_{j_k}^W-b_{j_k}^V|\le D\gamma^k .
+\]
+In particular $\Delta_k=s_{j_k}^V-s_{j_k}^W$ satisfies
+$|\Delta_{k+1}-\Delta_k|\le D\gamma^k$. The difference uses the
+flight at $j_k$ in the future and at $j_{k+1}$ in the past.
+On each half-line there is therefore a limiting shift $\theta$ with
+\[
+ |\Delta_k-\theta|\le D\gamma^k/(1-\gamma).
+\]
+
+For $s_{j_k}^W\le r\le s_{j_k+1}^W$, set $q=r-s_{j_k}^W\in[0,M]$.
+Then
+\[
+ W(r)=\Psi_q\bigl(W(s_{j_k}^W)\bigr),\qquad
+ V(r+\theta)=\Psi_{q+\theta-\Delta_k}\bigl(V(s_{j_k}^V)\bigr).
+\]
+Both flow times stay in a fixed compact interval. Smooth dependence
+on the initial state and time gives a bound by a constant times
+$\gamma^k$ for the distance between these two states. Since
+$|r|\le(k+1)M$, we have $\gamma^k\le\gamma^{-1}e^{-\nu|r|}$
+with $\nu=-\log(\gamma)/M>0$. With the two limiting shifts
+$\theta_-,\theta_+$ and a common $K>0$ this proves
+\begin{equation}\label{eq:two-mode-tracking}
+ \begin{aligned}
+ |W(r)-P(r+\theta_-)|&\le K e^{\nu r} &&(r\le0),\\
+ |W(r)-Q(r+\theta_+)|&\le K e^{-\nu r} &&(r\ge0).
+ \end{aligned}
+\end{equation}
+
+\paragraph{Separation for the entire future.}
+Choose $R>0$ with $K e^{-\nu R}\le\rho/2$. The second estimate
+gives $\operatorname{dist}(W(r),\mathcal P)\ge\rho/2$ for $r\ge R$.
+If $W$ ever met $\mathcal P$, uniqueness would keep it on
+$\mathcal P$ for all later times. Hence $W([0,R])$ and
+$\mathcal P$ are disjoint compact sets. We obtain
+\[
+ \operatorname{dist}(W(r),\mathcal P)\ge
+ d_*:=\min\bigl\{\rho/2,\operatorname{dist}(W([0,R]),\mathcal P)\bigr\}>0
+ \qquad(r\ge0).
+\]
+In particular this holds against the same translate of $P$ that
+tracks $W$ in the past.
+
+\paragraph{Return to the string.}
+For the prescribed $T_0,m$ set
+\[
+ r=\frac{5m(t-T_0)}{\sqrt\beta},\qquad n_i=5mh_i,\qquad
+ (n_1,n_2)=(5m,18m).
+\]
+For either trajectory $Y(r)=W(r)$ or $Y(r)=P(r+\theta_-)$, with
+components $(x_i(r),p_i(r))$, put
+\[
+ u^Y(t,\xi)=\sum_{i=1}^2
+ \frac{x_i(r)}{n_i\sqrt\beta}\,\varphi_{n_i}(\xi).
+\]
+Since $x_i'=h_i p_i$, the coefficients satisfy
+\[
+ n_i u^Y_{n_i}=\frac{x_i}{\sqrt\beta},\qquad
+ \partial_t u^Y_{n_i}=\frac{p_i}{\beta},\qquad
+ S(u^Y)=\frac1\beta\sum_i x_i^2 .
+\]
+The second equation of \eqref{eq:modal} gives
+\[
+ \partial_t^2 u^Y_{n_i}
+ =-\frac{n_i}{\beta^{3/2}}\Bigl(\beta+\sum_j x_j^2\Bigr)x_i
+ =-n_i^2\bigl(1+S(u^Y)\bigr)u^Y_{n_i}.
+\]
+All other coefficients vanish, so these are global smooth Dirichlet
+solutions of \eqref{eq:string}. Each has doubled energy
+\[
+ H(u^Y,\partial_t u^Y)
+ =\beta^{-2}\left(\sum_i p_i^2+\beta\sum_i x_i^2+
+                      \tfrac12\Bigl(\sum_i x_i^2\Bigr)^2\right)
+ =E/\beta^2=2\,002\,000 .
+\]
+Writing $\Delta x_i,\Delta p_i$ for the coordinate differences at $r$,
+orthogonality yields
+\[
+ d_m(t)^2=\beta^{-1}\sum_i|\Delta x_i|^2+
+           \beta^{-2}\sum_i|\Delta p_i|^2 .
+\]
+Since $0<\beta<1$, we obtain
+\[
+ \beta^{-1/2}|W(r)-P(r+\theta_-)|\le d_m(t)
+ \le\beta^{-1}|W(r)-P(r+\theta_-)| .
+\]
+The past estimate in \eqref{eq:two-mode-tracking} and the future
+bound $d_*$ prove
+\eqref{eq:two-mode-estimate} with $C=K/\beta$,
+$c=5\nu/\sqrt\beta$ and $\delta=d_*/\sqrt\beta$.
+\end{proof}
+
+\paragraph{Consequences for the solution map.}
+Let $\mathcal D$ be the union over $m\ge1$ of the data of doubled
+energy $2\,002\,000$ supported on $\{5m,18m\}$. The finite systems
+give global smooth solutions for all these data. Write $\Phi_t$ for
+the map taking the initial state to its state at time $t$. For each
+fixed $t_*>0$, $\Phi_{t_*}$ fails to be uniformly continuous from
+$(\mathcal D,\|\cdot\|_X)$ to $X$. Indeed, taking $T_0=t_*$ in
+Theorem~\ref{thm:separation} gives data $z_m,\tilde z_m$ with
+\[
+ \|z_m-\tilde z_m\|_X\le C e^{-cm t_*},\qquad
+ \|\Phi_{t_*}z_m-\Phi_{t_*}\tilde z_m\|_X\ge\delta .
+\]
+
+Even allowing any fixed finite loss $s\ge0$ in the output norm
+\[
+ \|(v,w)\|_{X_{-s}}^2
+   =\sum_{n\ge1}n^{-2s}\bigl(n^2|v_n|^2+|w_n|^2\bigr),
+\]
+there is no uniform H\"older estimate of any positive exponent
+$\alpha$ with input distance in $X$. Such an estimate with constant
+$L$ would imply
+\[
+ \delta(18m)^{-s}
+ \le\|\Phi_{t_*}z_m-\Phi_{t_*}\tilde z_m\|_{X_{-s}}
+ \le L C^\alpha e^{-\alpha cm t_*},
+\]
+where the lower bound uses the two output frequencies. Multiplying
+by $(18m)^s$ and letting $m\to\infty$ gives a contradiction.
+
+For the law $1+s$, Arosio and Panizzi~\cite[\S7, pp.~323--324]{ap96}
+use travelling waves on $\mathbb R$ to show failure of H\"older
+dependence from $H^2\times H^1$ data to displacements in
+$C([0,T],H^2)$. Their Theorem~7.1 gives a local H\"older estimate
+at a fixed datum with additional regularity. Here the smooth
+Dirichlet data vary with the frequency scale on a single energy
+surface. Our conclusions concern uniform estimates from $X$ and
+imply no discontinuity at a fixed datum.
+
+\clearpage
+\section{Real spectra and smooth bounded domains}\label{sec:domains}
+
+The arithmetic input in Section~\ref{sec:generationproof} is the
+ability to approximate a dilated frequency uniformly over the
+infinite itinerary. The integer return counts and the periodic
+choices of factors are internal to the construction. The physical
+frequencies themselves can be real.
+
+\subsection{A spectral criterion}\label{sec:spectral}
+Let $\mathcal H$ be a real Hilbert space and let $A$ be a
+nonnegative self-adjoint operator on $\mathcal H$.
+Use $S(u)=\|A^{1/2}u\|^2$ and $H(u,v)=\|v\|^2+S(u)+S(u)^2/2$.
+Give $D(A^{1/2})$ the graph norm, including $\|u\|$.
+Call a solution smooth in the operator domain if $u,u',Au,Au'$
+are smooth $\mathcal H$-valued paths with $u,u'\in D(A)$
+and $(Au)'=Au'$. At $0$ we take right derivatives.
+
+\begin{theorem}[Spectral criterion]\label{thm:spectral}
+Suppose that an orthonormal family $(e_k)_{k\in I}$ satisfies
+$Ae_k=\nu_k^2e_k$ with $\nu_k>0$, and that
+\begin{equation}\label{eq:cover}
+ \exists C,r_0>0\quad
+ \forall r\ge r_0\quad \exists k\in I\quad |\nu_k-r|\le C .
+\end{equation}
+Then the equation
+\[
+ u''+(1+\|A^{1/2}u\|^2)Au=0
+\]
+has data in $D_\infty(A)^2$ with a solution of finite maximal
+smooth lifespan $T>0$ in the operator domain. Its doubled energy
+is constant. All nonnegative powers of $A$ applied to either
+component are smooth on $[0,T)$. The pair converges weakly in
+$D(A^{1/2})\times\mathcal H$ to data in $D_\infty(A)^2$ of
+strictly lower doubled energy. Even $(A^{1/2}u,u')$ has no
+strongly convergent subsequence as $t\uparrow T$.
+Estimate~\eqref{eq:domainrate} holds with the Hilbert norm for
+every real $\sigma>0$ on this one solution.
+\end{theorem}
+
+The family need not be complete. The use of an orthonormal
+family already occurs in~\cite[Theorem~2.3]{map}, with an exact
+geometric progression of frequencies. Here the rest of the spectrum
+is unrestricted, and \eqref{eq:cover} is a sufficient condition.
+
+\begin{proof}
+\emph{One choice of modes.}
+Fix $Q=8C+r_0$. For each $n\ge0$ select $k_n\in I$ approximating
+$Q(5/4+n/2)$ in \eqref{eq:cover}, and put $\gamma_n=\nu_{k_n}/Q$.
+Then
+\[
+ |\gamma_n-(5/4+n/2)|\le 1/8,
+ \qquad (n+1)/2\le\gamma_n\le 2(n+1).
+\]
+Consecutive centers differ by $1/2$, so these frequencies are
+strictly increasing and the indices are distinct. For $r\ge1$
+choose $n(r)=\lfloor 2(r-1)\rfloor$. The distance from $r$ to
+the corresponding center is at most $1/4$. Thus
+$|\gamma_{n(r)}-r|\le3/8\le1/2$.
+
+Use exactly the itinerary in the proof of Theorem~\ref{thm:classical}.
+Choose the width, ideal frequencies $\Omega_i$, waiting rule and
+$J$ in the order of Section~\ref{sec:generationproof}.
+For large $J$ take $R=\lceil e^{4\kappa J}\rceil$ and put
+\[
+ n_i=n(R\Omega_i),\qquad
+ \omega_i=\gamma_{n_i},\qquad b_i=e_{k_{n_i}} .
+\]
+The positive lower bound and uniform relative separation from
+Section~\ref{sec:bands} give $R\Omega_i\ge1$ and
+$R|\Omega_i-\Omega_{i'}|>1$ for all distinct labels. Hence
+the $\omega_i$ are distinct, and the $b_i$ are orthonormal
+eigenvectors of physical frequencies $Q\omega_i$. Once chosen
+they are common to every finite truncation. In the normalized clock
+one has $R\Omega_i/2\le\omega_i\le3R\Omega_i/2$, and for all
+$i=(l,d)$ and $j\ge0$,
+\begin{equation}\label{eq:griderror}
+ \frac{|\omega_i/(Ra^j)-a^{-j}\Omega_i|}{\delta_j^2}
+ \le \tfrac12\exp\{-2\kappa J-j(\log a-2\kappa)\}.
+\end{equation}
+In particular the error divided by $\delta_j^2$ tends to zero
+uniformly as $J$ increases. This uses $\kappa<(\log a)/5$.
+The comparison constants for $\omega_i/(Ra^j)\asymp a^{l-j}$
+use only the original factor box. These choices are independent of the truncation depth, the
+Sobolev exponent and the eventual terminal time.
+
+\emph{The common modal limit.}
+Use $\rho_i=\omega_i/(Ra^j)$ in \eqref{eq:genenergy}. The
+construction up to Section~\ref{sec:trial} takes place at the
+ideal frequencies. In the trial systems the local return and
+flight estimates use smooth dependence on the real parameters,
+with the same shared endpoint frequencies for both incident edges.
+The error required in Section~\ref{sec:matching} can be made
+arbitrarily small relative to $\delta_j^2$ by \eqref{eq:griderror}.
+The far past and future estimates of Section~\ref{sec:far} use the
+two-sided comparison with $a^{l-j}$. The section constraints,
+energy adjustment and finite fixed point proof therefore apply
+without changing a return count or the set of labels at any cut.
+There is no interaction integral between different eigenfunctions
+in \eqref{eq:genenergy}. Only the sum of the squares of the
+weighted positions enters the common coefficient.
+
+Take the limit in Section~\ref{sec:limit} before forming a spatial
+series. With $s$ denoting time in this limit, the result is one
+family on $[0,T_0)$ satisfying
+\[
+ \frac{dx_i}{ds}=\omega_i v_i,\qquad
+ \frac{dv_i}{ds}=-\omega_i\Big(b+\sum_h x_h^2\Big)x_i,
+ \qquad b=\beta-B>0.
+\]
+All the compact-interval estimates on time derivatives still hold.
+Indeed the Gaussian majorants are summable against all powers of
+$\omega_i\asymp Ra^l$, and the same is true with $n_i+1$ by
+the comparison with $\gamma_{n_i}$. Zero extension is made on
+one fixed set of indices. The coefficient limits at $T_0$ have
+$\sum_i(x_i^\star)^2=B$ and $\sum_i(v_i^\star)^2=G$, and retain
+the Gaussian bound. On every closed edge of generation $j$ the
+active labels carry a fixed positive amount of squared amplitude
+at frequencies comparable to $Ra^j$. The passive contribution
+to each fixed positive moment is bounded. In particular
+\begin{equation}\label{eq:modalrate}
+ \sum_i\omega_i^{4\sigma}(x_i^2+v_i^2)
+  \asymp (Ra^j)^{4\sigma}
+  \asymp\left(\frac{\log^2(1/(T_0-s))}{T_0-s}\right)^{4\sigma}
+  \quad(s\uparrow T_0).
+\end{equation}
+The estimates at joins give this for every sufficiently late
+time. The extraction was made before $\sigma$ was specified.
+
+\emph{Return to the given operator.}
+Set $s=Qt/\sqrt b$ and $T=\sqrt b\,T_0/Q$. Define
+\begin{equation}\label{eq:physicalseries}
+ u(t)=\sum_i\frac{x_i(s)}{\sqrt b\,Q\omega_i}\,b_i,
+ \qquad u'(t)=\sum_i\frac{v_i(s)}b\,b_i .
+\end{equation}
+Every term belongs to the closed span of the selected eigenvectors.
+On this subspace $A^\theta$ multiplies the $i$th coefficient by
+$(Q\omega_i)^{2\theta}$. This follows from the spectral calculus,
+or by closing the graph on finite sums for which the identity
+is immediate. Indeed the weighted square sum is the graph domain
+condition, and finite truncations converge in that graph norm.
+For the general calculus one can complexify and restrict back to
+the real space~\cite[Theorems~3.2 and~3.6]{Teschl}.
+The estimates on all time derivatives permit termwise
+differentiation in every such graph norm on compact time intervals.
+All other spectral components vanish.
+
+In particular $S(u)=b^{-1}\sum_i x_i^2$ and the coefficient of
+$b_i$ in $u''$ is
+$-Q\omega_i(b+\sum_h x_h^2)x_i/b^{3/2}$.
+This proves the equation with law $1+S$ exactly. By the finite
+energy identity and compact-interval convergence,
+\[
+ H(u,u')=b^{-2}(E+G+\beta B-B^2/2).
+\]
+For the sum of squared norms on the left of \eqref{eq:domainrate}
+we obtain
+\[
+ Q^{4\sigma}\sum_i\omega_i^{4\sigma}
+       \left(\frac{x_i(s)^2}b+\frac{v_i(s)^2}{b^2}\right).
+\]
+Since $T_0-s=Q(T-t)/\sqrt b$, the logarithms differ by a constant,
+and \eqref{eq:modalrate} gives \eqref{eq:domainrate}.
+
+Replacing $x_i,v_i$ in \eqref{eq:physicalseries} by their limiting
+coordinates gives a pair in $D_\infty(A)^2$. Boundedness in the
+energy graph norm follows from conservation and the positive
+lower bound on the selected frequencies. Coordinate convergence,
+density in the selected span and zero orthogonal components give
+weak convergence, also for the zeroth-order displacement.
+The trace has doubled energy $b^{-2}(G+\beta B-B^2/2)$.
+The loss is $E/b^2>0$. Strong convergence even of the pair
+$(A^{1/2}u,u')$ along a subsequence would contradict continuity
+of the doubled energy at this weak limit.
+
+\emph{Maximality.}
+Compare with any solution $w$ smooth in the operator domain with
+the same data. Put $z=u-w$ and $c_u=1+\langle Au,u\rangle$.
+Self-adjointness gives $c_u-c_w=\langle Au+Aw,z\rangle$. On a
+compact common time interval,
+\[
+ \frac{d}{dt}\left(\|z\|^2+\|z'\|^2+c_u\langle Az,z\rangle\right)
+ =2\langle z,z'\rangle+2(c_w-c_u)\langle Aw,z'\rangle
+       +c_u'\langle Az,z\rangle .
+\]
+The right side is bounded above by a constant times the nonnegative
+quantity in parentheses. Gronwall's inequality gives uniqueness in
+the entire space, even in the presence of a kernel of $A$. A longer
+solution would be continuous at $T$ in the energy graph norm, since
+$\|A^{1/2}z\|^2=\langle Az,z\rangle$ on $D(A)$.
+This contradicts the absence of a strong trace.
+\end{proof}
+
+\subsection{The real Dirichlet spectrum}\label{sec:cover}
+Let $\Omega$ for the moment be any nonempty bounded open subset
+of $\mathbb R^d$, $d\ge1$. We recall the form construction to specify
+the operator, the boundary condition and the norms. Put
+$\mathcal H=L^2(\Omega,dx)$ and $V=H^1_0(\Omega)$, the completion
+of $C_c^\infty(\Omega)$ in the norm with square
+$\|v\|_2^2+\|\nabla v\|_2^2$. Equivalently take the closure of
+the graph $v\mapsto\nabla v$ on these tests. The projection onto
+the value is injective by testing distributional derivatives.
+Define $A$ by
+\[
+ Au=f\quad\Longleftrightarrow\quad
+ u\in V,\qquad
+ \int_\Omega\nabla u\cdot\nabla z\,dx=\langle f,z\rangle
+ \quad(z\in V),\qquad f\in\mathcal H .
+\]
+The tests are dense in $\mathcal H$, and the Poincar\'e inequality
+gives strict positivity. The inclusion $J:V\to\mathcal H$ is
+compact by zero extension and Rellich compactness on a containing
+ball. The Riesz representation theorem in $V$ gives
+$(1+A)^{-1}=JJ^*$. This compact operator is self-adjoint, positive
+and injective. Its spectral resolution gives a real orthonormal
+basis $(e_k)$ in $\mathcal H$ with $Ae_k=\nu_k^2e_k$, $\nu_k>0$.
+Thus $A$ is positive self-adjoint with compact resolvent.
+For the form procedure and the orthogonality relations see
+\cite[Theorem~4.9, Sections~4.8, 4.10 and~6.4]{HunterPDE}.
+
+Indeed $\langle e_k,z\rangle_V=(1+\nu_k^2)\langle e_k,z\rangle$
+for $z\in V$, so the vectors $e_k/(1+\nu_k^2)^{1/2}$ form
+an orthonormal basis of $V$. Completeness follows from
+completeness in $\mathcal H$ and injectivity of $J$. Parseval
+and convergence of the partial sums in $V$ give
+\begin{equation}\label{eq:formpower}
+ D(A^{1/2})=V,\qquad
+ \|A^{1/2}z\|_2^2=\sum_k\nu_k^2|\langle z,e_k\rangle|^2
+ =\int_\Omega|\nabla z|^2\,dx .
+\end{equation}
+For $s\ge0$, $D(A^s)$ is given by the square summability of
+$\nu_k^{2s}\langle z,e_k\rangle$. The multiplier is independent
+of the basis within each multiple eigenspace.
+
+\paragraph{An interior test for every real frequency.}
+A related consecutive eigenvalue bound is
+$\lambda_{k+1}-\lambda_k\le C_{d,\Omega}k^{1/d}$ for $k>1$
+in~\cite[Theorem~1.5]{CZY}. We give a direct proof of
+\eqref{eq:cover} which needs no eigenvalue counting estimate.
+Take a ball compactly contained in $\Omega$ and a nonzero real
+$\chi\in C_c^\infty$ supported there. For $r\ge1$ put
+$f_r=\chi\cos(rx_1)$ and $g_r=\chi\sin(rx_1)$.
+Both belong to $D(A)$ by interior integration by parts, and
+$\|f_r\|_2^2+\|g_r\|_2^2=\|\chi\|_2^2$.
+By the product rule,
+\[
+ \begin{pmatrix}(A-r^2)f_r\\(A-r^2)g_r\end{pmatrix}
+ =
+ \begin{pmatrix}\cos(rx_1)&\sin(rx_1)\\
+                 \sin(rx_1)&-\cos(rx_1)\end{pmatrix}
+ \begin{pmatrix}-\Delta\chi\\2r\partial_1\chi\end{pmatrix}.
+\]
+The matrix is orthogonal at every point. Parseval yields
+\[
+ \sum_k(\nu_k^2-r^2)^2
+ \bigl(|\langle f_r,e_k\rangle|^2+|\langle g_r,e_k\rangle|^2\bigr)
+ =\|\Delta\chi\|_2^2+4r^2\|\partial_1\chi\|_2^2 .
+\]
+Choose $C_\Omega>0$ with
+$C_\Omega^2\|\chi\|_2^2>
+\|\Delta\chi\|_2^2+4\|\partial_1\chi\|_2^2$.
+If every $|\nu_k^2-r^2|$ exceeded $C_\Omega r$, the left side
+would exceed $C_\Omega^2r^2\|\chi\|_2^2$, a contradiction.
+For the resulting $k$, division by $\nu_k+r\ge r$ gives
+$|\nu_k-r|\le C_\Omega$. This proves \eqref{eq:cover} with $r_0=1$
+and hence the operator-domain conclusion of Theorem~\ref{thm:spectral}
+on every such open set.
+
+\subsection{Classical reconstruction and the lifespan}\label{sec:classicaldomain}
+\begin{proof}[Proof of Theorem~\ref{thm:domain}]
+Now suppose the boundary is smooth. For $v\in D(A)$ with
+$Av\in H^k(\Omega)$, global Dirichlet regularity gives
+\[
+ \|v\|_{H^{k+2}(\Omega)}
+ \le C_k\bigl(\|Av\|_{H^k(\Omega)}+\|v\|_2\bigr)
+ \qquad(k=0,1,\ldots)
+\]
+by~\cite[Theorem~4.31]{HunterPDE}. In particular
+$D(A)=H^2(\Omega)\cap H^1_0(\Omega)$, with the reverse inclusion
+by testing the distributional Laplacian. Iteration on
+$v,Av,\ldots,A^{m-1}v$ gives
+\begin{equation}\label{eq:ellipticbound}
+ \|v\|_{H^{2m}(\Omega)}
+ \le C'_m\sum_{j=0}^m\|A^jv\|_2,\qquad v\in D(A^m).
+\end{equation}
+Only this inclusion is needed. Higher powers have additional
+boundary compatibility conditions. For $2m>\ell+d/2$ the
+right side also controls the $C^\ell(\overline\Omega)$ norm by
+Sobolev embedding~\cite[Theorem~3.49(3)]{HunterPDE}.
+
+Apply this to the solution in \eqref{eq:physicalseries}.
+On each compact time interval every time derivative is continuous
+in every integer graph norm. Hence it is continuous with values
+in each $C^\ell(\overline\Omega)$. The representatives agree
+because continuous functions equal almost everywhere on the open
+set agree on its closure. We obtain joint smoothness, including
+the initial time. The zero trace on $H^1_0$ gives the pointwise
+boundary value. The equation holds pointwise in $\Omega$ by
+continuity, with $Au=-\Delta u$ and coefficient exactly
+$1+\int_\Omega|\nabla u|^2\,dx$ by \eqref{eq:formpower}.
+The same estimates give smooth representatives of the terminal
+pair, both zero on the boundary. Formula~\eqref{eq:formpower}
+identifies the weak and strong energy topologies, and the spectral
+powers give precisely the norms in \eqref{eq:domainrate}.
+
+Any competing classical solution smooth on each compact closed
+cylinder also has time derivatives vanishing on the lateral
+boundary, by differentiation there. Its displacement and velocity
+are in $H^2\cap H^1_0$ and their negative Laplacians are smooth as
+$L^2$-valued paths, by differentiation on compact cylinders. Thus
+the comparison in Theorem~\ref{thm:spectral} applies to it, with
+no assumption on its spectral support. Equality in $L^2$ gives
+equality throughout the closed spatial domain. Existence on a
+longer interval would give strong convergence at $T$, which
+proves maximality.
+\end{proof}
+
+\subsection{The formal proof on a domain}\label{sec:formal}
+The Lean entries are \texttt{Kirchhoff.spectral\_blowup} and
+\texttt{Kirchhoff.domain\_blowup}. The intermediate result
+\texttt{Kirchhoff.dirichlet\_spectral\_blowup} uses only openness,
+boundedness, nonemptiness and $d>0$. The last geometric hypothesis
+in Theorem~\ref{thm:domain} says that near each boundary point
+the open set is the positive side of a smooth defining function
+with nonzero differential there. The implicit function theorem
+gives a signed graph in a coordinate direction. In the interior
+one uses a small ball and a constant graph outside the ball.
+
+\paragraph{From the certificate to the spectrum.}
+The proof of \texttt{Kirchhoff.RealModes.modal\_blowup} uses the
+same four connections and finite matching as the string proof.
+In the normalized equations the two right sides for index $n$
+use $\gamma_n$, with $n+1$ reserved as a comparable weight in
+the summability estimates. The default choice $\gamma_n=n+1$
+recovers the sine series. In the Hilbert statement a power on the
+positive pure point subspace is defined by closing the linear span
+of the pairs $(v,r^{2s}v)$ with $Av=r^2v$, $r>0$. The proof
+establishes single-valuedness and agreement with any closed
+operator having these eigenpairs. It also verifies the successive
+power identities in the graph of the given $A$. On the domain
+the proof constructs the full real basis from the compact form
+inclusion and identifies all the powers with the diagonal
+multipliers. It checks the half-power identity with the Euclidean
+gradient of the actual representative.
+
+\paragraph{Local estimates in the formal proof.}
+For \eqref{eq:physicalseries} one only needs bounds on each
+derivative of a normalized eigenfunction that grow at most
+polynomially in its frequency. The formal proof derives these
+bounds directly. We describe the steps to clarify the relation to
+\eqref{eq:ellipticbound}.
+
+In a patch with boundary graph $x_i=g(x)$, where $g$ is independent
+of $x_i$, write $N=\partial_i$,
+$b_j=\partial_j g$ for $j\ne i$, $b_i=-1$ and
+$T_j=\partial_j+b_j N$. Thus $T_i=0$ and $[N,T_j]=0$.
+For $j\ne i$ put
+\[
+ \Phi_h(x)=x+h e_j+\bigl(g(x+h e_j)-g(x)\bigr)e_i .
+\]
+This shear preserves volume and the signed height above the graph.
+Choose a smooth cutoff $a$ supported inside the chart, equal to one
+on a smaller patch. For small $|h|>0$ the operators
+\[
+ D_h v=a(v\circ\Phi_h-v)/h,\qquad
+ D_h^*v=((av)\circ\Phi_{-h}-av)/h
+\]
+preserve $V=H^1_0(\Omega)$ and are adjoint in $L^2$.
+Here functions are extended by zero for the compositions.
+Moreover $D_h v\to aT_jv$ in $L^2$ by integration along the shear
+on test functions and density in $V$.
+
+Let $B$ be a finite sum of integral pairings of derivatives of order
+zero or one in each factor, with smooth coefficients constant outside
+compact sets. The limit
+\[
+ C_B(v,z)=\lim_{h\to0}\bigl(B(D_hv,z)-B(v,D_h^*z)\bigr)
+\]
+exists for $v,z\in V$ and belongs to the same class.
+Indeed the leading differences on the two factors cancel by adjointness.
+Differentiating the shear leaves a difference quotient of $\partial_k g$
+times a translated first derivative. Differentiating the cutoff leaves
+a difference quotient of a zeroth-order factor, or the adjoint difference
+of a product of that factor with a derivative of the cutoff.
+Commuting the remaining coefficients through a difference leaves only
+their own difference quotients. These terms converge by strong continuity
+of pullback in $L^2$, the first-order convergence above and uniform
+convergence of the coefficient quotients on the relevant compact sets.
+
+Give $V$ its full graph inner product $G$. A normalized eigenfunction
+of frequency $\nu$ satisfies the first instance of
+\[
+ G(v,z)=(1+\nu^2)(v,z)_{L^2}+\sum_l B_l(v_l,z),
+\]
+where the sum is initially empty and the $v_l$ are lower-order terms.
+Suppose the lower-order terms have already been differentiated, with
+$D_h v_l\rightharpoonup v_l'$ in $V$. Testing at $D_h^*z$ shows that
+$G(D_hv,z)$ tends to
+\[
+ (1+\nu^2)(aT_jv,z)_{L^2}
+ + C_G(v,z)+\sum_l\{B_l(v_l',z)-C_{B_l}(v_l,z)\}.
+\]
+This is a bounded functional on $V$. Its Riesz representative is the
+weak $V$-limit of $D_hv$ and equals $aT_jv$ in $L^2$.
+The resulting equation has the same form. All its coefficients are
+independent of the eigenfunction except for the displayed spectral
+factor, so induction from $\|v\|_V^2=1+\nu^2$ for the normalized
+eigenfunction gives polynomial bounds for each tangential word in $V$.
+
+Write $f$ for the original eigenfunction. On the smaller patch let
+$M$ be generated by $T^w f$ and $NT^w f$ for all words $w$ under
+addition, smooth spatial multiplication and multiplication by scalars
+polynomially bounded in $\nu$. Its elements have polynomial $L^2$
+bounds and $T_jM\subset M$. In distributions,
+\[
+ b_j^2N^2 f=\partial_j^2f+(\partial_j b_j)Nf+
+ b_j T_j Nf-\partial_j T_j f.
+\]
+Summing and using $\Delta f=-\nu^2f$ puts $N^2f$ in $M$, since
+$\sum_j b_j^2\ge1$. Commutation gives $N^2 T^w f\in M$ for every $w$.
+Hence $NM\subset M$, so every coordinate derivative of every order
+belongs to $M$. This proves the local bounds also for $d=1$, where
+there are no nonzero tangential fields.
+
+\paragraph{Representatives on closed patches.}
+On a smaller patch choose a smooth unit-mass kernel $\phi$ with
+compact support in a small inward cone. The graph condition and a
+local Lipschitz bound on $g$ allow one to choose $\delta>0$ so that
+$z+s\operatorname{supp}\phi$ stays inside the original open patch
+for $0<s\le1$ whenever $z$ is within $\delta s$ of the smaller
+closed patch. For a local weak derivative $h$ write
+\[
+ F(s,z)=\int \phi(w)h(z+sw)\,dw .
+\]
+Spatial differentiation averages the corresponding weak derivatives.
+Scale differentiation sums averages of $\partial_i h$ with kernels
+$w_i\phi(w)$. These identities follow by testing against the
+translated dilates. The same argument applies with any fixed
+monomial times $\phi$.
+
+The $L^1$ bounds give $F(t^2,z)=O(t^{-2d})$, with constants
+polynomial in the frequency. If all such averages are
+$O(t^{-k-1})$, differentiation in $t$ gives $O(t^{-k})$ by
+the factor $2t$ in the scale derivative. At a center allowed at
+scale $t^2$, the segment of scales from $t^2$ to $1$ remains
+admissible. The mean value inequality improves the bound on
+the average to $O(t^{-k})$. After $2d$ iterations all averages
+are bounded, including the averages representing the first two
+scale derivatives and the required spatial derivatives.
+Consequently $F(s,\cdot)$ converges uniformly on the closed patch
+as $s\downarrow0$. Lebesgue differentiation identifies the limit
+with $h$ almost everywhere in the interior.
+
+Use $F-s\partial_s F$ to identify the derivatives on the closure.
+Its scale derivative is $-s\partial_s^2F$, so the error at each
+endpoint of a chord is $O(s^2)$. Its spatial Hessian is bounded
+throughout the tube, and its gradient converges to the indicated
+limits for the first derivatives. For two nearby closed-patch
+points $x,y$, take $s=2|x-y|/\delta$. Taylor's estimate along
+the chord now gives the relative Fr\'echet derivative of the limit.
+Applying this at every order, gluing by interior equality and taking
+a finite cover gives simultaneous smooth representatives and
+uniform polynomial bounds on their derivatives.
+
+The zero extension of every form vector has bounded first
+difference quotients in $L^2$. A nonzero continuous boundary
+value would give a jump across a fixed piece of the local graph.
+Translating normally to the graph base through a distance $h$
+would then give a squared $L^2$ difference bounded below by
+a positive multiple of $|h|$, contradicting the $O(h^2)$ bound.
+Interior testing identifies the classical negative Laplacian.
+These steps give the pointwise eigenfunctions used for
+reconstruction. All mixed derivative series converge on compact
+closed cylinders by the Gaussian bounds. Differentiation of the
+series on nonconvex patches can use two short segments through a
+common inward translate, of total length bounded by a fixed
+multiple of the distance between their endpoints.
+
+\paragraph{Comparison with arbitrary smooth solutions.}
+The formal proof also verifies the form condition for a competitor
+directly. For a smooth function $v$ vanishing on the boundary take
+$v_n=v(1-\eta(nv))$, where $\eta$ is smooth, compactly supported
+and one near zero. These functions have compact support in $\Omega$.
+Their gradients converge in $L^2$ by dominated convergence, since
+$1-\eta(nv)-nv\eta'(nv)$ is uniformly bounded and has a pointwise
+limit. Testing in the interior identifies the limit with $\nabla v$.
+The Dirichlet form identity follows by density. This argument also
+applies to the velocity, so comparison requires only the pointwise
+equation, smoothness and the boundary and initial data.
+
+\paragraph{Version and verification.}
+Version 2 extends the interval construction to real spectra and
+smooth bounded domains. Theorems~\ref{thm:approximation},
+\ref{thm:weak} and~\ref{thm:separation} retain their interval
+hypotheses. In particular the exact frequency ratio $5:18$ of
+Theorem~\ref{thm:separation} is not a condition on $\Omega$.
+The \href{https://github.com/x-jn/kirchhoff-blowup}{accompanying repository}
+contains the Lean sources, certificates and reproduction instructions.
+The development uses Lean 4.37.1 and the Mathlib revision locked
+in \texttt{lake-manifest.json}. The default \texttt{lake build}
+includes both new results. The command \texttt{sh scripts/verify.sh}
+also checks the two numerical integrations, audits the axioms and
+requests independent kernel checks.
+
+\clearpage
 \appendix
 \section{Slow passage by block matching}\label{app:blocks}
 
@@ -2547,6 +3789,24 @@ its own use \texttt{sh regression/alt/run.sh}. Its event window has
 half-width less than $1/128$, so the first-return argument in Section~\ref{sec:words}
 applies unchanged.
 
+\paragraph{Reproducing the calculations.}
+Run \texttt{sh regression/all.sh} from the accompanying repository
+with a C++17 compiler, the GMP development libraries including the
+C++ interface, and Python~3.8 or later. The command builds both
+integrators and regenerates the endpoint tables from \texttt{nodes}
+and \texttt{frames}. It runs serially by default. Set
+\texttt{OPENMP=1} to enable parallel integration on systems with
+OpenMP support. Both rational checks and the comparisons in
+Section~\ref{sec:alttests} use the fresh integrations. The
+rational inputs and the integration routines belong to the
+accompanying certificate. No tables or code from the cited works
+enter these computations.
+
+The finite computations concern the planar returns and the four
+intervals in Proposition~\ref{prop:words}. The transfer and limiting
+arguments are analytic. They require no explicit numerical choice
+of the final detuning, waiting lengths, Fourier data or blow-up time.
+
 \subsection{Equations and alternative integral identities}\label{sec:altcolumns}
 
 Write $X=(x,y)$, $D=\operatorname{diag}(1,18/5)$ and use
@@ -2684,7 +3944,7 @@ $100R_*$ in $y$. All ten altered tests fail. These controls and the
 comparisons are diagnostic. The two integrations establish the same
 four open intervals in Proposition~\ref{prop:words} from shared
 input data, the same mathematical model and the GMP library.
-\clearpage
+
 \subsection{A longer real step for the same return boxes}\label{sec:longer}
 
 The center image enters the mixed tests divided by $R_*$, whereas the
@@ -2758,7 +4018,7 @@ the arithmetic into shorter calculations without changing the step
 recurrence. The two full integrations in Section~\ref{sec:flow}
 and Sections~\ref{sec:altcolumns}--\ref{sec:alttests} remain
 separate checks.
-\clearpage
+
 \section{Bounded laws and prescribed energies}\label{app:laws}
 
 \begin{corollary}[A bounded law]\label{cor:bounded}
@@ -2792,8 +4052,7 @@ regularity.
 The Lean theorem
 \texttt{Kirchhoff.bounded\_law\_blowup} proves Corollary~\ref{cor:bounded}. Theorem~\ref{thm:prescribed}
 below is a separate analytic result outside the scope of the
-accompanying Lean proof. A prescribed constitutive function requires
-separate hypotheses.
+accompanying Lean proof. The hypotheses on a prescribed constitutive function matter.
 For example, a constant positive coefficient conserves every
 polynomially weighted modal energy. The following conditional result
 uses a two-mode input for the prescribed law at the prescribed energy.
@@ -2819,6 +4078,23 @@ energy-space limit and with divergence of every higher spectral norm
 as in Theorem~\ref{thm:classical}.
 \end{theorem}
 
+For comparison, Definition~2.1 of~\cite{map} asks for exponential
+decay at the two ends of an unforced connection. Here we require
+hyperbolicity and transversality on the fixed energy surface.
+The profiles in~\cite[Theorem~1.1]{bill} illustrate these stronger
+hypotheses. For each admissible choice of parameters their law is
+a positive constant plus two smooth, compactly supported peaks,
+hence bounded and uniformly positive on $[0,\infty)$. In the
+notation of~\cite[eqs.~(1.1)--(1.5)]{bill}, put
+\[
+ r=\sqrt{\nu},\qquad
+ (x_1,v_1)=(x,x'),\qquad (x_2,v_2)=(r y,y').
+\]
+Then $x_1^2+x_2^2=x^2+\nu y^2$ and the doubled energy is
+$E_0=2H=1/2$. This invertible change of variables preserves the
+fixed-energy section dynamics. This example plays no role in
+the proof of Theorem~\ref{thm:classical}.
+
 \begin{proof}
 We adapt Section~\ref{sec:generationproof} while retaining the Dirichlet spectrum, so that
 frequency one and the rounded higher frequencies are available.
@@ -2830,9 +4106,10 @@ Use the reference law and reference doubled energy
  \bar M(s)=M_0(b_0+s)-M_0(b_0),\qquad
  \bar E=E_0-M_0(b_0)-g_0>0.
 \]
-Hyperbolicity and the transverse connection persist by local
-continuation in the fixed-energy charts, including the small change
-in energy. The physical system will have one additional oscillator
+The same parameter argument as in Section~\ref{sec:persistence},
+now with parameters $b_0,g_0$, continues the periodic orbits and
+their transverse connection on the varying energy surfaces.
+The physical system will have one additional oscillator
 of frequency one. Use $B=b_0,G=g_0$ in the offset equations with
 $\bar m,\bar M,\bar E$. Then the coefficient is exactly $m_0(S)$ and
 the physical doubled energy is exactly $E_0$.
@@ -2879,7 +4156,7 @@ the ordinary labels strictly below $N$ are exactly
 The marked label $N$ is excluded. It has $x_N^*=0$ and
 $(v_N^*)^2=\bar E$ by the energy relation. The passive set on the
 last edge also excludes $N-1$, so restricting these sums to that set
-costs at most $R_{N-1}^2=o(\delta_{N-1}^2)$ in the sum of the two
+costs at most $2R_{N-1}^2=o(\delta_{N-1}^2)$ in the sum of the two
 absolute errors, as required in \eqref{eq:genfreeze}.
 
 The finite evolution has $S$ in a compact interval by strict
@@ -2916,6 +4193,14 @@ self-map of a nonempty compact convex subset of a finite-dimensional
 normed space has a fixed point.
 
 \paragraph{A finite incidence argument.}
+We use Scarf's combinatorial lemma in the finite-order formulation
+of Ivanov~\cite[\S1, Lemmas~2--3 and Theorem~8, and \S3,
+pp.~11--12]{ivanov}. Our boundary points encode the initial columns of Scarf's ordered
+array~\cite[pp.~58--59, Lemma~2]{scarf}. Its unique replacement
+rule pairs completions along an interior face. We count incidences modulo two and then use
+an arbitrary finite net in place of the simplex grid
+of~\cite[\S2, Theorem~10]{ivanov}.
+
 Let $I$ be a set of $n\ge1$ labels and $V$ a finite nonempty set.
 Give each point of $V$ one label and a real score for every $i\in I$.
 Order the points by increasing score for each $i$, breaking ties
@@ -2987,15 +4272,118 @@ by $j$. The normalizing sum is positive by the cover. At a fixed
 point of this simplex map the barycenter $\sum_i p_i a_i$ lies
 within $r$ of its image, by convexity of the ball. Letting $r$
 tend to zero and using compactness proves the assertion.
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
-\begin{thebibliography}{2}
-\small\raggedright
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{.25em}
 \bibitem{map} M. Ghisi and M. Gobbino.
 \emph{A road map to the blow-up for a Kirchhoff equation with external force}.
-\href{https://arxiv.org/abs/2211.06711}{arXiv:2211.06711}.
+Nonlinearity \textbf{37} (2024), no.~1, 015012, 26~pp.
+\href{https://doi.org/10.1088/1361-6544/ad0e1c}{doi:10.1088/1361-6544/ad0e1c}.
+\href{https://arxiv.org/abs/2211.06711v1}{arXiv:2211.06711v1}.
+
 \bibitem{bill} M. Ghisi and M. Gobbino.
 \emph{Billiards, Refraction, and Blow-Up for Kirchhoff Equations}.
-\mbox{\href{https://arxiv.org/abs/2609.14502}{arXiv:2609.14502}}.
+Preprint, 13 September 2026.
+\href{https://arxiv.org/abs/2609.14502v1}{arXiv:2609.14502v1}.
+
+\bibitem{ap96} A. Arosio and S. Panizzi.
+\emph{On the well-posedness of the Kirchhoff string}.
+Trans. Amer. Math. Soc. \textbf{348} (1996), no.~1, 305--330.
+\href{https://doi.org/10.1090/S0002-9947-96-01532-2}{doi:10.1090/S0002-9947-96-01532-2}.
+
+\bibitem{gap} M. Ghisi and M. Gobbino.
+\emph{Global solutions to the Kirchhoff equation with spectral gap data
+in the energy space}.
+Nonlinear Differ. Equ. Appl. NoDEA \textbf{31} (2024), no.~4, article 48, 18~pp.
+\href{https://doi.org/10.1007/s00030-024-00933-8}{doi:10.1007/s00030-024-00933-8}.
+\href{https://arxiv.org/abs/2208.05400v1}{arXiv:2208.05400v1}.
+
+\bibitem{SilvestreSQG} L. Silvestre.
+\emph{Formation of singularities for the surface quasi-geostrophic equation}.
+Preprint, 14 December 2026.
+\href{https://hexagonmath.org/2612.02082v1}{Hexagon 2612.02082v1}.
+
+\bibitem{XuGSQG} J. Xu.
+\emph{Finite time singularities for the generalized surface
+quasi-geostrophic equations between Euler and SQG}.
+Preprint, 25 December 2026.
+\href{https://hexagonmath.org/2612.07945v1}{Hexagon 2612.07945v1}.
+
+\bibitem{Zgliczynski} P. Zgliczy\'nski.
+\emph{$C^1$ Lohner Algorithm}.
+Found. Comput. Math. \textbf{2} (2002), no.~4, 429--465.
+\href{https://doi.org/10.1007/s102080010025}{doi:10.1007/s102080010025}.
+\href{https://ww2.ii.uj.edu.pl/~zgliczyn/papers/ks/c1lohner.pdf}{Author's version}.
+
+\bibitem{AbbondandoloMajer} A. Abbondandolo and P. Majer.
+\emph{On the global stable manifold}.
+Studia Math. \textbf{177} (2006), no.~2, 113--131.
+\href{https://doi.org/10.4064/sm177-2-2}{doi:10.4064/sm177-2-2}.
+
+\bibitem{Robbin} J. W. Robbin.
+\emph{Stable manifolds of semi-hyperbolic fixed points}.
+Illinois J. Math. \textbf{15} (1971), no.~4, 595--609.
+\href{https://doi.org/10.1215/ijm/1256052514}{doi:10.1215/ijm/1256052514}.
+
+\bibitem{almost} M. Ghisi and M. Gobbino.
+\emph{Almost global existence for Kirchhoff equations around global
+solutions}. SIAM J. Math. Anal. \textbf{56} (2024), no.~2, 1936--1958.
+\href{https://doi.org/10.1137/23M1556393}{doi:10.1137/23M1556393}.
+\href{https://arxiv.org/abs/2302.09873v1}{arXiv:2302.09873v1}.
+
+\bibitem{poho} L. Campos, R. Killip and M. Vi\c{s}an.
+\emph{Existence and equicontinuity of solutions to the
+Kirchhoff--Pohozaev wave equation}.
+\href{https://arxiv.org/abs/2608.25047v1}{arXiv:2608.25047v1} (2026).
+
+\bibitem{ggstable} M. Ghisi and M. Gobbino.
+\emph{Stability of simple modes of the Kirchhoff equation}.
+Nonlinearity \textbf{14} (2001), no.~5, 1197--1220.
+\href{https://doi.org/10.1088/0951-7715/14/5/314}{doi:10.1088/0951-7715/14/5/314}.
+
+\bibitem{ggunstable} M. Ghisi and M. Gobbino.
+\emph{Unstable simple modes for a class of Kirchhoff equations}.
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{10} (2001), no.~4, 639--658.
+\href{https://doi.org/10.5802/afst.1006}{doi:10.5802/afst.1006}.
+
+\bibitem{cw96} T. Cazenave and F. B. Weissler.
+\emph{Unstable simple modes of the nonlinear string}.
+Quart. Appl. Math. \textbf{54} (1996), no.~2, 287--305.
+\href{https://doi.org/10.1090/qam/1388017}{doi:10.1090/qam/1388017}.
+
+\bibitem{bggh} P. Baldi, F. Giuliani, M. Guardia and E. Haus.
+\emph{Effective chaos for the Kirchhoff equation on tori}.
+Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{42} (2025),
+no.~2, 281--330.
+\href{https://doi.org/10.4171/AIHPC/110}{doi:10.4171/AIHPC/110}.
+\href{https://arxiv.org/abs/2303.00688v1}{arXiv:2303.00688v1}.
+
+\bibitem{ivanov} N.~V. Ivanov.
+\emph{Beyond Sperner's lemma}.
+\href{https://arxiv.org/abs/1902.00827v2}{arXiv:1902.00827v2} (2022).
+
+\bibitem{scarf} H.~E. Scarf.
+\emph{The Core of an N Person Game}.
+Econometrica \textbf{35} (1967), no.~1, 50--69.
+\href{https://doi.org/10.2307/1909383}{doi:10.2307/1909383}.
+
+\bibitem{Teschl} G. Teschl.
+\emph{Mathematical Methods in Quantum Mechanics. With Applications to
+Schr\"odinger Operators}, 2nd ed.
+Graduate Studies in Mathematics \textbf{157},
+Amer. Math. Soc., Providence, RI, 2014.
+\href{https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf}{Author's online edition}.
+
+\bibitem{HunterPDE} J.~K. Hunter.
+\emph{Notes on Partial Differential Equations}.
+University of California, Davis, revised 18 June 2014.
+\href{https://math.ucdavis.edu/~hunter/pdes/pde_notes.pdf}{Lecture notes}.
+
+\bibitem{CZY} D. Chen, T. Zheng and H. Yang.
+\emph{Estimates of the gaps between consecutive eigenvalues of Laplacian}.
+Pacific J. Math. \textbf{282} (2016), no.~2, 293--311.
+\href{https://doi.org/10.2140/pjm.2016.282.293}{doi:10.2140/pjm.2016.282.293}.
 \end{thebibliography}
 \end{document}

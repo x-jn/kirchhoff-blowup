@@ -18,6 +18,8 @@ clock, and signed limiting sections in the finite matching construction.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.CutAssembly
 
 open Set Filter Factors MarkTemplates Modal Modal.Mark
@@ -28,7 +30,7 @@ variable {a f g β E d D μ : ℝ} {y : Key → Pair} {T : Key → ℝ}
 
 /-- Solve on the actual selected coefficients, retaining the same
 frequency domain for every residue and every finite truncation. -/
-theorem ReturnsOn.physicalInputs (h : ReturnsOn a f g β E V y T B)
+theorem ReturnsOn.physicalInputs [Grid] (h : ReturnsOn a f g β E V y T B)
     (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     (hframe : ∀ r, (P r).b.frame = CutFrame.frame r)
     (hb : Bounds P d D) (hμ : 0 < μ) (hμ' : ∀ r, μ ≤ (P r).μ) :
@@ -52,7 +54,7 @@ theorem ReturnsOn.physicalInputs (h : ReturnsOn a f g β E V y T B)
 
 /-- Only the four nominal connections and their physical marked returns
 are needed here. Hyperbolicity is tested at the nominal frequencies. -/
-theorem nominal_blowup (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
+theorem nominal_blowup [Grid] (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (ha : 1 < a) (hf : 0 < f) (hfg : f < g)
     (h : ReturnsOn a f g β E V y T B)
     (N : (r : Fin 4) → NominalEdge a f g β E y T r)
@@ -60,7 +62,7 @@ theorem nominal_blowup (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
     (ho : IsOpen V) (hh : ∀ r d i, (key a d (Profile.nominal a f g r)).2 i ≠ 0)
     (hB : ∀ r d i, MarkedFrames.Block
       (Cut.endpointTable β E a r (pair r) B y d (nominalRates a f g r) i)) :
-    StrengthenedBlowup β E := by
+    CascadeLimit β E := by
   have ha' := zero_lt_one.trans ha
   obtain ⟨P,hP⟩ := continue_system N ha' h.near h.continuous h.duration h.section_mem h.returns
   have hframe' : ∀ r, (P r).b.frame = CutFrame.frame r := fun r => by

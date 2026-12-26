@@ -17,6 +17,8 @@ the box and all admissible integer magnifications.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Frequencies
 
 open Filter
@@ -57,14 +59,14 @@ namespace Admissible
 variable (h : Admissible R Ω)
 include h
 
-theorem rho_pos (ha : 0 < a) (j : ℕ) (i : Label) : 0 < ρ R Ω a j i := by
+theorem rho_pos [Grid] (ha : 0 < a) (j : ℕ) (i : Label) : 0 < ρ R Ω a j i := by
   have hR := h.pos
   have hω := h.positive i
   unfold ρ
   positivity
 
 /-- Reciprocal-frequency bound used in the high-frequency past. -/
-theorem past_bound (ha : 0 < a) (hL : 0 < L) {i : Label} {j : ℕ}
+theorem past_bound [Grid] (ha : 0 < a) (hL : 0 < L) {i : Label} {j : ℕ}
     (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1) (hj : j ≤ i.1) :
     (ρ R Ω a j i)⁻¹ ≤ scaleBound L U * (a⁻¹) ^ (i.1 - j) := by
   have hb := (h.scaled_shape ha j i hl hu).1
@@ -75,7 +77,7 @@ theorem past_bound (ha : 0 < a) (hL : 0 < L) {i : Label} {j : ℕ}
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
 
 /-- Direct frequency bound used in the low-frequency future. -/
-theorem future_bound (ha : 0 < a) {i : Label} {j : ℕ}
+theorem future_bound [Grid] (ha : 0 < a) {i : Label} {j : ℕ}
     (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1) (hj : i.1 ≤ j) :
     ρ R Ω a j i ≤ scaleBound L U * (a⁻¹) ^ (j - i.1) := by
   refine (h.scaled_shape ha j i hl hu).2.trans ?_
@@ -83,7 +85,7 @@ theorem future_bound (ha : 0 < a) {i : Label} {j : ℕ}
   exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
 /-- The high-frequency action estimate is valid outside the chosen past band. -/
-theorem high_past (ha : 1 < a) (hL : 0 < L) (width : Width a α L U M C K)
+theorem high_past [Grid] (ha : 1 < a) (hL : 0 < L) (width : Width a α L U M C K)
     {i : Label} {j : ℕ} (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1)
     (hj : j + K ≤ i.1) :
     2 * M ^ 4 ≤ ρ R Ω a j i := by
@@ -99,7 +101,7 @@ theorem high_past (ha : 1 < a) (hL : 0 < L) (width : Width a α L U M C K)
 
 /-- Positive lower and upper bounds for all frequencies within a fixed number
 of generations of the edge. This compact interval can grow with the width. -/
-theorem near_bound (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
+theorem near_bound [Grid] (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     {i : Label} {j : ℕ} (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1)
     (hj : j ≤ i.1 + K) (hi : i.1 ≤ j + K) :
     L / 2 * (a⁻¹) ^ K ≤ ρ R Ω a j i ∧ ρ R Ω a j i ≤ (3 * U / 2) * a ^ K := by
@@ -115,7 +117,7 @@ theorem near_bound (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     exact pow_le_pow_right₀ ha hi
 
 /-- Uniform bounds for active frequencies, with no dependence on the width. -/
-theorem active_bound (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
+theorem active_bound [Grid] (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     {i : Label} {m : ℕ} (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1)
     (hi : i ∈ activeAt m) :
     L / 2 ≤ ρ R Ω a (m / 4) i ∧ |ρ R Ω a (m / 4) i| ≤ 3 * U / 2 * a := by
@@ -131,7 +133,7 @@ theorem active_bound (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     exact pow_le_pow_right₀ ha (by omega)
 
 /-- The comparison constant for all slow labels can be fixed at the outset. -/
-theorem slow_bound (ha : 1 ≤ a) (hU : 0 < U) {i : Label} {j : ℕ}
+theorem slow_bound [Grid] (ha : 1 ≤ a) (hU : 0 < U) {i : Label} {j : ℕ}
     (hl : L * a ^ i.1 ≤ Ω i) (hu : Ω i ≤ U * a ^ i.1) (hj : i.1 ≤ j) :
     |ρ R Ω a j i| ≤ 3 * U / 2 := by
   have ha0 := zero_lt_one.trans_le ha

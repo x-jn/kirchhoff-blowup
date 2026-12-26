@@ -23,7 +23,8 @@ namespace Kirchhoff.Terminal.Approximation
 open Set Filter Duration Analysis.Limit
 open scoped Topology NNReal
 
-variable {β E : ℝ} (P : Approximation β E)
+set_option linter.concreteInstances false
+variable [G : Grid] {β E : ℝ} (P : Approximation β E)
 
 /-- Extract the offsets and durations, then extract both coordinates at once
 in the compact-open topology on each fixed frequency. -/
@@ -147,7 +148,7 @@ theorem majorants :
     obtain ⟨M, hM, h⟩ := both τ hτ k
     exact ⟨M, hM, h.mono fun _ hN t ht n => (hN t ht n).2⟩
 
-/-- Every real spectral weight converges on every compact initial interval. -/
+/-- The moments for every real power of the counting weight converge on compact initial intervals. -/
 theorem weighted {τ : ℝ} (hτ : τ ∈ Ico 0 w.T) (s : ℝ) :
     (∀ᶠ N in atTop, ∀ t ∈ Icc 0 τ,
       Summable (fun n => freq n ^ s * ((P.X (w.φ N) t n - w.x t n) ^ 2 +
@@ -158,7 +159,7 @@ theorem weighted {τ : ℝ} (hτ : τ ∈ Ico 0 w.T) (s : ℝ) :
       (fun _ => 0) atTop (Icc 0 τ) :=
   w.converges_x.weighted_pair_real w.converges_v w.majorants.1 w.majorants.2 hτ s
 
-theorem solution : ModalSolution (β - w.B) w.T w.x w.v :=
+theorem drive : Driven Grid.ν (β - w.B) w.T w.x w.v :=
   modalSolution (b := fun N => β - P.B (w.φ N)) (w.lim_B.const_sub β)
     (fun N => P.dx (w.φ N)) (fun N => P.dv (w.φ N))
     w.converges_x w.converges_v w.majorants.1 w.majorants.2
@@ -168,6 +169,7 @@ theorem energy {t : ℝ} (ht : t ∈ Ico 0 w.T) :
   energy_eq (β := β) (E := E) w.lim_B w.lim_G w.converges_x w.converges_v
     w.majorants.1 w.majorants.2 (fun N => P.energy (w.φ N)) ht
 
+omit G in
 /-- A converging sequence of times may be used for evaluation. The Lipschitz
 constant here is allowed to depend on the fixed mode under consideration. -/
 private theorem moving {Y : ℕ → ℝ → ℝ} {u : ℕ → ℝ} {t y : ℝ}
@@ -247,7 +249,7 @@ theorem escapes : Escape.Escapes (𝓝[<] w.T) w.x w.v (E / 2) := by
 theorem witness : P.Witness w where
   pos := w.pos
   coeff_pos := w.coeff_pos
-  solution := w.solution
+  drive := w.drive
   energy := fun _ ht => w.energy ht
   active := fun _ ht => (w.generation_bounds (Ico_subset_Icc_self (generation_mem w.sum ht))).1
   passive := fun _ ht => (w.generation_bounds (Ico_subset_Icc_self (generation_mem w.sum ht))).2
@@ -340,5 +342,14 @@ theorem limit_packets {L : ℕ} (e : ℕ → ℕ → Fin L → ℝ)
   filter_upwards [w.strict.tendsto_atTop.eventually (eventually_gt_atTop j)] with N hN
   exact hp _ _ hN r _ ⟨le_max_left _ _,
     max_le (le_add_of_nonneg_right (he _ _ _)) (min_le_right _ _)⟩
+
+end Kirchhoff.Terminal.Approximation
+
+namespace Kirchhoff.Terminal.Approximation
+
+/-- Specialization of the limit to positive integer frequencies. -/
+theorem Extraction.solution {β E : ℝ} {P : @Approximation Grid.sine β E} (w : P.Extraction) :
+    ModalSolution (β - w.B) w.T w.x w.v :=
+  Driven.sine w.drive
 
 end Kirchhoff.Terminal.Approximation

@@ -19,6 +19,8 @@ the box and the observation time.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.TrialArc
 
 open Trial ShortArcs Modal Set Filter
@@ -252,14 +254,14 @@ private theorem bounds_of_frozen (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 ≤ a) (h
 variable {Ω : Label → ℝ} {S : ℕ}
 
 /-- Integer frequencies with generation times scaled by `S * a^j`. -/
-theorem rate_eq (a : ℝ) (hΩ : Frequencies.Admissible S Ω)
+theorem rate_eq [Grid] (a : ℝ) (hΩ : Frequencies.Admissible S Ω)
     (s : Node N w) (i : Mode N) :
-    rates (fun i => freq (hΩ.embedding i.val)) (fun j => S * a ^ j) s i =
+    rates (fun i => Grid.ν (hΩ.embedding i.val)) (fun j => S * a ^ j) s i =
       Frequencies.ρ S Ω a (gen s) i.val := by
   rw [rates, hΩ.freq_embedding]
   rfl
 
-private theorem rate_error (ha : 0 < a) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
+private theorem rate_error [Grid] (ha : 0 < a) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
     {ζ : ℝ} (hζ : Real.exp (-(2 * κ * J)) / 2 ≤ ζ)
     (hS : Real.exp (4 * κ * J) ≤ S) (hΩ : Frequencies.Admissible S Ω)
     (j : ℕ) (i : Label) :
@@ -275,7 +277,7 @@ private theorem eventually_rate (hκ : 0 < κ) {ζ : ℝ} (hζ : 0 < ζ) :
   filter_upwards [ht.eventually_le_const (show 0 < ζ * 2 by positivity)] with J hJ
   exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr hJ
 
-private theorem rounded_coord (hx : x ∈ D.box) (ha : 0 < a) (hU : 0 < U)
+private theorem rounded_coord [Grid] (hx : x ∈ D.box) (ha : 0 < a) (hU : 0 < U)
     (hR : D.R = R α J) (hc : 0 ≤ D.C) {c : ℝ} (hcc : D.C ≤ c)
     (hC : c * (3 * U / 2) ≤ C) (hρ : D.ρ = Frequencies.ρ S Ω a)
     (hΩ : Frequencies.Admissible S Ω)
@@ -305,7 +307,7 @@ private theorem eventually_small (hκ : 0 < κ) (hβ : 0 < β) (hE : 0 ≤ E)
 the table and its node are chosen. The reference margin and slow constant
 are uniform properties of the prescribed trial data. The bound on the step
 count is the one produced by the waiting window. The relative error is arbitrarily small. -/
-theorem eventually_bounds_small (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
+theorem eventually_bounds_small [Grid] (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
     (hk : κ < Real.log a / 5) (hβ : 0 < β) (hE : 0 ≤ E)
     (hm : 0 < m) (hL : 0 < L) (hU : 0 < U) (T c : ℝ) {ζ : ℝ}
     (hζ : 0 < ζ) (hζ₁ : ζ ≤ 1) :
@@ -319,7 +321,7 @@ theorem eventually_bounds_small (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
       0 ≤ D.α → 0 ≤ D.C → D.C ≤ c → x ∈ D.box → ∀ s : Node N w,
       2*m^2 ≤ Mark.margin β E 0 0 (activeMark s) (fun i => D.ref s i.val) →
       Bounds β E (3 * U / 2 * a) m T (L / 2) (ζ * δ κ J (gen s) ^ 2)
-        (fun i => freq (hΩ.embedding i.val)) (fun j => S * a ^ j) x s
+        (fun i => Grid.ν (hΩ.embedding i.val)) (fun j => S * a ^ j) x s
         (fun i => Ω i.val.val / a ^ gen s) := by
   let H₀ := 3 * U / 2 * a
   let V := 3 * U / 2
@@ -381,7 +383,7 @@ theorem eventually_bounds_small (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
 
 
 /-- The square-scale bound used in the matching equations. -/
-theorem eventually_bounds (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
+theorem eventually_bounds [Grid] (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
     (hk : κ < Real.log a / 5) (hβ : 0 < β) (hE : 0 ≤ E)
     (hm : 0 < m) (hL : 0 < L) (hU : 0 < U) (T c : ℝ) :
     ∀ᶠ J : ℕ in atTop, ∀ {N S : ℕ} {w : ℕ → ℕ} {Ω : Label → ℝ}
@@ -394,7 +396,7 @@ theorem eventually_bounds (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
       0 ≤ D.α → 0 ≤ D.C → D.C ≤ c → x ∈ D.box → ∀ s : Node N w,
       2*m^2 ≤ Mark.margin β E 0 0 (activeMark s) (fun i => D.ref s i.val) →
       Bounds β E (3 * U / 2 * a) m T (L / 2) (δ κ J (gen s) ^ 2)
-        (fun i => freq (hΩ.embedding i.val)) (fun j => S * a ^ j) x s
+        (fun i => Grid.ν (hΩ.embedding i.val)) (fun j => S * a ^ j) x s
         (fun i => Ω i.val.val / a ^ gen s) := by
   simpa only [one_mul] using
     eventually_bounds_small ha hα hκ hk hβ hE hm hL hU T c zero_lt_one le_rfl

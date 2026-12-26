@@ -106,9 +106,6 @@ theorem summable_energyDiff (hf : InDomain (1 / 2) (u t)) (hg : InDomain 0 (velo
   nlinarith only [sq_nonneg (freq n * coeff (u t) n + a n),
     sq_nonneg (coeff (velocity u t) n + b n)]
 
-/-- Each of the two energy coordinates lives in the usual real sequence space. -/
-abbrev EnergySeq := lp (fun _ : ℕ => ℝ) 2
-
 theorem mem_energySeq_iff {a : ℕ → ℝ} :
     Memℓp a 2 ↔ Summable (fun n => a n ^ 2) := by
   rw [memℓp_gen_iff (by norm_num)]

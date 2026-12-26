@@ -16,6 +16,8 @@ No flow-matching hypothesis is used here.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Trial
 
 variable {N : ℕ} {w : ℕ → ℕ} {E : Type*} [NormedAddCommGroup E]
@@ -97,7 +99,7 @@ theorem trialBounds {P : E →L[ℝ] ℝ} (hP : ∀ v, |P v| ≤ ‖v‖)
 
 /-- Instantiate the slow estimate with the rounded, time-rescaled frequencies.
 The new constant depends only on the original upper frequency bound and `D.C`. -/
-theorem rounded_trialBounds {P : E →L[ℝ] ℝ} (hP : ∀ v, |P v| ≤ ‖v‖)
+theorem rounded_trialBounds [Grid] {P : E →L[ℝ] ℝ} (hP : ∀ v, |P v| ≤ ‖v‖)
     {x : Table N w E} (hx : x ∈ D.box) {a L U : ℝ} {S : ℕ} {Ω : Label → ℝ}
     (ha : 0 < a) (hC : 0 ≤ D.C) (hρ : D.ρ = Frequencies.ρ S Ω a)
     (hΩ : Frequencies.Admissible S Ω) (hl : ∀ i : Label, L * a ^ i.1 ≤ Ω i)

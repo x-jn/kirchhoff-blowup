@@ -1,7 +1,7 @@
 module
 
 public import Kirchhoff.Analysis.Duration
-public import Kirchhoff.PDE.Series
+public import Kirchhoff.RealModes.Grid
 public import Kirchhoff.PDE.Escape
 public import Mathlib.Analysis.Calculus.MeanValue
 
@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 # Finite trajectories and the terminal compactness problem
 
 The truncation with index `N` contains `N` generations of the itinerary and
-both labels in slots 0 through `N`. All other integer frequencies carry zero.
+both labels in slots 0 through `N`. All other modes carry zero.
 We use the global finite-dimensional flow for the coordinate functions.
 Passive estimates apply only to the constructed portion of that flow.
 -/
@@ -31,9 +31,14 @@ def endSet (slot : ℕ → Finset ℕ) (N : ℕ) : Finset ℕ :=
 def packet (slot : ℕ → Finset ℕ) (j : ℕ) : Finset ℕ :=
   slot j ∪ slot (j + 1)
 
+-- The choice of the grid is local throughout the compactness argument.
+set_option linter.concreteInstances false
+variable [G : Grid]
+
 /-- Finite-system data with uniform estimates before passage to any subsequence.
 `A` is the common bound on the absolute value of either passive coordinate.
-The frequency indexing agrees with the positive Dirichlet spectrum. -/
+The differential equations use the actual frequencies `Grid.ν n`. The
+moment and tail estimates use the comparable counting weights `freq n`. -/
 structure Approximation (β E : ℝ) where
   hβ : β ∈ Ioc 0 (1/2)
   hE : E ∈ Ioc 0 1
@@ -54,9 +59,9 @@ structure Approximation (β E : ℝ) where
   duration : ∀ N j, j < N → d N j ∈ Icc (lo j) (hi j)
   stopped : ∀ N j, N ≤ j → d N j = 0
   support : ∀ N t n, n ∉ endSet slot (N+1) → X N t n = 0 ∧ V N t n = 0
-  dx : ∀ N t n, HasDerivAt (fun s => X N s n) (freq n * V N t n) t
+  dx : ∀ N t n, HasDerivAt (fun s => X N s n) (Grid.ν n * V N t n) t
   dv : ∀ N t n, HasDerivAt (fun s => V N s n)
-    (-freq n * (β - B N + modalStrain (X N) t) * X N t n) t
+    (-Grid.ν n * (β - B N + modalStrain (X N) t) * X N t n) t
   energy : ∀ N t, modalEnergy (β - B N) (X N) (V N) t =
     E + G N + β * B N - B N ^ 2 / 2
   terminal_B : ∀ N, B N = ∑ n ∈ endSet slot N, X N (Duration.start (d N) N) n ^ 2
@@ -111,7 +116,7 @@ def Extraction.T (w : P.Extraction) : ℝ := ∑' j, w.d j
 structure Witness (w : P.Extraction) : Prop where
   pos : 0 < w.T
   coeff_pos : 0 < β - w.B
-  solution : ModalSolution (β - w.B) w.T w.x w.v
+  drive : Driven Grid.ν (β - w.B) w.T w.x w.v
   energy : ∀ t ∈ Ico 0 w.T, modalEnergy (β - w.B) w.x w.v t =
     E + w.G + β * w.B - w.B ^ 2 / 2
   active : ∀ t ∈ Ico 0 w.T, let j := Duration.generation w.d t
@@ -164,6 +169,7 @@ theorem V_sq (N : ℕ) (t : ℝ) : Summable (fun n => P.V N t n ^ 2) := by
   intro n hn
   simp [(P.support N t n hn).2]
 
+omit G in
 theorem strain_nonneg (Y : ℝ → ℕ → ℝ) (t : ℝ) : 0 ≤ modalStrain Y t :=
   tsum_nonneg (fun _ => sq_nonneg _)
 
@@ -197,33 +203,32 @@ theorem component_bounds (N : ℕ) (t : ℝ) (n : ℕ) :
 over all truncations and all physical times. -/
 theorem lipschitz_X (n : ℕ) :
     ∃ L : ℝ≥0, ∀ N, LipschitzWith L (fun t => P.X N t n) := by
-  have hf : 0 ≤ freq n := by unfold freq; positivity
-  refine ⟨⟨freq n * P.bound, mul_nonneg hf P.bound_pos.le⟩, fun N =>
+  have hf : 0 ≤ Grid.ν n := (Grid.pos n).le
+  refine ⟨⟨Grid.ν n * P.bound, mul_nonneg hf P.bound_pos.le⟩, fun N =>
     lipschitzWith_of_nnNorm_deriv_le (fun t => (P.dx N t n).differentiableAt) ?_⟩
   intro t
-  change ‖deriv (fun t => P.X N t n) t‖ ≤ freq n * P.bound
+  change ‖deriv (fun t => P.X N t n) t‖ ≤ Grid.ν n * P.bound
   rw [(P.dx N t n).deriv, Real.norm_eq_abs, abs_mul, abs_of_nonneg hf]
   exact mul_le_mul_of_nonneg_left (P.component_bounds N t n).2 hf
 
 theorem lipschitz_V (n : ℕ) :
     ∃ L : ℝ≥0, ∀ N, LipschitzWith L (fun t => P.V N t n) := by
-  have hf : 0 ≤ freq n := by unfold freq; positivity
+  have hf : 0 ≤ Grid.ν n := (Grid.pos n).le
   have hb := P.bound_pos
   have hβ := P.hβ.1
-  refine ⟨⟨freq n * (β + P.bound) * P.bound, by positivity⟩, fun N =>
+  refine ⟨⟨Grid.ν n * (β + P.bound) * P.bound, by positivity⟩, fun N =>
     lipschitzWith_of_nnNorm_deriv_le (fun t => (P.dv N t n).differentiableAt) ?_⟩
   intro t
   have hc : 0 ≤ β - P.B N + modalStrain (P.X N) t :=
     by linarith [strain_nonneg (P.X N) t, (P.B_bound N).2]
-  change ‖deriv (fun t => P.V N t n) t‖ ≤ freq n * (β + P.bound) * P.bound
+  change ‖deriv (fun t => P.V N t n) t‖ ≤ Grid.ν n * (β + P.bound) * P.bound
   rw [(P.dv N t n).deriv, Real.norm_eq_abs, abs_mul, abs_mul, abs_neg, abs_of_nonneg hf,
     abs_of_nonneg hc]
   exact mul_le_mul (mul_le_mul_of_nonneg_left
     (by linarith [(P.B_bound N).1, (P.strain_bounds N t).1]) hf)
     (P.component_bounds N t n).1 (abs_nonneg _) (by positivity)
 
-/-- Distinct generation slots already force the packets past every fixed
-spectral cutoff. No quantitative lower bound on the frequencies is needed. -/
+/-- Distinct generation slots force the packets past each finite index cutoff. -/
 theorem packet_above (R : ℝ) :
     ∀ᶠ j in atTop, ∀ n ∈ packet P.slot j, R ≤ freq n := by
   have avoid (n : ℕ) : ∀ᶠ j in atTop, n ∉ packet P.slot j := by
@@ -242,6 +247,12 @@ theorem packet_above (R : ℝ) :
   have hge : r ≤ n := le_of_not_gt fun hlt => hj n (Finset.mem_range.mpr hlt) hn
   unfold freq
   linarith [show (r : ℝ) ≤ n from Nat.cast_le.mpr hge]
+
+/-- The same packets leave every bounded interval of physical frequencies. -/
+theorem packet_above_grid (R : ℝ) :
+    ∀ᶠ j in atTop, ∀ n ∈ packet P.slot j, R ≤ Grid.ν n := by
+  filter_upwards [P.packet_above (2 * R)] with j hj n hn
+  exact le_trans (by linarith [hj n hn] : R ≤ freq n / 2) (Grid.lower n)
 
 /-- Energy and a passive envelope suffice for a lower bound on the
 complementary packet, independently of its cardinality. -/
@@ -275,3 +286,12 @@ def edgeStart {L : ℕ} (d : ℕ → ℝ) (e : ℕ → Fin L → ℝ) (j : ℕ) 
 
 end Approximation
 end Kirchhoff.Terminal
+
+namespace Kirchhoff.Terminal.Approximation
+
+/-- On the sine grid the limiting equation is the classical string's modal equation. -/
+theorem Witness.solution {β E : ℝ} {P : @Approximation Grid.sine β E} {w : P.Extraction}
+    (hw : Witness w) : ModalSolution (β - w.B) w.T w.x w.v :=
+  Driven.sine hw.drive
+
+end Kirchhoff.Terminal.Approximation

@@ -15,6 +15,8 @@ frequency pair. All choices after continuation are made on this data.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Slow.Chain.Pattern
 
 open Cascade Cascade.Factors Cascade.MarkTemplates Certificate Certificate.Symbolic
@@ -36,13 +38,21 @@ theorem Prepared.endpoint_nonzero (hw : Prepared w ε) (r : Fin 4) (d : Bool) (i
 /-- The nominal edges have prescribed endpoint states and clocks. Their
 frames identify the common active axes. All perturbations, signs, periods,
 and trial parameters are subsequently chosen by the physical construction. -/
+theorem Paired.generation_limit [Grid] (D : Paired w ε) (M : Marks w ε D.endpoints)
+    (N : ∀ r : Fin 4, CutAssembly.NominalEdge
+      (dilation ε) 1 (18/5) (1/2000) (1001/2000) M.y M.T r)
+    (hframe : ∀ r, (N r).b.frame = CutFrame.frame r) :
+    CascadeLimit (1/2000) (1001/2000) := by
+  exact CutAssembly.nominal_blowup (by norm_num [Set.mem_Ioc]) (by norm_num [Set.mem_Ioc])
+    D.choices.grows one_pos (by norm_num) M.returnsOn N hframe M.isOpen
+    D.choices.endpoint_nonzero (M.endpoint_block D)
+
+/-- Specialize the common cascade to all integer sine frequencies. -/
 theorem Paired.generation_blowup (D : Paired w ε) (M : Marks w ε D.endpoints)
     (N : ∀ r : Fin 4, CutAssembly.NominalEdge
       (dilation ε) 1 (18/5) (1/2000) (1001/2000) M.y M.T r)
     (hframe : ∀ r, (N r).b.frame = CutFrame.frame r) :
-    StrengthenedBlowup (1/2000) (1001/2000) := by
-  exact CutAssembly.nominal_blowup (by norm_num [Set.mem_Ioc]) (by norm_num [Set.mem_Ioc])
-    D.choices.grows one_pos (by norm_num) M.returnsOn N hframe M.isOpen
-    D.choices.endpoint_nonzero (M.endpoint_block D)
+    StrengthenedBlowup (1/2000) (1001/2000) :=
+  (D.generation_limit M N hframe).interval
 
 end Kirchhoff.Slow.Chain.Pattern

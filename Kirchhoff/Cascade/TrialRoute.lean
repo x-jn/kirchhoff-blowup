@@ -16,6 +16,8 @@ solved on those same data.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Trial.Active
 
 open Gluing Filter
@@ -26,7 +28,7 @@ variable {K : Type*} {S : K → Type*} [∀ k, Fintype (S k)]
 
 /-- Local, pre-matching information, in the order needed to take a
 single initial index and rounded scale for the whole sequence. -/
-def LocalData (I : ∀ k, S k) (F : Maps S) (A : Derivatives S) (P Q : Periods S)
+def LocalData [Grid] (I : ∀ k, S k) (F : Maps S) (A : Derivatives S) (P Q : Periods S)
     (α μ κ B C M β E a L U l u m v r : ℝ) (b : ℕ) (p : HalfStay.Route)
     (Ω : Label → ℝ) (N J : ℕ) (w : ℕ → ℕ) {R : ℕ} (h : Frequencies.Admissible R Ω) : Prop :=
   ∃ (kind : Wiring.Edge N → K) (hc : ∀ e, Fintype.card (S (kind e)) = slotCount e.val)
@@ -34,12 +36,12 @@ def LocalData (I : ∀ k, S k) (F : Maps S) (A : Derivatives S) (P Q : Periods S
     D.ρ = Frequencies.ρ R Ω a ∧ D.C = Far.slowBound β E a U u ∧
 
     Sections I hc F A P Q p α μ κ B C M β E a L U l u m v r J Ω
-      (fun i => freq (h.embedding i.val)) (fun j => R * a^j) D τ ∧
+      (fun i => Grid.ν (h.embedding i.val)) (fun j => R * a^j) D τ ∧
     Far.Reference β E a l u m v r Ω D τ ∧ Far.Bracket β E a u v r Ω D τ t₀ ∧
     Far.CellMatch β E a b p Ω D t₀
 
 /-- Solve the full finite problem from the individual marked profiles. -/
-theorem routeInput [Finite K] (I : ∀ k, S k) (F : Maps S)
+theorem routeInput [Grid] [Finite K] (I : ∀ k, S k) (F : Maps S)
     (hp : Profiles A P Q μ) (hκ : 0 < κ) (hα : 0 < α) (hμ : α < μ)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hM : 0 ≤ M) (hl : 0 < l) (hlu : l ≤ u)
     (hm : 0 < m) (hv : 0 < v) (hr : 0 < r)

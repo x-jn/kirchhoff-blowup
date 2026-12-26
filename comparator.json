@@ -1,6 +1,16 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Kirchhoff.classical_blowup"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": [
+    "Kirchhoff.classical_blowup",
+    "Kirchhoff.approximation_and_obstruction",
+    "Kirchhoff.two_mode_separation",
+    "Kirchhoff.spectral_blowup",
+    "Kirchhoff.domain_blowup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

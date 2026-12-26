@@ -18,6 +18,8 @@ quantities are evaluated in the same source-frame convention.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.EdgeSampling
 
 open EdgeTypes Factors Modal Trial
@@ -32,7 +34,7 @@ variable {p : ℕ} [NeZero p] {σ : Type*}
   {z z' : Marks p σ} {ν B₀ H₀ : K p σ → ℝ}
 
 /-- A trial with the physical frequencies and prescribed Gaussian box. -/
-def trialData (β E a f g α κ U D : ℝ) (b : Values p) (tag : ℕ → σ)
+def trialData [Grid] (β E a f g α κ U D : ℝ) (b : Values p) (tag : ℕ → σ)
     (x : Points p σ) (z z' : Marks p σ) (J s₀ N : ℕ) (w : ℕ → ℕ) :
     Data N w Pair :=
   Reference.data I (kind_card p tag) (fun k i => x k i)
@@ -48,16 +50,16 @@ abbrev derivatives (β E a f g : ℝ) (b : Values p) (c : Cuts p σ) (x : Points
     Active.Derivatives (S (p := p) (σ := σ)) :=
   fun k => (c k).A (base β E a f g b k) (x k)
 
-theorem trialData_ref :
+theorem trialData_ref [Grid] :
     (trialData β E a f g α κ U D b tag x z z' J s₀ N w).ref = table tag x := rfl
 
-theorem trialData_reference (s : Node N w) :
+theorem trialData_reference [Grid] (s : Node N w) :
     Active.reference I (kind_card p tag)
       (trialData β E a f g α κ U D b tag x z z' J s₀ N w) s =
       x (kind p tag s.1) (Wiring.time s).val :=
   extract_table tag x s
 
-theorem trialData_along
+theorem trialData_along [Grid]
     (ho : ∀ k, (c k).Orbit (base β E a f g b k) (x k)) :
     Active.Along I (kind_card p tag) (trialData β E a f g α κ U D b tag x z z' J s₀ N w)
       (maps β E a f g b c) (derivatives β E a f g b c x) :=
@@ -107,21 +109,21 @@ theorem eventually_small_inputs (hκ : 0 < κ) (hR : 0 < R₀) :
   rw [one_mul] at h
   exact (Residual.delta_antitone hκ.le (Nat.zero_le _)).trans h
 
-theorem trialData_decay
+theorem trialData_decay [Grid]
     (hj : Reference.Joined I z z' (kind (N := N) p tag))
     (hl : Reference.Supported I z) (hr : Reference.Supported I z')
     (hx : Reference.Converges (fun k n => x k n) z z' μ B) :
     Residual.ReferenceDecay (trialData β E a f g α κ U D b tag x z z' J s₀ N w) μ B :=
   Reference.decay (kind_card p tag) hj hl hr hx
 
-theorem trialData_tails
+theorem trialData_tails [Grid]
     (hl : Reference.Supported I z) (hr : Reference.Supported I z')
     (hx : Reference.Converges (fun k n => x k n) z z' μ B) :
     Active.TailDecay I (kind_card p tag)
       (trialData β E a f g α κ U D b tag x z z' J s₀ N w) μ B :=
   Reference.tails I (kind_card p tag) hl hr hx
 
-theorem trialData_margin (hframe : ∀ k, (c k).frame = CutFrame.frame (phase k))
+theorem trialData_margin [Grid] (hframe : ∀ k, (c k).frame = CutFrame.frame (phase k))
     (hR : 0 ≤ R₀)
     (hw : ∀ k, (c k).Windows (base β E a f g b k) (x k) D m v ρ R₀)
     (s : Node N w) :

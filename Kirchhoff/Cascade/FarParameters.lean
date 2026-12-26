@@ -19,6 +19,8 @@ hold at every truncation of one fixed rounded itinerary.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Far
 
 open Trial Set Filter
@@ -98,7 +100,7 @@ def ArcEstimates (β E a κ L U u m : ℝ) (J : ℕ) (Ω : Label → ℝ)
 
 /-- One threshold works for all choices of reference data with the given
 margins. No trial system has to be matched at this stage. -/
-theorem eventually_flights (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
+theorem eventually_flights [Grid] (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
     (hk : κ < Real.log a / 5) (hβ : 0 < β) (hE : 0 ≤ E)
     (hL : 0 < L) (hU : 0 < U) (hl : 0 ≤ l) (hu : 0 < u)
     (hm : 0 < m) (hv : 0 < v) (hr : 0 < r) :
@@ -107,7 +109,7 @@ theorem eventually_flights (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
       Real.exp (4 * κ * J) ≤ S →
       ∀ p : Setup β E (activeMax a U) u a α κ L U S J Ω d,
       d.C ≤ slowBound β E a U u → Reference β E a l u m v r Ω d τ →
-      let ω := fun i : Mode N => freq (p.rounded.embedding i.val)
+      let ω := fun i : Mode N => Grid.ν (p.rounded.embedding i.val)
       let σ := fun j : ℕ => S * a^j
       ArcEstimates β E a κ L U u m J Ω ω σ d ∧
       ∃ time : Table N w Pair → Node N w → ℝ,
@@ -117,7 +119,7 @@ theorem eventually_flights (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
   filter_upwards [TrialArc.eventually_bounds ha hα hκ hk hβ hE hm hL hU u (slowBound β E a U u),
     eventually_close hκ C (half_pos hv), eventually_close hκ C
       (show 0 < L/2 * (v/2) * r by positivity)] with J hJ hclose hsmall N S w Ω d τ hs p hc h
-  let ω := fun i : Mode N => freq (p.rounded.embedding i.val)
+  let ω := fun i : Mode N => Grid.ν (p.rounded.embedding i.val)
   let σ := fun j : ℕ => S * a^j
   have hb : ArcEstimates β E a κ L U u m J Ω ω σ d := by
     intro x hx s
@@ -133,7 +135,7 @@ theorem eventually_flights (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
 /-- One concrete specification of the trial data. The waits and the integer
 scale are fixed on the entire itinerary. The omitted label and the endpoint
 estimates use only the finite reference table. -/
-structure Calibration (β E a α κ U u : ℝ) (S J : ℕ) (Ω : Label → ℝ)
+structure Calibration [Grid] (β E a α κ U u : ℝ) (S J : ℕ) (Ω : Label → ℝ)
     (d : Data N w Pair) : Prop where
   delta : d.δ = δ κ J
   alpha : d.α = α
@@ -142,7 +144,7 @@ structure Calibration (β E a α κ U u : ℝ) (S J : ℕ) (Ω : Label → ℝ)
   constant : d.C = slowBound β E a U u
   endpoints : d.EndpointBounds
 
-theorem Calibration.setup (p : Calibration β E a α κ U u S J Ω d)
+theorem Calibration.setup [Grid] (p : Calibration β E a α κ U u S J Ω d)
     (had : Frequencies.Admissible S Ω)
     (hΩ : ∀ i, L * a ^ i.1 ≤ Ω i ∧ Ω i ≤ U * a ^ i.1)
     (hw : Parameters.Waits K J w) :

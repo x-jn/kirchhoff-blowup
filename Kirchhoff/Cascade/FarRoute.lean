@@ -15,6 +15,8 @@ flight and its effect on the transfer are estimated on that window.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Far
 
 open Trial Parameters Set Filter
@@ -25,7 +27,7 @@ variable {N J K S : ℕ} {w : ℕ → ℕ} {β E a α κ L U l u m v r D₀ η :
 
 /-- The local, active input at one finite cut. The times on the reference
 are recorded separately, since that table need not belong to the trial box. -/
-def FiniteInput (β E a α κ L U l u m v r D₀ η : ℝ)
+def FiniteInput [Grid] (β E a α κ L U l u m v r D₀ η : ℝ)
     (K J N : ℕ) (w : ℕ → ℕ) (p : HalfStay.Route) (Ω : Label → ℝ)
     {S : ℕ} (h : Frequencies.Admissible S Ω) : Prop :=
   ∃ (d : Data N w Pair) (τ : Table N w Pair → Node N w → ℝ)
@@ -33,11 +35,11 @@ def FiniteInput (β E a α κ L U l u m v r D₀ η : ℝ)
     Calibration β E a α κ U u S J Ω d ∧ Reference β E a l u m v r Ω d τ ∧
     Bracket β E a u v r Ω d τ t₀ ∧ CellMatch β E a K p Ω d t₀ ∧
     SwitchDirections p e ∧ ActiveSolve β E a κ L U l u m v r D₀ η K J Ω
-      (fun i => freq (h.embedding i.val)) (fun j => S * a^j) d τ e
+      (fun i => Grid.ν (h.embedding i.val)) (fun j => S * a^j) d τ e
 
 /-- The constants for the active problem precede the first index, scale,
 waits and cut. The same data then control every point of each trial box. -/
-def RouteInput (β E a α κ L U u : ℝ) (K : ℕ)
+def RouteInput [Grid] (β E a α κ L U u : ℝ) (K : ℕ)
     (p : HalfStay.Route) (Ω : Label → ℝ) : Prop :=
   ∃ l m v r D₀ η : ℝ, 0 < l ∧ l ≤ u ∧ 0 < m ∧ 0 < v ∧ 0 < r ∧
     0 ≤ D₀ ∧ 0 < η ∧
@@ -45,7 +47,7 @@ def RouteInput (β E a α κ L U u : ℝ) (K : ℕ)
       ∀ (h : Frequencies.Admissible S Ω) (w : ℕ → ℕ), Waits K J w →
         ∀ N, 0 < N → FiniteInput β E a α κ L U l u m v r D₀ η K J N w p Ω h
 
-theorem RouteInput.sections (h : RouteInput β E a α κ L U u K p Ω)
+theorem RouteInput.sections [Grid] (h : RouteInput β E a α κ L U u K p Ω)
     (hβ : 0 ≤ β) (hE : 0 ≤ E) (ha : 1 ≤ a) (hα : 0 ≤ α)
     (hκ : 0 < κ) (hk : κ < Real.log a / 5) (hL : 0 < L) (hU : 0 < U)
     (hΩ : ∀ i, L * a ^ i.1 ≤ Ω i ∧ Ω i ≤ U * a ^ i.1) :

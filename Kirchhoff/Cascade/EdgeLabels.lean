@@ -97,7 +97,7 @@ theorem profile_equiv_kept {k : K p σ} (s : Node N w) (d : Bool)
   simpa only [axes_internal] using Trial.ProfileFlight.profileEquiv_natural
     (axes k d) s (I k) h h' j
 
-/-- A rate in the clock of the whole mark rather than the clock of the edge. -/
+/-- The rate of a retained coordinate in the common clock of the mark. -/
 theorem mode_frequency (ha : 0 < a) (f g : ℝ) (b : Values p) (tag : ℕ → σ)
     (s : Node N w) (d : Bool) (hc : chart s = edge s + d.toNat)
     (j : S (kind p tag s.1)) :

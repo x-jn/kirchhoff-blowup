@@ -16,14 +16,6 @@ namespace Kirchhoff
 
 open Set
 
-/-- A sine series with coefficients in normalized coordinates. -/
-def sineSeries (a : ℕ → ℝ) (y : ℝ) : ℝ :=
-  ∑' n, a n * sine n y
-
-/-- Displacement from frequency-weighted coefficients. -/
-def displacement (a : ℕ → ℝ) (y : ℝ) : ℝ :=
-  sineSeries (fun n => a n / freq n) y
-
 /-- Reconstruction of the displacement from the frequency-weighted modes. -/
 def reconstruct (x : ℝ → ℕ → ℝ) (t y : ℝ) : ℝ :=
   displacement (x t) y

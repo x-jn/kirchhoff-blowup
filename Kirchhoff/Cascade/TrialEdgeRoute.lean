@@ -15,6 +15,8 @@ the same constants.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.EdgeSampling
 
 open EdgeTypes Factors Modal Trial
@@ -28,7 +30,7 @@ variable {p : ℕ} [NeZero p] {σ : Type*}
   {A : ℕ → PassiveRoute.Piece} {P Q : Active.Periods (S (p := p) (σ := σ))}
 
 
-theorem routeInput [Finite σ] (h : Family β E a f g D m v ρ R₀ μ b tag c x z z' ν B₀ H₀ A P Q)
+theorem routeInput [Grid] [Finite σ] (h : Family β E a f g D m v ρ R₀ μ b tag c x z z' ν B₀ H₀ A P Q)
     (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 < a)
     (hα : 0 < α) (hκ : 0 < κ) (hk : κ < Real.log a / 5) (hμ : α < μ)
     (hL : 0 < L) (hU : 0 < U) (hm : 0 < m) (hv : 0 < v) (hρ : 0 < ρ) (hR : 0 < R₀)

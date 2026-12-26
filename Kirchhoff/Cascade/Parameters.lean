@@ -19,6 +19,8 @@ are uniform over the finite truncation and the admissible trial data.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Parameters
 
 open Filter Real Frequencies Freeze
@@ -57,7 +59,7 @@ structure Controls (a α κ β E C ε : ℝ) (Ω : Label → ℝ) (J : ℕ) : Pr
     |passive N m u - terminal N (x (4 * N) 0)| +
       |passive N m t - terminal N (v (4 * N) 0)| ≤ ε * δ κ J (m / 4) ^ 2
   scaling : ∀ S : ℕ, exp (4 * κ * J) ≤ S → Admissible S Ω ∧
-    ∀ j : ℕ, ∀ i : Label, |ρ S Ω a j i - Ω i / a ^ j| < ε * δ κ J j ^ 2
+    ∀ [Grid], ∀ j : ℕ, ∀ i : Label, |ρ S Ω a j i - Ω i / a ^ j| < ε * δ κ J j ^ 2
 
 theorem eventually_controls (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
     (hk : κ < log a / 5) (hβ : 0 < β) (hE : 0 < E) (hC : 1 ≤ C)
@@ -77,7 +79,7 @@ theorem eventually_controls (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
 theorem Controls.scale_admissible (h : Controls a α κ β E C ε Ω J) :
     Admissible (scale κ J) Ω := (h.scaling _ (scale_ge κ J)).1
 
-theorem Controls.scale_error (h : Controls a α κ β E C ε Ω J) (j : ℕ) (i : Label) :
+theorem Controls.scale_error [Grid] (h : Controls a α κ β E C ε Ω J) (j : ℕ) (i : Label) :
     |ρ (scale κ J) Ω a j i - Ω i / a ^ j| < ε * δ κ J j ^ 2 :=
   (h.scaling _ (scale_ge κ J)).2 j i
 
@@ -210,7 +212,7 @@ theorem prepare {M B : ℝ} (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
 /-- The lower bound on the initialization index can be enlarged after the
 entire schedule has been fixed as a function of that index. A single
 integer dilation and one infinite list of waits work for every cut. -/
-theorem WithWaits.realize {V : Label → ℕ → Op Phase}
+theorem WithWaits.realize [Grid] {V : Label → ℕ → Op Phase}
     (h : WithWaits a α κ β E Ω K V) :
     ∃ c : ℝ, 0 < c ∧ ∀ (v : Incoming Phase) (z : Outgoing Phase)
       (C : ℝ), 11 ≤ C → ∀ ε : ℝ, 0 < ε →

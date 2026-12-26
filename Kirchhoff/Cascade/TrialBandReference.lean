@@ -17,6 +17,8 @@ rounding error is quadratic in the scale of the trial coordinates.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Trial
 
 open Filter Set Directions Frequencies BandTransport
@@ -25,17 +27,17 @@ variable {N S K J : ℕ} {w : ℕ → ℕ} {β E a κ L U : ℝ} {Ω : Label →
   {p : HalfStay.Route} {s t : Node N w} {x : Table N w Pair}
 
 /-- The rounded frequency in the normalized variables of the step. -/
-theorem rates_eq_rounded (h : Admissible S Ω) (a : ℝ) (s : Node N w) (i : Mode N) :
-    rates (fun i => freq (h.embedding i.val)) (fun j => S * a^j) s i =
+theorem rates_eq_rounded [Grid] (h : Admissible S Ω) (a : ℝ) (s : Node N w) (i : Mode N) :
+    rates (fun i => Grid.ν (h.embedding i.val)) (fun j => S * a^j) s i =
       ρ S Ω a (gen s) i.val := by
   rw [rates, h.freq_embedding]
   rfl
 
 /-- Both rates satisfy the same band-dependent cap. -/
-theorem passive_rates (h : Admissible S Ω) (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
+theorem passive_rates [Grid] (h : Admissible S Ω) (ha : 1 ≤ a) (hL : 0 < L) (hU : 0 < U)
     (hΩ : ∀ i : Label, L * a^i.1 ≤ Ω i ∧ Ω i ≤ U * a^i.1)
     {i : Mode N} (hi : edge s ∈ bands K i.val) :
-    |rates (fun i => freq (h.embedding i.val)) (fun j => S * a^j) s i| ≤ 3 * U / 2 * a^K ∧
+    |rates (fun i => Grid.ν (h.embedding i.val)) (fun j => S * a^j) s i| ≤ 3 * U / 2 * a^K ∧
       |Ω i.val / a ^ gen s| ≤ 3 * U / 2 * a^K := by
   have hp := zero_lt_one.trans_le ha
   have hn := ((mem_bands_iff ..).mp hi).1
@@ -108,21 +110,21 @@ theorem cellFactor_nonneg (hβ : 0 ≤ β) (hE : 0 ≤ E) (ha : 0 ≤ a)
 
 /-- The comparison uses the induced duration of the actual flight. Its
 matrix can depend on every coordinate of the trial table. -/
-theorem cellComparison (h : Admissible S Ω) (ha : 1 ≤ a) (hα : 0 ≤ α)
+theorem cellComparison [Grid] (h : Admissible S Ω) (ha : 1 ≤ a) (hα : 0 ≤ α)
     (hκ : 0 < κ) (hk : κ < Real.log a / 5) (hL : 0 < L) (hU : 0 < U) (hv : 0 < v)
     (hΩ : ∀ i : Label, L * a^i.1 ≤ Ω i ∧ Ω i ≤ U * a^i.1)
     (hS : Real.exp (4*κ*J) ≤ S) (hscale : ∀ j, MarginScale β E m (δ κ J j))
     (hc : Calibration β E a α κ U u S J Ω d) (hr : Reference β E a l u m v r Ω d τ)
     (hbr : Bracket β E a u v r Ω d τ t₀) (hmatch : CellMatch β E a K p Ω d t₀) :
     CellComparison β E a κ L U l u m v r (cellFactor β E a L U u m v K) K J p Ω
-      (fun i => freq (h.embedding i.val)) (fun j => S*a^j) d τ := by
+      (fun i => Grid.ν (h.embedding i.val)) (fun j => S*a^j) d τ := by
   intro he time hf x hx s t st i hi
   have hf₁ := hf x hx s t st
   obtain ⟨lo, hi', hwin, ht, ht₀, hvel⟩ := hbr.window x hx s t st _ hf₁.window
   obtain ⟨h₁,h₂⟩ := passive_rates h ha hL hU hΩ hi
   have hη := ideal_active_lower ha hL (fun i => (hΩ i).1) s st.targetMark
   have ha' := zero_lt_one.trans_le ha
-  have hρ : |rates (fun i => freq (h.embedding i.val)) (fun j => S*a^j) s i -
+  have hρ : |rates (fun i => Grid.ν (h.embedding i.val)) (fun j => S*a^j) s i -
       Ω i.val / a ^ gen s| ≤ δ κ J (gen s)^2 := by
     rw [rates_eq_rounded]
     refine (h.scaled_delta ha' hκ hk hS _ _).trans (mul_le_of_le_one_left (sq_nonneg _) ?_)

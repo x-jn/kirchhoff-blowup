@@ -19,6 +19,8 @@ list of matrices.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade
 
 open Trial Set Filter
@@ -66,9 +68,9 @@ theorem trialArcs_action (β E : ℝ) (ω : Mode N → ℝ) (σ : ℕ → ℝ)
   rw [trialTransfer_step β E ω σ time x st i, trialArcs_step β E ω σ time x st]
   rfl
 
-theorem trialArcs_scaled (β E a : ℝ) (had : Frequencies.Admissible S Ω)
+theorem trialArcs_scaled [Grid] (β E a : ℝ) (had : Frequencies.Admissible S Ω)
     (time : Table N w Pair → Node N w → ℝ) (x : Table N w Pair) :
-    Scaled S Ω a w (trialArcs β E (fun i => freq (had.embedding i.val))
+    Scaled S Ω a w (trialArcs β E (fun i => Grid.ν (had.embedding i.val))
       (fun j => S * a^j) time x) := by
   intro s t st i
   rw [trialArcs_step _ _ _ _ _ _ st]
@@ -157,7 +159,7 @@ theorem slow_pos (β E A : ℝ) (hu : 0 < u) (U : ℝ) : 0 < slow β E A u U := 
   positivity
 
 /-- The concrete reference table and waiting counts at a given truncation. -/
-structure Setup (β E A u a α κ L U : ℝ) (S J : ℕ) (Ω : Label → ℝ)
+structure Setup [Grid] (β E A u a α κ L U : ℝ) (S J : ℕ) (Ω : Label → ℝ)
     (d : Data N w Pair) : Prop where
   rounded : Frequencies.Admissible S Ω
   lower : ∀ i, L * a ^ i.1 ≤ Ω i
@@ -171,7 +173,7 @@ structure Setup (β E A u a α κ L U : ℝ) (S J : ℕ) (Ω : Label → ℝ)
   slow_le : slow β E A u U ≤ d.C
   endpoints : d.EndpointBounds
 
-theorem Setup.nonempty (p : Setup β E A u a α κ L U S J Ω d)
+theorem Setup.nonempty [Grid] (p : Setup β E A u a α κ L U S J Ω d)
     (ha : 0 < a) (hu : 0 < u) : d.box.Nonempty := by
   apply d.box_nonempty _ _ ((slow_pos β E A hu U).le.trans p.slow_le) _ p.endpoints
   · rw [p.delta]
@@ -200,11 +202,11 @@ structure TrialBounds (β E A l u G M κ : ℝ) (K J : ℕ)
 
 /-- Passive self-mapping for every trial table. All indices in the
 boundaries and in the outgoing steps refer to the same list of transfers. -/
-theorem Uniform.propagationBounds (h : Uniform β E A u a α κ L U G M K J)
+theorem Uniform.propagationBounds [Grid] (h : Uniform β E A u a α κ L U G M K J)
     (p : Setup β E A u a α κ L U S J Ω d) (hl : 0 ≤ l) (hx : x ∈ d.box)
     (ht : TrialBounds β E A l u G M κ K J
-      (fun i => freq (p.rounded.embedding i.val)) (fun j => S * a^j) d time x y) :
-    PropagationBounds d y (trialTransfer β E (fun i => freq (p.rounded.embedding i.val))
+      (fun i => Grid.ν (p.rounded.embedding i.val)) (fun j => S * a^j) d time x y) :
+    PropagationBounds d y (trialTransfer β E (fun i => Grid.ν (p.rounded.embedding i.val))
       (fun j => S * a^j) time x) := by
   have harcs := trialArcs_bounds hx hl p.steps ht.step ht.short ht.jump
   refine h.width.propagationBounds (half_pos h.βpos) (by norm_num) h.jump h.growth
@@ -219,13 +221,13 @@ theorem Uniform.propagationBounds (h : Uniform β E A u a α κ L U G M K J)
 /-- A matched table at a positive truncation, obtained from local estimates
 on the trial box. No continuity of the chosen active corrections as auxiliary
 objects or of a family of fixed points is needed. -/
-theorem Uniform.exists_fits (h : Uniform β E A u a α κ L U G M K J)
+theorem Uniform.exists_fits [Grid] (h : Uniform β E A u a α κ L U G M K J)
     (p : Setup β E A u a α κ L U S J Ω d) (hl : 0 ≤ l) (hu : 0 < u) (hN : 0 < N)
     {c : Table N w Pair → Table N w Pair}
     (ht : ∀ s t, Step s t → ContinuousOn (fun x => time x s) d.box)
     (hc : ContinuousOn c d.box)
     (hb : ∀ x ∈ d.box, TrialBounds β E A l u G M κ K J
-      (fun i => freq (p.rounded.embedding i.val)) (fun j => S * a^j) d time x (c x)) :
+      (fun i => Grid.ν (p.rounded.embedding i.val)) (fun j => S * a^j) d time x (c x)) :
     ∃ z : ArcTable N w, z.Fits p.rounded.embedding S a α J l u β E :=
   ArcTable.exists_fits hN (p.nonempty (zero_lt_one.trans h.growth) hu) p.radii ht hc
     (fun x hx => (hb x hx).active)

@@ -316,7 +316,10 @@ namespace Kirchhoff.Terminal.Approximation
 open Set Filter
 open scoped Topology NNReal
 
-variable {β E : ℝ} {P : Approximation β E}
+section GridTrace
+
+set_option linter.concreteInstances false
+variable [G : Grid] {β E : ℝ} {P : Approximation β E}
 
 /-- Full arrays retain generation `φ N`, but neither offset includes it. -/
 theorem Extraction.endpoints (w : P.Extraction) (hT : 0 < w.T) :
@@ -359,7 +362,9 @@ theorem Extraction.trace_coordinates (w : P.Extraction) (hT : 0 < w.T) :
   obtain ⟨p, q, _, _, h⟩ := w.endpoints hT
   exact ⟨p, q, h⟩
 
-variable {w : P.Extraction}
+end GridTrace
+
+variable {β E : ℝ} {P : Approximation β E} {w : P.Extraction}
 
 local notation "T₁" => √(β - w.B) * w.T
 local notation "U₁" => reconstruct (Rescale.X (β - w.B) w.x)

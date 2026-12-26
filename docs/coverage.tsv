@@ -1,0 +1,35 @@
+scope	tex_labels	location	declaration	proof_guide	status	command
+statement	thm:classical	Kirchhoff/Statement.lean	Kirchhoff.ClassicalBlowup	Mathlib	defined	lake build Kirchhoff.Statement
+main	thm:classical,sec:conclusion	Kirchhoff/Blowup.lean	Kirchhoff.classical_blowup	StrengthenedBlowup.classical,strengthened_blowup	proved	lake env lean Acceptance.lean
+main	thm:classical	Kirchhoff/PDE/Topology.lean	Kirchhoff.Dirichlet.classicalBlowup_iff_physical	see imports of Kirchhoff.PDE.Topology	proved	lake build Kirchhoff.PDE.Topology
+main	sec:flow,app:real	Kirchhoff/Certificate/Timeline.lean	Kirchhoff.Certificate.Timeline.finish	see imports of Kirchhoff.Certificate.Timeline	proved from finite block checks	lake build Kirchhoff.Certificate.Timeline
+main	sec:flow	Kirchhoff/Certificate/Observation.lean	Kirchhoff.Certificate.allRows_of_enclosures	see imports of Kirchhoff.Certificate.Observation	proved from all 91 flights	lake build Kirchhoff.Certificate.Observation
+main	prop:words	Kirchhoff/Certificate/Symbolic.lean	Kirchhoff.Certificate.Symbolic.strict_rate	see imports of Kirchhoff.Certificate.Symbolic	proved from physical row bounds	lake build Kirchhoff.Certificate.Symbolic
+main	sec:pendulum,app:blocks	Kirchhoff/Slow/ScheduleInverse.lean	Kirchhoff.Slow.Pendulum.limiting_solvers	see imports of Kirchhoff.Slow.ScheduleInverse	proved for ordered limiting rates	lake build Kirchhoff.Slow.ScheduleInverse
+main	sec:matching,app:fixed	Kirchhoff/Cascade/Brouwer.lean	Kirchhoff.Cascade.brouwer_fixed_point	see imports of Kirchhoff.Cascade.Brouwer	proved	lake build Kirchhoff.Cascade.Brouwer
+main	sec:matching	Kirchhoff/Cascade/TrialUpdate.lean	Kirchhoff.Cascade.Trial.exists_matches	see imports of Kirchhoff.Cascade.TrialUpdate	proved from update estimates	lake build Kirchhoff.Cascade.TrialUpdate
+main	sec:limit	Kirchhoff/Analysis/TerminalBlowup.lean	Kirchhoff.Terminal.Approximation.classicalBlowup	see imports of Kirchhoff.Analysis.TerminalBlowup	proved from finite itineraries	lake build Kirchhoff.Analysis.TerminalBlowup
+main	sec:flow,app:real	Kirchhoff/Certificate/Flights.lean	Kirchhoff.Certificate.Flights.all	91 row proofs	proved	lake build Kirchhoff.Certificate.Flights
+main	sec:flow,app:real	Kirchhoff/Certificate/Certified.lean	Kirchhoff.Certificate.allRows	Flights.all,allRows_of_enclosures	proved	lake build Kirchhoff.Certificate.Certified
+main	prop:chain,app:blocks	Kirchhoff/CertifiedConnections.lean	Kirchhoff.Slow.Chain.Pattern.certified_connections	generation,allRows,hyperbolic_links	proved	lake env lean Acceptance.lean
+strengthening	sec:limit,sec:conclusion	Kirchhoff/Blowup.lean	Kirchhoff.strengthened_blowup	certified_connections,Paired.generation_blowup	proved	lake env lean Acceptance.lean
+strengthening	cor:bounded	Kirchhoff/Corollaries.lean	Kirchhoff.bounded_law_blowup	boundedLaw_of_classical,classical_blowup	proved	lake env lean Acceptance.lean
+A+B	thm:approximation,thm:weak	Kirchhoff/Second/Results.lean	Kirchhoff.approximation_and_obstruction	strengthened_blowup,profile_of_trace,finite_approximation,obstruction	proved	lake env lean Acceptance.lean
+C	thm:separation	Kirchhoff/Second/Results.lean	Kirchhoff.two_mode_separation	separated,Separation.nonuniform,Separation.noHolder	proved	lake env lean Acceptance.lean
+A+B	sec:approximation	Kirchhoff/Second/WeakFormHilbert.lean	Kirchhoff.Second.weak_iff_hilbertWeak	equivalence of integral and modal weak solutions	proved	lake build Kirchhoff.Second.WeakFormHilbert
+real modes	sec:spectral	Kirchhoff/RealModes/Selection.lean	Kirchhoff.Grid.select	one physical frequency grid for every truncation	proved	lake build Kirchhoff.RealModes.Selection
+real modes	sec:spectral	Kirchhoff/RealModes/Blowup.lean	Kirchhoff.RealModes.modal_blowup	certified connections, grid selection and dilation	proved	lake build Kirchhoff.RealModes.Blowup
+spectral	thm:spectral	Kirchhoff/RealModes/Hilbert/Powers.lean	Kirchhoff.RealModes.Hilbert.HasPower.half	square root and the quadratic form	proved	lake build Kirchhoff.RealModes.Hilbert.Powers
+spectral	thm:spectral	Kirchhoff/Spectral.lean	Kirchhoff.spectral_blowup	modal_blowup and Hilbert.of_selection	proved	lake build Kirchhoff.Spectral
+domain geometry	thm:domain,sec:formal	Kirchhoff/Domains/Cone/Regular.lean	Kirchhoff.Domains.smoothBounded_iff_regular	boundary charts and defining functions	proved	lake build Kirchhoff.Domains.Cone.Regular
+domain operator	sec:cover	Kirchhoff/Domains/Spectrum/Operator.lean	Kirchhoff.Domains.dirichlet_selfAdjoint	self-adjoint graph	proved	lake build Kirchhoff.Domains.Spectrum.Operator
+domain operator	sec:cover	Kirchhoff/Domains/Spectrum/Operator.lean	Kirchhoff.Domains.dirichlet_resolvent_compact	compact shifted inverse	proved	lake build Kirchhoff.Domains.Spectrum.Operator
+domain operator	sec:cover	Kirchhoff/Domains/Spectrum/Concrete.lean	Kirchhoff.Domains.dirichlet_frequency_cover	interior quasimode and Parseval	proved	lake build Kirchhoff.Domains.Spectrum.Concrete
+domain operator	sec:cover	Kirchhoff/Domains/Spectrum/Concrete.lean	Kirchhoff.Domains.DirichletBasis.half_integral	form energy and physical strain	proved	lake build Kirchhoff.Domains.Spectrum.Concrete
+domain operator	sec:cover	Kirchhoff/Domains/Spectrum/Invariant.lean	Kirchhoff.Domains.DirichletBasis.applyPower_congr	independence of eigenbasis	proved	lake build Kirchhoff.Domains.Spectrum.Invariant
+domain operator	sec:cover	Kirchhoff/Domains/OperatorBlowup.lean	Kirchhoff.dirichlet_spectral_blowup	operator-domain statement on a bounded open set	proved	lake build Kirchhoff.Domains.OperatorBlowup
+domain regularity	sec:formal	Kirchhoff/Domains/Embedding/Regular.lean	Kirchhoff.Domains.DirichletBasis.exists_regular	closed-domain eigenfunctions with polynomial derivative bounds	proved	lake build Kirchhoff.Domains.Embedding.Regular
+domain solution	sec:classicaldomain,sec:formal	Kirchhoff/Domains/Reconstruction/Solution.lean	Kirchhoff.Domains.DirichletBasis.Regular.solution	joint smoothness and pointwise equation	proved	lake build Kirchhoff.Domains.Reconstruction.Solution
+domain solution	thm:domain	Kirchhoff/Domains/Equation.lean	Kirchhoff.Domains.SmoothSolution.closedCylinder	smoothness on compact closed cylinders	proved	lake build Kirchhoff.Domains.Equation
+domain solution	sec:classicaldomain	Kirchhoff/Domains/Uniqueness/Maximal.lean	Kirchhoff.Domains.SmoothSolution.maximal	comparison with arbitrary smooth solutions	proved	lake build Kirchhoff.Domains.Uniqueness.Maximal
+D	thm:domain,sec:domains	Kirchhoff/Domains/Blowup.lean	Kirchhoff.domain_blowup	real modes, geometric spectrum, smooth reconstruction and maximality	proved	lake build Kirchhoff.Domains.Blowup

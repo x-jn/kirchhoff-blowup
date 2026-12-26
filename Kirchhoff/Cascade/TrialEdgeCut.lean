@@ -17,6 +17,8 @@ branch used in the variational equation.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.EdgeSampling
 
 open EdgeTypes Factors Modal Trial
@@ -82,7 +84,7 @@ theorem Family.comparisons (h : Family β E a f g D m v ρ R₀ μ b tag c x z z
 
 /-- One concrete truncated input, using the same rounded frequencies and
 the same nominal times for the active and passive systems. -/
-theorem Family.localData (h : Family β E a f g D m v ρ R₀ μ b tag c x z z' ν B₀ H₀ A P Q)
+theorem Family.localData [Grid] (h : Family β E a f g D m v ρ R₀ μ b tag c x z z' ν B₀ H₀ A P Q)
     (ha : 0 < a) (hα : 0 ≤ α) (hv : 0 < v) (hρ : 0 < ρ)
     (herr : Errors β E a U D m L v ρ κ R₀ J)
     (hr : ∀ k, (c k).Regular (base β E a f g b k) (x k) C R₀)
@@ -92,7 +94,7 @@ theorem Family.localData (h : Family β E a f g D m v ρ R₀ μ b tag c x z z' 
     (hready :
       let d := trialData β E a f g α κ U D b tag x z z' J s₀ N w
       d.box.Nonempty ∧ Far.ArcEstimates β E a κ L U D m J (Ω a f g b)
-        (fun i => Kirchhoff.freq (hω.embedding i.val)) (fun j => s₀*a^j) d) :
+        (fun i => Grid.ν (hω.embedding i.val)) (fun j => s₀*a^j) d) :
     Active.LocalData I (maps β E a f g b c) (derivatives β E a f g b c x) P Q
       α μ κ B C (cost β E a U D m L v) β E a L U (ρ/2) D m v (ρ/2) K₀
       (PassiveRoute.route a f g b A) (Ω a f g b) N J w hω := by

@@ -12,8 +12,8 @@ public import Kirchhoff.Cascade.ZeroExtension
 /-!
 # Matched trial tables give a sequence of physical approximations
 
-The common threshold for the Gaussian tails precedes the choice of integer
-scale. The passive estimates hold on every closed edge interval. Generation
+The common threshold for the Gaussian tails precedes the choice of the
+frequency scale. The passive estimates hold on every closed edge interval. Generation
 bounds follow by enlarging the set of excluded labels.
 -/
 
@@ -33,10 +33,11 @@ structure ArcTable (N : ℕ) (w : ℕ → ℕ) where
 
 namespace ArcTable
 
-variable {N J : ℕ} {w : ℕ → ℕ} {a r U α l u β E : ℝ} {e : Label ↪ ℕ}
+set_option linter.concreteInstances false
+variable [G : Grid] {N J : ℕ} {w : ℕ → ℕ} {a r U α l u β E : ℝ} {e : Label ↪ ℕ}
 
 def plan (A : ArcTable N w) (e : Label ↪ ℕ) (r a : ℝ) : Schedule (Mode N) :=
-  schedule (fun i => freq (e i.val)) A.x (fun j => r * a ^ j) A.τ A.C
+  schedule (fun i => Grid.ν (e i.val)) A.x (fun j => r * a ^ j) A.τ A.C
 
 /-- The finite matching and section bounds needed from the trial construction. -/
 structure Fits (A : ArcTable N w) (e : Label ↪ ℕ) (r a α : ℝ) (J : ℕ) (l u β E : ℝ) : Prop where
@@ -64,6 +65,7 @@ theorem empty_fits (hE : 0 < E) :
   · intro k hk
     simp [plan] at hk
 
+omit G in
 private theorem coordinates {p : Pair} {c : ℝ} (hp : ‖p‖ ≤ c) : |p.1| ≤ c ∧ |p.2| ≤ c := by
   simpa only [Prod.norm_def, Real.norm_eq_abs, max_le_iff] using hp
 
@@ -75,6 +77,7 @@ theorem Fits.terminal (h : A.Fits e r a α J l u β E) (i : Mode N) (hi : i.val.
   rw [← h.radii]
   exact schedule_terminal_bound _ A.x _ A.τ A.C h.box i hi
 
+omit G in
 private theorem offset_le {f : Mode N → ℝ} (hα : 0 < α)
     (hf : ∀ i : Mode N, i.val.1 < N → |f i| ≤ Cascade.R α J i.val.1) :
     Gluing.offset (fun i => i.val.1) N f ≤ 2 * ∑' l, Cascade.R α J l ^ 2 := by
@@ -106,6 +109,7 @@ structure Small (α a β U u : ℝ) (J : ℕ) : Prop where
     ∑' l, (1 + a ^ (2*l)) * Cascade.R α J l ^ 2)) *
     Real.exp (ShortArcs.K (β/2) 2 (U*a) * u) < 1
 
+omit G in
 theorem eventually_small (hα : 0 < α) (ha : 0 < a) (hβ : 0 < β) (U u : ℝ) :
     ∀ᶠ J : ℕ in atTop, Small α a β U u J := by
   have ht := (Gaussian.weighted_R_sq_tendsto hα zero_lt_one).const_mul (2 : ℝ)
@@ -120,15 +124,16 @@ theorem eventually_small (hα : 0 < α) (ha : 0 < a) (hβ : 0 < β) (U u : ℝ) 
 def amplification (β U a u : ℝ) : ℝ :=
   1 + 2 * ShortArcs.growth (β/2) β 2 (U*a) u
 
+omit G in
 theorem amplification_ge (β U a u : ℝ) : 1 ≤ amplification β U a u := by
   rw [amplification]
   exact le_add_of_nonneg_right (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
 
 private theorem scale_bound (ha : 1 < a) (hr : 0 < r) (hU : 0 < U)
-    (hu : ∀ i, freq (e i) ≤ U * (r * a^i.1)) (j : ℕ) (i : Label) :
-    |freq (e i) / (r * a ^ j)| ≤ U * a ^ i.1 := by
+    (hu : ∀ i, Grid.ν (e i) ≤ U * (r * a^i.1)) (j : ℕ) (i : Label) :
+    |Grid.ν (e i) / (r * a ^ j)| ≤ U * a ^ i.1 := by
   have ha0 : 0 < a := zero_lt_one.trans ha
-  have hf : 0 ≤ freq (e i) := by unfold freq; positivity
+  have hf : 0 ≤ Grid.ν (e i) := (Grid.pos (e i)).le
   rw [abs_of_nonneg (div_nonneg hf (by positivity)), div_le_iff₀ (by positivity)]
   refine (hu i).trans ?_
   calc
@@ -138,10 +143,10 @@ private theorem scale_bound (ha : 1 < a) (hr : 0 < r) (hU : 0 < U)
     _ = _ := mul_assoc ..
 
 private theorem active_scale (ha : 1 < a) (hr : 0 < r) (hU : 0 < U)
-    (hu : ∀ i, freq (e i) ≤ U * (r * a^i.1)) {m : ℕ} {i : Label}
-    (hi : i ∈ activeAt m) : |freq (e i) / (r * a ^ (m/4))| ≤ U * a := by
+    (hu : ∀ i, Grid.ν (e i) ≤ U * (r * a^i.1)) {m : ℕ} {i : Label}
+    (hi : i ∈ activeAt m) : |Grid.ν (e i) / (r * a ^ (m/4))| ≤ U * a := by
   have ha0 : 0 < a := zero_lt_one.trans ha
-  have hf : 0 ≤ freq (e i) := by unfold freq; positivity
+  have hf : 0 ≤ Grid.ν (e i) := (Grid.pos (e i)).le
   rw [abs_of_nonneg (div_nonneg hf (by positivity)), div_le_iff₀ (by positivity)]
   refine (hu i).trans ?_
   rcases mem_active_generation hi with h | h
@@ -174,6 +179,7 @@ theorem Fits.energy (h : A.Fits e r a α J l u β E)
   have hB' : P.B ≤ 1 / 4 := by linarith [hβ.2]
   nlinarith [hE.2, hβ.2, mul_le_mul hβ.2 hB' P.B_nonneg (by norm_num), sq_nonneg P.B]
 
+omit G in
 /-- Individual frequency-independent growth on a short arc. The trial
 coordinates use the product norm, and the dynamical estimate uses the
 Euclidean norm on pairs. -/
@@ -206,7 +212,7 @@ private theorem passive_growth {b t : ℝ} {z : Modal.State (Mode N)}
 
 theorem Fits.arc_passive (h : A.Fits e r a α J l u β E)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
-    (ha : 1 < a) (hr : 0 < r) (hU : 0 < U) (hu : ∀ i, freq (e i) ≤ U * (r * a^i.1))
+    (ha : 1 < a) (hr : 0 < r) (hU : 0 < U) (hu : ∀ i, Grid.ν (e i) ≤ U * (r * a^i.1))
     (hα : 0 < α) (hs : Small α a β U u J) {s t : Node N w} (hst : Step s t)
     (i : Mode N) (hi : i.val ∉ activeAt (edge s)) {d : ℝ} (hd : d ∈ Icc 0 (A.τ s)) :
     let z := (A.plan e r a).arc β E (stamp s) d
@@ -239,7 +245,7 @@ section Intervals
 
 variable (h : A.Fits e r a α J l u β E)
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1)
-    (ha : 1 < a) (hr : 0 < r) (hU : 0 < U) (hu : ∀ i, freq (e i) ≤ U * (r * a^i.1))
+    (ha : 1 < a) (hr : 0 < r) (hU : 0 < U) (hu : ∀ i, Grid.ν (e i) ≤ U * (r * a^i.1))
     (hα : 0 < α) (hs : Small α a β U u J)
 
 include h hβ hE ha hr hU hu hα hs
@@ -262,7 +268,7 @@ theorem Fits.step_passive {s t : Node N w} (hst : Step s t) {v : ℝ}
   have hd : d ∈ Icc 0 (A.τ s) := by
     refine ⟨mul_nonneg (sub_nonneg.mpr hv.1) hpos.le, ?_⟩
     rw [hst.stamp_eq, Schedule.time_succ] at hv
-    rw [← schedule_duration (fun i => freq (e i.val)) A.x (fun j => r * a ^ j) A.τ A.C hst]
+    rw [← schedule_duration (fun i => Grid.ν (e i.val)) A.x (fun j => r * a ^ j) A.τ A.C hst]
     exact (le_div_iff₀ hpos).mp (sub_le_iff_le_add'.mpr hv.2)
   have he : P.solution β E v = P.arc β E (stamp s) d := by
     rw [← P.all_arcs h.initial h.matched hst.stamp_lt d]
@@ -340,13 +346,13 @@ theorem Fits.terminal_cap (h : A.Fits e r a α J l u β E)
     (le_mul_of_one_le_left (Gaussian.radius_pos _ _ _).le (amplification_ge ..)))
 
 /-- The threshold is independent of the number of generations, the
-integer frequency scale, and the chosen admissible matching data. -/
+frequency scale, and the chosen admissible matching data. -/
 theorem eventually_approximation
     (hβ : β ∈ Ioc 0 (1/2)) (hE : E ∈ Ioc 0 1) (ha : 1<a) (hU : 0<U)
     (hα : 0<α) (hl : 0<l) (hlu : l ≤ u) (C : ℕ) :
     ∀ᶠ J : ℕ in atTop, ∀ w : ℕ → ℕ,
       (∀ m, w m ∈ Icc (Waiting.base J m) (Waiting.base J m + C)) →
-      ∀ r : ℝ, 0<r → ∀ e : Label ↪ ℕ, (∀ i, freq (e i) ≤ U * (r * a^i.1)) →
+      ∀ r : ℝ, 0<r → ∀ e : Label ↪ ℕ, (∀ i, Grid.ν (e i) ≤ U * (r * a^i.1)) →
       (∀ N, 0 < N → ∃ A : ArcTable N w, A.Fits e r a α J l u β E) →
       ∃ (P : Terminal.Approximation β E) (dt : ℕ → ℕ → ℝ),
         P.slot = Frequencies.slot e ∧
@@ -374,15 +380,18 @@ theorem eventually_approximation
   have hdt (N : ℕ) : ∀ m, m < 4*N → ∀ k, k < Trial.length w m →
       dt N (Trial.offset w m + k) ∈ Icc (l / (r*a^(m/4))) (u / (r*a^(m/4))) :=
     (hA N).physical_time ha hr
-  have hupper (i : Label) : freq (e i) ≤ U * r * a ^ i.1 := by
-    rw [mul_assoc]
-    exact hu i
+  -- Convert to the counting weight only for the summable Gaussian envelope.
+  have hupper (i : Label) : freq (e i) ≤ 2 * (U * r) * a ^ i.1 := by
+    calc
+      _ ≤ U * (r * a ^ i.1) * 2 :=
+        (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mp ((Grid.lower (e i)).trans (hu i))
+      _ = _ := by ring
   have hb' : (∑' n, GaussianMajorant.A e D α J n ^ 2) ≤ β / 2 := by
     linarith [hb e, hβ.1]
   let Q := ZeroExtension.approximation β E hβ hE e P (Clock.duration w dt)
     (Clock.lower J a r l) (Clock.upper J C a r u) (GaussianMajorant.A e D α J)
     (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun N => schedule_last (fun i => freq (e i.val)) (A N).x (fun j => r * a^j)
+    (fun N => schedule_last (fun i => Grid.ν (e i.val)) (A N).x (fun j => r * a^j)
       (A N).τ (A N).C)
     (fun N => (hA N).initial) (fun N => (hA N).matched)
     (Clock.lower_pos hJ ha hr hl) (Clock.upper_summable hJ ha C r u)
@@ -390,7 +399,7 @@ theorem eventually_approximation
     (fun _ _ hj => Clock.duration_zero hj)
     (fun N => genDuration_start w (P N) le_rfl)
     (GaussianMajorant.nonneg e hD α J)
-    (GaussianMajorant.rapid e hD hα ha0 (mul_nonneg hU.le hr.le) hupper J)
+    (GaussianMajorant.rapid e hD hα ha0 (by positivity : 0 ≤ 2 * (U * r)) hupper J)
     (he e) hb'
     (fun N _ hj _ ht => (hA N).generation_passive hβ hE ha hr hU hu hα hs hj ht)
     (fun N => (hA N).terminal_cap U)

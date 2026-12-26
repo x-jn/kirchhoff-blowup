@@ -76,7 +76,7 @@ theorem rapid_rounded {Ω : Label → ℝ} {N : ℕ} (h : Admissible N Ω) (hC :
     (J k : ℕ) : Summable (fun n => freq n ^ k * A h.embedding C α J n) := by
   apply rapid h.embedding hC hα ha (show 0 ≤ 3 * U / 2 * N by positivity) _ J k
   intro i
-  rw [h.freq_embedding]
+  change ω N Ω i ≤ _
   apply (h.comparison i).2.trans
   nlinarith [mul_le_mul_of_nonneg_left (hu i) (show (0 : ℝ) ≤ N by positivity)]
 

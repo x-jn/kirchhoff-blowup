@@ -21,7 +21,8 @@ namespace Kirchhoff.Terminal.Approximation
 open Set Filter Cascade
 open scoped Topology
 
-variable {β E a R l u : ℝ} {J C : ℕ} {wait : ℕ → ℕ} {dt : ℕ → ℕ → ℝ}
+set_option linter.concreteInstances false
+variable [G : Grid] {β E a R l u : ℝ} {J C : ℕ} {wait : ℕ → ℕ} {dt : ℕ → ℕ → ℝ}
     (P : Approximation β E)
 
 /-- Bounds on a closed interval of a retained edge. -/
@@ -101,6 +102,7 @@ theorem limit_clock (hJ : 1 ≤ J) (ha : 1 < a) (hR : 0 < R) (hl : 0 < l) (hlu :
   exact ⟨w,v,hwh,hv,hvb,fun j r => (div_pos (Clock.lower_pos hJ ha hR hl j)
     (by norm_num)).trans_le (hvb j r).1,hs,P.clockLimits_of_edges hd hv,hpack⟩
 
+omit G in
 /-- Every time in a complete closed generation lies on at least one closed
 edge. No disjointness convention at the common mark is necessary. -/
 theorem covered_by_edge {L : ℕ} (hL : 0 < L) {e : ℕ → Fin L → ℝ} {d : ℕ → ℝ}

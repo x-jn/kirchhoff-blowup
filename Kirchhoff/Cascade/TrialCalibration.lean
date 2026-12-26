@@ -16,6 +16,8 @@ of the length of the finite itinerary.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Trial.Active
 
 open Filter
@@ -26,7 +28,7 @@ variable {β E a α κ μ B L U u m : ℝ}
 /-- The trial box is nonempty before any equation has been matched. Its
 seed uses the marked pairs, while its reference can have two distinct
 copies of a join. The required estimates concern every input of this box. -/
-theorem eventually_calibrated (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 < a)
+theorem eventually_calibrated [Grid] (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 < a)
     (hα : 0 < α) (hκ : 0 < κ) (hk : κ < Real.log a / 5)
     (hμ : α < μ) (hB : 0 ≤ B) (hL : 0 < L) (hU : 0 < U)
     (hu : 0 < u) (hm : 0 < m) :
@@ -37,7 +39,7 @@ theorem eventually_calibrated (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 < a)
       D.C = Far.slowBound β E a U u → Residual.ReferenceDecay D μ B →
       D.box.Nonempty ∧ ((∀ s, 2*m^2 ≤ Modal.Mark.margin β E 0 0 (activeMark s)
         (fun i => D.ref s i.val)) → Far.ArcEstimates β E a κ L U u m J Ω
-          (fun i => freq (h.embedding i.val)) (fun j => S * a^j) D) := by
+          (fun i => Grid.ν (h.embedding i.val)) (fun j => S * a^j) D) := by
   filter_upwards [Residual.eventual_seed (E := Pair) hκ hB hα.le hμ,
     TrialArc.eventually_bounds ha hα hκ hk hβ hE hm hL hU u (Far.slowBound β E a U u)]
     with J hseed harc N S K w Ω D hS h hΩ hw hδ hαD hR hρ hC href

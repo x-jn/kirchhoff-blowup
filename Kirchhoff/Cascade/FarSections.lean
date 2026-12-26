@@ -16,6 +16,8 @@ matching of the full trial table are obtained from these inputs.
 
 noncomputable section
 
+set_option linter.concreteInstances false
+
 namespace Kirchhoff.Cascade.Far
 
 open Trial Parameters Set Filter
@@ -39,10 +41,10 @@ def CellComparison (β E a κ L U l u m v r D : ℝ) (K J : ℕ) (p : HalfStay.R
 
 /-- Local data on every section at one cut. No agreement of the evolved
 states across sections is assumed. -/
-def LocalSections (β E a α κ L U l u m v r D₀ η D : ℝ)
+def LocalSections [Grid] (β E a α κ L U l u m v r D₀ η D : ℝ)
     (K J N : ℕ) (w : ℕ → ℕ) (p : HalfStay.Route) (Ω : Label → ℝ)
     {S : ℕ} (h : Frequencies.Admissible S Ω) : Prop :=
-  let ω := fun i : Mode N => freq (h.embedding i.val)
+  let ω := fun i : Mode N => Grid.ν (h.embedding i.val)
   let σ := fun j : ℕ => S * a^j
   ∃ (d : Data N w Pair) (τ : Table N w Pair → Node N w → ℝ)
       (e : Node N w → Mode N → Directions.Plane),
@@ -54,7 +56,7 @@ def LocalSections (β E a α κ L U l u m v r D₀ η D : ℝ)
 /-- Shared local constants for a fixed itinerary of signed connections.
 In particular the derivative bound `D₀` and row tolerance `η` are fixed
 before the initial index and the number of generations. -/
-def Sections (β E a α κ L U u : ℝ) (K : ℕ) (p : HalfStay.Route) (Ω : Label → ℝ) : Prop :=
+def Sections [Grid] (β E a α κ L U u : ℝ) (K : ℕ) (p : HalfStay.Route) (Ω : Label → ℝ) : Prop :=
   ∃ l m v r D₀ η D : ℝ, 0 < l ∧ l ≤ u ∧ 0 < m ∧ 0 < v ∧ 0 < r ∧
     0 ≤ D₀ ∧ 0 < η ∧ 0 ≤ D ∧
     ∀ᶠ J : ℕ in atTop, ∀ S : ℕ, Real.exp (4*κ*J) ≤ S →
@@ -63,9 +65,9 @@ def Sections (β E a α κ L U u : ℝ) (K : ℕ) (p : HalfStay.Route) (Ω : Lab
 
 /-- The hypotheses of the finite fixed point argument, with the actual
 rounded frequencies and stopping times. -/
-def TrialMaps (β E a α l u : ℝ) (J N : ℕ) (w : ℕ → ℕ) {Ω : Label → ℝ}
+def TrialMaps [Grid] (β E a α l u : ℝ) (J N : ℕ) (w : ℕ → ℕ) {Ω : Label → ℝ}
     {S : ℕ} (h : Frequencies.Admissible S Ω) : Prop :=
-  let ω := fun i : Mode N => freq (h.embedding i.val)
+  let ω := fun i : Mode N => Grid.ν (h.embedding i.val)
   let σ := fun j : ℕ => S * a^j
   ∃ (d : Data N w Pair) (time : Table N w Pair → Node N w → ℝ)
       (c : Table N w Pair → Table N w Pair),
@@ -78,7 +80,7 @@ def TrialMaps (β E a α l u : ℝ) (J N : ℕ) (w : ℕ → ℕ) {Ω : Label �
 /-- A bound on the normalized products yields the full trial map at every
 finite cut. The tolerance for the individual products is independent of
 the cut, the choice of scale and the trial table. -/
-theorem Width.solve_sections (h : Width β E a α κ L U u K)
+theorem Width.solve_sections [Grid] (h : Width β E a α κ L U u K)
     (hβ : 0 < β) (hE : 0 ≤ E) (ha : 1 < a) (hα : 0 < α) (hκ : 0 < κ)
     (hk : κ < Real.log a / 5) (hL : 0 < L) (hU : 0 < U)
     (hΩ : ∀ i, L * a ^ i.1 ≤ Ω i ∧ Ω i ≤ U * a ^ i.1)
